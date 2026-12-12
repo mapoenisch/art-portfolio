@@ -4,71 +4,245 @@
     "sichtbarkeit": "privat",
     "url": "https://github.com/mapoenisch/art-portfolio"
   },
-  "phase": 1,
+  "phase": 4,
   "kuenstlerin": {
-    "name": "offen"
+    "name": "Christiane Pönisch"
   },
   "kuratierung": {
-    "umfang": "offen",
-    "gleichgewicht": "offen",
-    "detailansichten": "offen",
-    "prozess": "offen"
+    "umfang": "Auswahl der stärksten 15–30 Arbeiten",
+    "gleichgewicht": "Schwerpunkt Druckgrafik",
+    "detailansichten": "Vorerst nur Gesamtansichten der Werke. Detail- und Raumansichten können später ergänzt werden.",
+    "prozess": "Später als eigener Bereich „Atelier / Prozess“"
   },
   "navigation": {
-    "sortierung": "offen",
-    "gruppen": [],
-    "menue": [],
-    "werkangaben": []
+    "sortierung": "A – Nach Technik oder Medium",
+    "gruppen": [
+      "Druckgrafik/Hochdruck",
+      "Druckgrafik/Tiefdruck",
+      "Malerei"
+    ],
+    "menue": [
+      "Arbeiten",
+      "Über Christiane Pönisch",
+      "Kontakt"
+    ],
+    "werkangaben": [
+      "Titel",
+      "Jahr",
+      "Technik"
+    ]
   },
   "startseite": {
-    "einstieg": "offen",
-    "text": "offen",
-    "text_inhalt": "offen"
+    "einstieg": "Foto von Christiane Pönisch",
+    "text": "Später ein Zitat",
+    "text_inhalt": "offen",
+    "foto": "offen"
   },
   "ueber": {
     "tonfall": "offen",
-    "eckdaten": [],
+    "eckdaten": "offen",
     "eckdaten_inhalt": "offen",
-    "portraet": "offen"
+    "portraet": "Wird noch gemacht",
+    "portraet_datei": "offen"
   },
   "gestaltung": {
-    "schrift": "offen"
+    "schrift": "Modern und zurückhaltend, ohne Serifen"
   },
   "kontakt": {
-    "weg": "offen",
+    "weg": "Anklickbarer, verschleierter E-Mail-Link",
     "email": "offen",
-    "social": [],
+    "social": "offen",
     "impressum_quelle": "offen"
   },
   "bilder": {
-    "quelle": "",
-    "padding": 0.02,
-    "warp_uebersprungen": []
+    "quelle": "../Werke",
+    "padding": {
+      "WhatsApp Image 2026-12-12 at 14.10.27.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (2).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (3).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (4).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (5).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28 (6).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.10.28 Kopie.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.28.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.29 (1).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.29.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.36.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.10.37 (2).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.37 (3).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.37 (4).jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.37.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.10.38.jpeg": 0.02,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (1).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (2).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (3).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (4).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (5).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (6).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (7).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56 (8).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.56.jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.26.57.jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.27.02.jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.27.03 (1).jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.27.03.jpeg": 0,
+      "WhatsApp Image 2026-12-12 at 14.28.58.jpeg": 0
+    },
+    "warp_uebersprungen": [
+      "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg"
+    ],
+    "randstrategie": "Gemischt, je nach Foto entscheiden"
   },
   "werkgruppen": [
     {
-      "name": "Beispiel – wird ersetzt",
-      "ordner": "Werke/Beispiel",
-      "darstellung": "raster | einzel",
+      "name": "Hochdruck",
+      "ordner": "Werke/Druckgrafik/Hochdruck",
+      "zugeordnet": [
+        "WhatsApp Image 2026-12-12 at 14.10.37",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (2)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (3)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (4)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (5)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (6)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (7)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (8)",
+        "WhatsApp Image 2026-12-12 at 14.26.56",
+        "WhatsApp Image 2026-12-12 at 14.26.57",
+        "WhatsApp Image 2026-12-12 at 14.27.02",
+        "WhatsApp Image 2026-12-12 at 14.27.03 (1)",
+        "WhatsApp Image 2026-12-12 at 14.27.03"
+      ],
+      "bildwirkung": "Streuliste",
       "raster": {
-        "bilder": [],
-        "typ": "standard | kachel | flow | streu | slider | diashow | detail | bild | feature",
+        "typ": "streu",
         "spalten": 3,
         "zuschnitt": "unbeschnitten",
-        "seitenverhaeltnis": "2:3",
-        "ausrichtung": "mittig",
+        "seitenverhaeltnis": "Originalformat",
         "bildunterschrift": [
           "Titel",
           "Jahr",
-          "Technik",
-          "Maße"
+          "Technik"
+        ],
+        "ausrichtung": "linksbündig",
+        "bilder": [
+          "WhatsApp Image 2026-12-12 at 14.10.37",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (2)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (3)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (4)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (5)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (6)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (7)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (8)",
+          "WhatsApp Image 2026-12-12 at 14.26.56",
+          "WhatsApp Image 2026-12-12 at 14.26.57",
+          "WhatsApp Image 2026-12-12 at 14.27.02",
+          "WhatsApp Image 2026-12-12 at 14.27.03 (1)",
+          "WhatsApp Image 2026-12-12 at 14.27.03"
+        ]
+      },
+      "auswahl": "alle"
+    },
+    {
+      "name": "Tiefdruck",
+      "ordner": "Werke/Druckgrafik/Tiefdruck",
+      "zugeordnet": [
+        "WhatsApp Image 2026-12-12 at 14.10.27",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
+        "WhatsApp Image 2026-12-12 at 14.10.28",
+        "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.29",
+        "WhatsApp Image 2026-12-12 at 14.10.36",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
+        "WhatsApp Image 2026-12-12 at 14.10.38",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (1)",
+        "WhatsApp Image 2026-12-12 at 14.28.58"
+      ],
+      "ausgelassen": [
+        "WhatsApp Image 2026-12-12 at 14.10.38",
+        "WhatsApp Image 2026-12-12 at 14.28.58"
+      ],
+      "auswahl": [
+        "WhatsApp Image 2026-12-12 at 14.10.27",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
+        "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
+        "WhatsApp Image 2026-12-12 at 14.10.28",
+        "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.29",
+        "WhatsApp Image 2026-12-12 at 14.10.36",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
+        "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
+        "WhatsApp Image 2026-12-12 at 14.26.56 (1)"
+      ],
+      "bildwirkung": "Streuliste",
+      "raster": {
+        "typ": "streu",
+        "spalten": 3,
+        "zuschnitt": "unbeschnitten",
+        "seitenverhaeltnis": "Originalformat",
+        "bildunterschrift": [
+          "Titel",
+          "Jahr",
+          "Technik"
+        ],
+        "ausrichtung": "linksbündig",
+        "bilder": [
+          "WhatsApp Image 2026-12-12 at 14.10.27",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
+          "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
+          "WhatsApp Image 2026-12-12 at 14.10.28",
+          "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
+          "WhatsApp Image 2026-12-12 at 14.10.29",
+          "WhatsApp Image 2026-12-12 at 14.10.36",
+          "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
+          "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
+          "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
+          "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
+          "WhatsApp Image 2026-12-12 at 14.26.56 (1)"
         ]
       }
+    },
+    {
+      "name": "Malerei",
+      "ordner": "Werke/Malerei",
+      "zugeordnet": []
     }
   ],
   "vorlage": {
-    "url": "https://github.com/mapoenisch/art-portfolio",
+    "url": "",
     "analyse": "site/VORLAGE-ANALYSE.md"
   },
-  "offene_punkte": []
+  "offene_punkte": [
+    "startseite.text_inhalt",
+    "ueber.tonfall",
+    "ueber.eckdaten",
+    "ueber.portraet_datei",
+    "kontakt.email",
+    "kontakt.social",
+    "kontakt.impressum_quelle",
+    "startseite.foto",
+    "ueber.eckdaten_inhalt"
+  ]
 }
