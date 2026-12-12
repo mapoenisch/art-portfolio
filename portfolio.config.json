@@ -2,7 +2,8 @@
   "repo": {
     "name": "art-portfolio",
     "sichtbarkeit": "privat",
-    "url": "https://github.com/mapoenisch/art-portfolio"
+    "url": "https://github.com/mapoenisch/art-portfolio",
+    "push_freigegeben": "Ja, ins private Repository übertragen"
   },
   "phase": 5,
   "kuenstlerin": {
