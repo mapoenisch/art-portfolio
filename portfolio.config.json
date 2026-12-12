@@ -1,0 +1,74 @@
+{
+  "repo": {
+    "name": "art-portfolio",
+    "sichtbarkeit": "privat",
+    "url": "https://github.com/mapoenisch/art-portfolio"
+  },
+  "phase": 1,
+  "kuenstlerin": {
+    "name": "offen"
+  },
+  "kuratierung": {
+    "umfang": "offen",
+    "gleichgewicht": "offen",
+    "detailansichten": "offen",
+    "prozess": "offen"
+  },
+  "navigation": {
+    "sortierung": "offen",
+    "gruppen": [],
+    "menue": [],
+    "werkangaben": []
+  },
+  "startseite": {
+    "einstieg": "offen",
+    "text": "offen",
+    "text_inhalt": "offen"
+  },
+  "ueber": {
+    "tonfall": "offen",
+    "eckdaten": [],
+    "eckdaten_inhalt": "offen",
+    "portraet": "offen"
+  },
+  "gestaltung": {
+    "schrift": "offen"
+  },
+  "kontakt": {
+    "weg": "offen",
+    "email": "offen",
+    "social": [],
+    "impressum_quelle": "offen"
+  },
+  "bilder": {
+    "quelle": "",
+    "padding": 0.02,
+    "warp_uebersprungen": []
+  },
+  "werkgruppen": [
+    {
+      "name": "Beispiel – wird ersetzt",
+      "ordner": "Werke/Beispiel",
+      "darstellung": "raster | einzel",
+      "raster": {
+        "bilder": [],
+        "typ": "standard | kachel | flow | streu | slider | diashow | detail | bild | feature",
+        "spalten": 3,
+        "zuschnitt": "unbeschnitten",
+        "seitenverhaeltnis": "2:3",
+        "ausrichtung": "mittig",
+        "bildunterschrift": [
+          "Titel",
+          "Jahr",
+          "Technik",
+          "Maße"
+        ]
+      }
+    }
+  ],
+  "vorlage": {
+    "url": "https://github.com/mapoenisch/art-portfolio",
+    "analyse": "site/VORLAGE-ANALYSE.md"
+  },
+  "offene_punkte": []
+}
