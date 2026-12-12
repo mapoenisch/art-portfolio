@@ -4,7 +4,7 @@
     "sichtbarkeit": "privat",
     "url": "https://github.com/mapoenisch/art-portfolio"
   },
-  "phase": 4,
+  "phase": 5,
   "kuenstlerin": {
     "name": "Christiane Pönisch"
   },
@@ -36,7 +36,7 @@
     "einstieg": "Foto von Christiane Pönisch",
     "text": "Später ein Zitat",
     "text_inhalt": "offen",
-    "foto": "offen"
+    "foto": "../WhatsApp Image 2026-12-12 at 15.21.30.jpeg"
   },
   "ueber": {
     "tonfall": "offen",
@@ -231,7 +231,7 @@
     }
   ],
   "vorlage": {
-    "url": "",
+    "url": "https://we.inc/site-previews/ms-interior-design-linea.html",
     "analyse": "site/VORLAGE-ANALYSE.md"
   },
   "offene_punkte": [
@@ -242,7 +242,8 @@
     "kontakt.email",
     "kontakt.social",
     "kontakt.impressum_quelle",
-    "startseite.foto",
-    "ueber.eckdaten_inhalt"
+    "ueber.eckdaten_inhalt",
+    "Werktitel, Entstehungsjahre und genaue Techniken",
+    "Malerei – Werke"
   ]
 }

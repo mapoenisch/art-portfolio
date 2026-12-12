@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Christiane Pönisch – Druckgrafik und Malerei</title>
+<link rel="stylesheet" href="stil.css">
+<script defer src="werke.js"></script>
+<script defer src="seite.js"></script>
+</head>
+<body id="anfang">
+<header class="wrap">
+<a class="marke" href="#anfang">Christiane Pönisch</a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menü</button>
+<nav id="nav" aria-label="Hauptmenü">
+<a href="#arbeiten">Arbeiten</a><a href="#ueber">Über Christiane Pönisch</a><a href="#kontakt">Kontakt</a>
+</nav>
+</header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<p class="label">Druckgrafik und Malerei</p>
+<h1>Christiane<br>Pönisch</h1>
+<p class="offen">[[PLATZHALTER: Zitat]]</p>
+<a class="cta" href="#arbeiten">Arbeiten ansehen <span aria-hidden="true">↓</span></a>
+<button class="mini" aria-label="Hochdruck mit Bäumen vergrößern"><picture><source srcset="bilder/24.webp" type="image/webp"><img src="bilder/24.jpg" width="1000" height="750" loading="lazy" alt="Bäume vor gelbem Feld, Hochdruck"></picture></button>
+</div>
+<picture class="titel"><source srcset="bilder/christiane.webp" type="image/webp"><img src="bilder/christiane.jpg" width="1328" height="747" alt="Christiane Pönisch zeichnet zwischen Bäumen und alten Steinsäulen im Grünen."></picture>
+</section>
+<section class="dunkel" id="arbeiten">
+<div class="wrap block">
+<div class="zeile"><h2>Arbeiten</h2><span id="zahl" class="label"></span></div>
+<div class="gruppen" aria-label="Werkgruppen" role="group">
+<button aria-pressed="true">Hochdruck</button><button aria-pressed="false">Tiefdruck</button><button aria-pressed="false">Malerei</button>
+</div>
+<div id="wand" aria-live="polite"></div>
+</div>
+</section>
+<section class="wrap block info" id="ueber">
+<div><p class="label">Über die Künstlerin</p><h2>Christiane<br>Pönisch</h2>
+<p class="offen">[[PLATZHALTER: Biografie und künstlerischer Werdegang]]</p></div>
+<div class="portraet offen">[[PLATZHALTER: Porträt]]</div>
+</section>
+<section class="dunkel" id="kontakt">
+<div class="wrap block info"><h2>Kontakt</h2><div class="offen"><p id="mail">[[PLATZHALTER: E-Mail-Adresse]]</p><p>[[PLATZHALTER: Social Media]]</p></div></div>
+</section>
+</main>
+<footer class="wrap"><a class="marke" href="#anfang">Christiane Pönisch ↑</a><button data-recht>Impressum</button><button data-recht>Datenschutz</button></footer>
+<dialog id="recht" aria-labelledby="thema"><h2 id="thema"></h2><p></p><form method="dialog"><button class="cta">Schließen</button></form></dialog>
+<dialog id="lupe" aria-label="Werkansicht"><div class="leiste"><span id="stand"></span><button aria-label="Schließen" autofocus>×</button></div>
+<div id="gross"></div><div class="leiste"><button aria-label="Vorheriges Werk">←</button><div id="daten"></div><button aria-label="Nächstes Werk">→</button></div></dialog>
+</body></html>
