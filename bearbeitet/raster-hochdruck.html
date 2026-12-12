@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rastervorschau – Hochdruck</title>
+<style>
+:root{--cols:3;--ratio:2/3;--gap:24px}
+*{box-sizing:border-box} body{margin:0;font:15px/1.5 Georgia,serif;color:#222;background:#fbfaf7}
+header{position:sticky;top:0;z-index:5;background:#fbfaf7;border-bottom:1px solid #e6e3dc;padding:12px 24px;font-family:system-ui,sans-serif;font-size:13px}
+header .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+header button{font:inherit;padding:6px 10px;border:1px solid #ccc;background:#fff;cursor:pointer}
+header button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+header label{margin-left:12px} main{padding:32px 24px;max-width:1400px;margin:0 auto}
+h2{font-weight:400;margin:0 0 4px} .hint{color:#777;font-family:system-ui;font-size:13px;margin:0 0 24px}
+figure{margin:0} figcaption{font-size:13px;color:#555;padding-top:8px}
+img{display:block;max-width:100%}
+.crop img{object-fit:cover} .nocrop img{object-fit:contain}
+/* standard + bild */
+.g-standard,.g-bild{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap)}
+.g-standard img{width:100%;aspect-ratio:var(--ratio)}
+.g-bild figure{display:flex;flex-direction:column}
+.g-bild .frame{aspect-ratio:var(--ratio);display:flex;align-items:var(--align,center);justify-content:center;background:transparent}
+.g-bild.nocrop img{max-height:100%;width:auto;margin:auto}
+.g-bild.crop img{width:100%;height:100%}
+/* kachel */
+.g-kachel{columns:var(--cols);column-gap:var(--gap)} .g-kachel figure{break-inside:avoid;margin-bottom:var(--gap)}
+.g-kachel img{width:100%}
+.g-kachel figure{opacity:0;transform:translateY(16px);transition:.5s} .g-kachel figure.in{opacity:1;transform:none}
+/* flow */
+.g-flow{display:flex;flex-wrap:wrap;gap:var(--gap)} .g-flow figure{flex-grow:var(--ar);flex-basis:calc(var(--ar) * 240px)}
+.g-flow img{width:100%;height:auto}
+.g-flow::after{content:"";flex-grow:999}
+/* streu */
+.g-streu{position:relative} .g-streu figure{width:calc(100% / (var(--cols) + 1));position:absolute}
+.g-streu img{width:100%}
+/* slider */
+.g-slider{display:flex;gap:48px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 15%}
+.g-slider figure{flex:0 0 70%;scroll-snap-align:center;text-align:center}
+.g-slider img{max-height:70vh;width:auto;margin:0 auto}
+/* diashow */
+.g-diashow .stage{display:flex;align-items:center;gap:16px}
+.g-diashow .stage img{max-height:70vh;margin:0 auto} .g-diashow .stage figure{flex:1;text-align:center}
+.g-diashow .arrow{font-size:28px;background:none;border:0;cursor:pointer;padding:12px}
+.g-diashow .thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:16px}
+.g-diashow .thumbs img{height:72px;width:auto;cursor:pointer;opacity:.5} .g-diashow .thumbs img.on{opacity:1}
+/* detail */
+.g-detail{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:calc(var(--gap)*1.5)}
+.g-detail figure{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:var(--align,center)}
+.g-detail img{width:100%;aspect-ratio:1;object-fit:contain}
+/* feature */
+.g-feature figure{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:var(--align,center);margin-bottom:96px}
+.g-feature img{width:100%;max-height:85vh;object-fit:contain}
+/* einzel */
+.g-einzel figure{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-bottom:10vh}
+.g-einzel img{max-height:80vh;width:auto}
+@media (max-width:700px){:root{--cols:1!important}.g-feature figure,.g-detail figure{grid-template-columns:1fr}}
+</style><style>.g-streu figcaption{text-align:left}</style></head><body>
+<header>
+ <div class="row" id="types"></div>
+ <div class="row">
+  <label>Spalten <select id="cols"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <label>Zuschnitt <select id="crop"><option value="crop">beschnitten</option><option value="nocrop" selected>unbeschnitten</option></select></label>
+  <label>Seitenverhältnis <select id="ratio"><option value="1/1">1:1</option><option value="3/2">3:2</option><option value="2/3" selected>2:3</option><option value="4/5">4:5</option></select></label>
+  <label>Ausrichtung <select id="align"><option value="start">oben</option><option value="center" selected>mittig</option><option value="end">unten</option></select></label>
+ </div>
+</header>
+<main><h2 id="title"></h2><p class="hint" id="hint"></p><div id="view"></div></main>
+<script>
+const IMAGES=[{"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.10.37.webp", "name": "Werkfoto 17"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (2).webp", "name": "Werkfoto 20"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (3).webp", "name": "Werkfoto 21"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (4).webp", "name": "Werkfoto 22"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (5).webp", "name": "Werkfoto 23"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (6).webp", "name": "Werkfoto 24"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (7).webp", "name": "Werkfoto 25"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56 (8).webp", "name": "Werkfoto 26"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.56.webp", "name": "Werkfoto 27"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.26.57.webp", "name": "Werkfoto 28"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.27.02.webp", "name": "Werkfoto 29"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.27.03 (1).webp", "name": "Werkfoto 30"}, {"src": "../Werke/Druckgrafik/Hochdruck/WhatsApp Image 2026-12-12 at 14.27.03.webp", "name": "Werkfoto 31"}], TYPES=[["standard", "Standard"], ["kachel", "Kachelraster"], ["flow", "Flow-Grid"], ["streu", "Streuliste"], ["slider", "Slider"], ["diashow", "Diashow"], ["detail", "Detailraster"], ["bild", "Bildraster"], ["feature", "Feature-Raster"], ["einzel", "Große Einzelbilder"]];
+const HINTS={standard:"Flexibles Raster, Zuschnitt und Seitenverhältnis einstellbar.",kachel:"Masonry: gleich breite Spalten – gut für Hochformate.",flow:"Zeilen gleicher Höhe, Breiten variieren – gut für Querformate.",streu:"Gleich breite Bilder, locker verteilt.",slider:"Karussell, seitlich scrollen.",diashow:"Großes Bild oben, Miniaturen darunter.",detail:"Kleine Bilder, Bildunterschrift daneben.",bild:"Bild über der Bildunterschrift in unsichtbarem Rahmen.",feature:"Bild groß links, Bildunterschrift rechts.",einzel:"Ein Werk pro Bildschirmhöhe."};
+let type="streu"; const $=s=>document.querySelector(s), root=document.documentElement;
+const cap=i=>`<figcaption>${i.name}</figcaption>`;
+function fig(i,extra=""){return `<figure ${extra}><img src="${i.src}" alt="">${cap(i)}</figure>`}
+function render(){
+  const v=$('#view'), crop=$('#crop').value; v.className=`g-${type} ${crop}`;
+  $('#title').textContent=TYPES.find(t=>t[0]===type)[1]; $('#hint').textContent=HINTS[type];
+  if(type==="flow") v.innerHTML=IMAGES.map(i=>fig(i,`style="--ar:${i.ar||1}"`)).join("");
+  else if(type==="bild") v.innerHTML=IMAGES.map(i=>`<figure><div class="frame"><img src="${i.src}" alt=""></div>${cap(i)}</figure>`).join("");
+  else if(type==="detail") v.innerHTML=IMAGES.map(i=>`<figure><img src="${i.src}" alt=""><figcaption>${i.name}<br>Titel · Jahr<br>Technik<br>Maße</figcaption></figure>`).join("");
+  else if(type==="feature") v.innerHTML=IMAGES.map(i=>`<figure><img src="${i.src}" alt=""><figcaption><strong>${i.name}</strong><br>Jahr · Technik · Maße<br><br>Kurzer Gedanke zur Entstehung.</figcaption></figure>`).join("");
+  else if(type==="diashow"){
+    v.innerHTML=`<div class="stage"><button class="arrow" id="prev">‹</button><figure id="main"></figure><button class="arrow" id="next">›</button></div><div class="thumbs">${IMAGES.map((i,n)=>`<img src="${i.src}" data-n="${n}" alt="">`).join("")}</div>`;
+    let cur=0; const show=n=>{cur=(n+IMAGES.length)%IMAGES.length;$('#main').innerHTML=`<img src="${IMAGES[cur].src}" alt="">${cap(IMAGES[cur])}`;v.querySelectorAll('.thumbs img').forEach((t,k)=>t.classList.toggle('on',k===cur));};
+    $('#prev').onclick=()=>show(cur-1); $('#next').onclick=()=>show(cur+1);
+    v.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>show(+t.dataset.n)); show(0);
+  } else v.innerHTML=IMAGES.map(i=>fig(i)).join("");
+  if(type==="kachel"){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));v.querySelectorAll('figure').forEach(f=>io.observe(f));}
+  if(type==="streu") layoutScatter(v);
+}
+function layoutScatter(v){
+ const W=v.clientWidth,cols=W<540?1:W<800?2:+$('#cols').value,w=W/cols,heights=Array(cols).fill(0);
+ [...v.children].forEach((f,n)=>{
+ const c=heights.indexOf(Math.min(...heights)),y=heights[c]+((n*37)%5)*w*.065;
+ f.style.width=w*.84+'px'; f.style.left=(c*w+(n%2?.13:.025)*w)+'px';f.style.top=y+'px';
+ heights[c]=y+f.offsetHeight+44;
+ });v.style.height=Math.max(...heights)+'px';
+}
+TYPES.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{type=k;sync();render()};b.dataset.k=k;$('#types').append(b)});
+function sync(){document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===type));
+  root.style.setProperty('--cols',$('#cols').value);root.style.setProperty('--ratio',$('#ratio').value);root.style.setProperty('--align',$('#align').value);}
+['cols','crop','ratio','align'].forEach(id=>$('#'+id).onchange=()=>{sync();render()});
+Promise.all(IMAGES.map(i=>new Promise(r=>{const im=new Image();im.onload=()=>{i.ar=im.naturalWidth/im.naturalHeight;r()};im.onerror=r;im.src=i.src}))).then(()=>{sync();render()});
+addEventListener('resize',()=>{if(type==="streu")render()});
+</script></body></html>
