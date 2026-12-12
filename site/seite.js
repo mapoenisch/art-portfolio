@@ -16,7 +16,9 @@ function verteilen(){
     const x = boden.indexOf(Math.min(...boden));
     const oben = boden[x]+(n===1?0:((i*37)%5)*spalte*.065);
     el.style.width = spalte*(n===1?.93:.84)+'px';
-    el.style.left = spalte*(x+(n===1?(i%2?.07:0):(i%2?.13:.025)))+'px';
+    // Den seitlichen Versatz begrenzen, damit zwischen Nachbarbildern Platz bleibt.
+    const versatz = n === 1 ? (i % 2 ? .07 : 0) : (i % 2 ? .10 : .06);
+    el.style.left = spalte * (x + versatz) + 'px';
     el.style.top = oben+'px';
     boden[x] = oben+el.offsetHeight+(n===1?42:66);
   });
