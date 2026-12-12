@@ -13,19 +13,14 @@ header{height:80px;justify-content:space-between}
 nav a,.gruppen button,footer button,#menu{padding-block:13px;border-bottom:1px solid transparent}
 nav a:hover,footer button:hover,.gruppen button:hover,.gruppen button[aria-pressed=true]{border-color:currentColor}
 #menu{display:none}
-.hero{display:grid;grid-template-columns:40fr 57fr;gap:3%;padding-top:36px;padding-bottom:clamp(54px,6vw,88px)}
 .intro{display:flex;flex-direction:column;align-items:flex-start}
-.intro .label,.info .label{color:var(--ton)}
+.info .label{color:var(--ton)}
 h1,h2{font-weight:400;line-height:.98;letter-spacing:-.065em;font-size:clamp(58px,7vw,98px)}
-h1{margin:clamp(34px,4vw,68px) 0 24px}
 .offen{font-size:14px;opacity:.82;overflow-wrap:anywhere}
 .cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:0 24px;height:50px;margin:32px 0 54px;transition:background .2s}
 .cta:hover{background:#634735}
 .cta span{font-size:19px}
 picture,img{display:block;width:100%;height:auto}
-.titel{position:relative;min-height:clamp(540px,53vw,760px)}
-.titel img{position:absolute;height:100%;object-fit:cover;object-position:67% center}
-.mini{width:63%;margin-top:auto;cursor:zoom-in}
 .dunkel,#lupe{background:var(--tinte);color:var(--papier)}
 .block{padding-block:clamp(68px,8vw,120px)}
 .zeile,.leiste{justify-content:space-between}
@@ -36,7 +31,7 @@ picture,img{display:block;width:100%;height:auto}
 #wand{position:relative}
 #wand figure{position:absolute;margin:0}
 #wand button{display:block;width:100%;cursor:zoom-in;transition:opacity .2s}
-#wand button:hover,.mini:hover{opacity:.86}
+#wand button:hover{opacity:.86}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 figcaption small,#daten small{display:block;font-size:12px;color:#cdc3b7;margin-top:3px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
@@ -62,12 +57,8 @@ header{position:relative;height:74px}
 nav{display:none;position:absolute;inset:100% 0 auto;background:var(--papier);padding:0 var(--rand) 28px;z-index:2}
 nav a{display:block}
 #menu[aria-expanded=true]+nav{display:block}
-.hero,.info{display:flex;flex-direction:column;gap:32px;align-items:stretch}
-.hero{padding-top:24px}
-h1{font-size:clamp(56px,15vw,86px);margin:28px 0 16px}
+.info{display:flex;flex-direction:column;gap:32px;align-items:stretch}
 .cta{margin:24px 0 0}
-.mini{display:none}
-.titel{min-height:0;aspect-ratio:1/1}
 .gruppen{gap:0;justify-content:space-between;margin:22px 0 36px}
 .gruppen button{letter-spacing:.08em}
 .info h2{margin:20px 0}
@@ -77,3 +68,20 @@ footer .marke{width:100%}
 #daten small{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.zitat{font-size:14px}
+.hero{position:relative;isolation:isolate;color:white;background:#151515;min-height:max(56.25vw,100svh - 80px,510px)}
+.hero picture{position:absolute;inset:0;z-index:-2}
+.hero img{height:100%;object-fit:cover;object-position:56% center;filter:grayscale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.42) 36%,transparent 65%)}
+.intro{padding-top:clamp(90px,18.75vw,275px);padding-bottom:60px}
+h1{font-size:clamp(40px,5vw,76px);margin:0 0 20px;letter-spacing:-.055em;line-height:1.04}
+.hero .cta{margin-bottom:0}
+@media(max-width:760px){
+.hero{min-height:max(100svh - 74px,560px)}
+.hero img{object-position:61% center}
+.hero::before{background:linear-gradient(170deg,rgba(0,0,0,.74),rgba(0,0,0,.36) 35%,transparent 57%)}
+.intro{padding-top:clamp(46px,9vh,84px)}
+h1{font-size:10vw}
+.hero .cta{margin-top:24px}
+}

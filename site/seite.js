@@ -44,7 +44,6 @@ wand.onclick=e=>{
   const button=e.target.closest('button');
   if(button) zeigen(Number(button.dataset.index));
 };
-$('.mini').onclick=()=>{gruppe(gruppen[0]);zeigen(auswahl.findIndex(w=>w.id===24))};
 const [closeButton,prev,next] = lupe.querySelectorAll('button');
 closeButton.onclick=()=>lupe.close();
 prev.onclick=()=>zeigen(index-1);

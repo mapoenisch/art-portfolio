@@ -34,10 +34,12 @@
     ]
   },
   "startseite": {
-    "einstieg": "Foto von Christiane Pönisch",
+    "einstieg": "Foto von Christiane Pönisch in Schwarzweiß über die gesamte Breite",
     "text": "Später ein Zitat",
     "text_inhalt": "offen",
-    "foto": "../WhatsApp Image 2026-12-12 at 15.21.30.jpeg"
+    "foto": "../WhatsApp Image 2026-12-12 at 15.21.30.jpeg",
+    "ueberschrift": "Malerei und Grafik",
+    "button": "Arbeiten ansehen"
   },
   "ueber": {
     "tonfall": "offen",
