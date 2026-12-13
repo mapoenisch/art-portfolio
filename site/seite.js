@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const wand = $('#wand'), lupe = $('#lupe'), menu = $('#menu');
 const gruppen = [...document.querySelectorAll('.gruppen button')];
-let auswahl, index;
+let auswahl, index, ersteAnsicht = true;
 const bild = (w, sofort=false) => {
   const alt = [w.titel || w.motiv,w.technik || w.gruppe,w.jahr].filter(Boolean).join(', ');
   return `<picture><source srcset="bilder/${w.id}.webp" type="image/webp"><img src="bilder/${w.id}.jpg" width="${w.breite}" height="${w.hoehe}" alt="${alt}" loading="${sofort?'eager':'lazy'}"></picture>`;
@@ -28,7 +28,9 @@ function gruppe(button){
   gruppen.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   auswahl = werke.filter(w=>w.gruppe===button.textContent);
   $('#zahl').textContent = auswahl.length ? auswahl.length+' Werke':'';
-  wand.innerHTML = auswahl.map((w,i)=>`<figure><button data-index="${i}">${bild(w)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('') || '<p>[[PLATZHALTER: Werke der Malerei]]</p>';
+  wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w,i<3)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('') || '<p>[[PLATZHALTER: Werke der Malerei]]</p>';
+  if(!ersteAnsicht) wand.classList.add('einblenden');
+  ersteAnsicht = false;
   verteilen();
 }
 gruppen.forEach(b=>b.onclick=()=>gruppe(b));
