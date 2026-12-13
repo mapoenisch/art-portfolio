@@ -6,43 +6,29 @@
 <meta name="robots" content="noindex">
 <title>Christiane Pönisch – Malerei und Grafik</title>
 <link rel="stylesheet" href="stil.css">
-<style>
-main{position:relative;isolation:isolate;color:white;background:#151515;min-height:max(56.25vw,100svh - 80px,510px)}
-main picture{position:absolute;inset:0;z-index:-2}
-main img{height:100%;object-fit:cover;object-position:56% center;filter:grayscale(1)}
-main::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.42) 36%,transparent 65%)}
-.intro{padding-top:clamp(90px,18.75vw,275px);padding-bottom:60px}
-h1{font-size:clamp(40px,5vw,76px);margin:0 0 20px;letter-spacing:-.055em;line-height:1.04}
-.cta{margin-bottom:0}
-@media(max-width:760px){
-main{min-height:max(100svh - 74px,560px)}
-main img{object-position:61% center}
-main::before{background:linear-gradient(170deg,rgba(0,0,0,.74),rgba(0,0,0,.36) 35%,transparent 57%)}
-.intro{padding-top:clamp(46px,9vh,84px)}
-h1{font-size:10vw}
-.cta{margin-top:24px}
-}
-</style>
 </head>
 <body>
 <header class="wrap">
-<a class="marke" href="./">Christiane Pönisch</a>
+<a class="marke" href="./index.html">Christiane Pönisch</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menü</button>
 <nav id="nav" aria-label="Hauptmenü">
-<a href="./#arbeiten">Arbeiten</a><a href="./#ueber">Über Christiane Pönisch</a><a href="./#kontakt">Kontakt</a>
+<a href="./index.html#arbeiten">Arbeiten</a><a href="./index.html#ueber">Über Christiane Pönisch</a><a href="./index.html#kontakt">Kontakt</a>
 </nav>
 </header>
 <main>
-<picture><source srcset="bilder/christiane.webp" type="image/webp"><img src="bilder/christiane.jpg" width="1328" height="747" alt="Christiane Pönisch zeichnet im Grünen zwischen alten Steinsäulen."></picture>
+<section class="hero">
+<picture><source srcset="bilder/christiane.webp" type="image/webp"><img src="bilder/christiane.jpg" width="1328" height="747" alt="Christiane Pönisch zeichnet im Grünen zwischen alten Steinsäulen." fetchpriority="high" decoding="async"></picture>
 <div class="intro wrap">
 <h1>Malerei und Grafik</h1>
-<p style="font-size:14px">[[PLATZHALTER: Zitat]]</p>
-<a class="cta" href="./#arbeiten">Arbeiten ansehen <span aria-hidden="true">↓</span></a>
+<p class="zitat">[[PLATZHALTER: Zitat]]</p>
+<a class="cta" href="./index.html#arbeiten">Arbeiten ansehen <span aria-hidden="true">↓</span></a>
 </div>
+</section>
 </main>
 <script>
 const menu=document.querySelector('#menu');
 menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(e.target!==menu)menu.setAttribute('aria-expanded','false')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');menu.focus()}});
 </script>
 </body></html>
