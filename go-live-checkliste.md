@@ -1,13 +1,13 @@
 # Go-Live-Checkliste – Art-Portfolio Christiane Pönisch
 
 Stand: 13.12.2026
-Grundlage: `AGENTS.md`, `countdown-to-deploy-checkliste.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, Git-Status und Bildmetadaten.
+Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
 Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter und mit `noindex` ausgestattet. Für ein Go-Live fehlen vor allem Inhalte von der Künstlerin, die Domain und die SEO-/Hosting-Vorbereitung.
 
 ---
 
-## A. Inhaltliche Blocker (muss entschieden/geliefert werden)
+## 1. Inhaltliche Blocker (muss entschieden/geliefert werden)
 
 ### Werke und Werktitel
 
@@ -33,7 +33,7 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ---
 
-## B. SEO- und Deploy-Vorbereitung (aus AGENTS.md, noch komplett offen)
+## 2. SEO- und technische Deploy-Vorbereitung (aus AGENTS.md, noch komplett offen)
 
 - [ ] **Domain festlegen.** Ohne sie können Canonical, Open Graph, `robots.txt` und `sitemap.xml` nicht final eingetragen werden. Auch die E-Mail-Domain hängt daran.
 - [ ] **`<meta name="description">`** mit 140–160 Zeichen ergänzen.
@@ -47,7 +47,7 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ---
 
-## C. Bilder und Performance
+## 3. Bilder und Performance
 
 - [ ] **Bilddateien heißen nur `1.webp` … `32.webp`.** Laut AGENTS.md sind sprechende Namen gewünscht (`christiane-poenisch-werktitel-01.webp`). Das braucht die Werktitel und Änderungen in `werke.js`/`seite.js`.
 - [ ] **Keine Vorschaubilder.** Die Übersicht lädt dieselben großen Dateien wie die Detailansicht – bei 31 Werken ein erhebliches Ladegewicht.
@@ -59,29 +59,53 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ---
 
-## D. Hosting, Google und Sichtbarkeit (aus `countdown-to-deploy-checkliste.md`)
+## 4. Hosting, Google und Sichtbarkeit (Off-Page)
 
-- [ ] **Domain-Strategie entscheiden:** Hauptdomain mit `oe`, optional `ö`-Domain mit 301-Redirect. In der Checkliste steht noch der Platzhalter `vorname-noechname.de` (Tippfehler).
-- [ ] **Cloudflare Pages einrichten:** Repo verbinden, Build-Output exakt `site`, SSL/TLS aktiv.
-- [ ] **Bot-Zugriff in Cloudflare prüfen** (Bot Fight Mode darf Googlebot nicht blocken).
-- [ ] **Google Search Console:** Domain-Property anlegen, TXT-Verifizierung über Cloudflare, Sitemap einreichen, Indexierung beantragen.
-- [ ] **Digitale Identität:** Website-Link in LinkedIn, Xing, Instagram o. ä., einheitliche Namensschreibung, E-Mail-Signatur.
-- [ ] **Backlinks und Verzeichnisse** (langfristig).
-- [ ] **`rohfotos/` separat sichern:** 28 MB Originale sind nur lokal und bewusst nicht in Git (README weist darauf hin). Ohne Backup droht Datenverlust.
+Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google, soziale Netzwerke), damit das Portfolio unter dem Namen gefunden wird und an Relevanz gewinnt.
+
+### Phase 1: Vorbereitung und Hosting (Cloudflare)
+
+- [ ] **Domain-Strategie prüfen:** Hauptdomain konsequent mit `oe` nutzen (z. B. `vorname-nachname.de`).
+  - *Optional:* Falls die Domain mit echtem `ö` noch frei und günstig ist, zusätzlich registrieren und unter **Rules → Redirect Rules** eine dauerhafte `301`-Weiterleitung auf die `oe`-Domain einrichten.
+- [ ] **Cloudflare Pages Deployment einrichten:**
+  - Git-Repository mit Cloudflare Pages verbinden.
+  - **Build output directory** exakt auf `site` setzen (damit `rohfotos/`, `scripts/` und `portfolio.config.json` nicht öffentlich erreichbar sind).
+  - SSL/TLS aktivieren und prüfen, dass die Seite sauber über `https://` erreichbar ist.
+- [ ] **Bot-Zugriff in Cloudflare erlauben:** Unter **Security → Bots** prüfen, dass verifizierte Suchmaschinen-Bots (z. B. Googlebot) nicht durch einen zu strengen *Bot Fight Mode* blockiert werden.
+
+### Phase 2: Google Search Console (sofort nach Go-Live)
+
+- [ ] **Property anlegen:** Property-Typ **„Domain“** wählen (deckt alle Varianten mit/ohne `www` und `https` ab).
+- [ ] **Inhaberschaft über Cloudflare bestätigen:** `TXT`-Verifizierungscode in Cloudflare unter **DNS → Records** als `TXT`-Eintrag mit Namen `@` anlegen (oder automatische Cloudflare-Verifizierung nutzen), dann in der Search Console bestätigen.
+- [ ] **Sitemap einreichen:** Unter **„Sitemaps“** `sitemap.xml` eintragen und senden.
+- [ ] **Indexierung anstoßen:** Startseiten-URL in der **„URL-Prüfung“** eingeben und **„Indexierung beantragen“**.
+
+### Phase 3: Digitale Identität verknüpfen (Vertrauenssignale für Google)
+
+- [ ] **Social-Media- und Berufsprofile aktualisieren:** Website-Link in der Bio/Kontaktinfo aller aktiven Profile (LinkedIn, Xing, Instagram, GitHub, Behance, ArtStation, Dribbble, Mastodon …) und vollständigen Namen mit `ö` einheitlich schreiben.
+- [ ] **Branchenverzeichnisse und Kreativ-Plattformen:** Website in relevanten Künstler-, Designer- oder Entwicklerverzeichnissen hinterlegen, falls freiberuflich gearbeitet oder ausgestellt wird.
+- [ ] **E-Mail-Signatur anpassen:** Portfolio-Link in private und geschäftliche Signatur aufnehmen.
+
+### Phase 4: Bekanntheit steigern und Backlinks sammeln (langfristig)
+
+- [ ] **Erwähnungen bei Projekten und Kollaborationen anfragen:** Bei Ausstellungen, Artikeln, Kunden/Partnern um Namensnennung mit direktem Link bitten.
+- [ ] **Eigene Inhalte teilen:** Launch und neue Werk-Updates auf sozialen Kanälen posten.
+- [ ] **Google-Suche regelmäßig prüfen (nach ca. 3–14 Tagen):** `site:deine-domain-mit-oe.de` testen, Namen einmal mit `ö` und einmal mit `oe` im Inkognito-Fenster suchen, in der Search Console unter **„Leistung“** die Suchbegriffe beobachten.
 
 ---
 
-## E. Qualitätssicherung und Aufräumen
+## 5. Qualitätssicherung und Aufräumen
 
 - [ ] **Lighthouse-Lauf** (Performance, Accessibility, Best Practices, SEO) nach Fertigstellung; Ziel 90–100.
 - [ ] **Mobile/Desktop testen:** Menü, Werkgruppen-Umschaltung, Lightbox mit Pfeiltasten/Escape, reduzierte Bewegung. Die Streuliste wird per JS absolut positioniert; ein ResizeObserver setzt dabei die Höhe – auf echten Geräten gegenprüfen.
 - [ ] **`.DS_Store`** im Projektwurzelverzeichnis löschen (ist bereits in `.gitignore`).
 - [ ] **`AGENTS.md` „Stand der Umsetzung“ aktualisieren**, sobald Punkte erledigt sind, und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind aktuell identisch).
 - [ ] **`portfolio.config.json` `offene_punkte`** abarbeiten und danach leeren.
+- [ ] **`rohfotos/` separat sichern:** 28 MB Originale sind nur lokal und bewusst nicht in Git (README weist darauf hin). Ohne Backup droht Datenverlust.
 
 ---
 
-## F. Was schon gut ist
+## 6. Was schon gut ist
 
 - Struktur, Registrierung und Navigation funktionieren; `lang="de"`, Titel mit „ö“, `noindex` ist korrekt gesetzt.
 - Semantisches HTML (`figure`/`figcaption`), Lightbox, Tastaturbedienung und `prefers-reduced-motion` sind umgesetzt.
@@ -89,10 +113,11 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ---
 
-## Empfohlene Reihenfolge vor Go-Live
+## 7. Empfohlene Reihenfolge
 
 1. Werktitel/Jahr/Technik, Biografie, Kontakt, Impressum/Datenschutz und Domain beschaffen bzw. entscheiden.
 2. Bildoptimierung und sprechende Dateinamen.
 3. SEO-Metadaten, `robots.txt` und `sitemap.xml`.
 4. `noindex` entfernen und Lighthouse prüfen.
 5. Cloudflare Pages deployen, Search Console einrichten.
+6. Social-Profile verknüpfen und Sitemap einreichen.
