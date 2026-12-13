@@ -33,7 +33,7 @@ Dann <http://localhost:8000> öffnen.
    ```
 4. WebP und JPG mit der nächsten freien Nummer nach `site/bilder/` kopieren, Eintrag in `site/werke.js` ergänzen und die Zuordnung in `portfolio.config.json` (`bilder.nummern`) nachtragen.
 
-Titel, Jahr und Technik stehen in `site/werke.js`.
+Titel, Jahr, Maße und Technik stehen in `site/werke.js`.
 
 ## Gestaltung
 

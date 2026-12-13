@@ -6,7 +6,7 @@ const bild = (w, sofort=false) => {
   const alt = [w.titel || w.motiv,w.technik || w.gruppe,w.jahr].filter(Boolean).join(', ');
   return `<picture><source srcset="bilder/${w.id}.webp" type="image/webp"><img src="bilder/${w.id}.jpg" width="${w.breite}" height="${w.hoehe}" alt="${alt}" loading="${sofort?'eager':'lazy'}"></picture>`;
 };
-const daten = w => `${w.titel || '[[PLATZHALTER: Titel]]'}<small>${w.jahr || '[[PLATZHALTER: Jahr]]'} · ${w.technik || w.gruppe}</small>`;
+const daten = w => `${w.id}. ${w.titel || w.motiv || '[[PLATZHALTER: Titel]]'}, ${w.jahr || '[[PLATZHALTER: Jahr]]'}<small>${w.masse || '[[PLATZHALTER: Maße]]'} · ${w.technik || w.gruppe}</small>`;
 function verteilen(){
   const breite = wand.clientWidth;
   const n = breite<540 ? 1 : breite<900 ? 2 : 3;

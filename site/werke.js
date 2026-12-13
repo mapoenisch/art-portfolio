@@ -7,7 +7,8 @@ const werke = [
     "hoehe": 1313,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 2,
@@ -17,7 +18,8 @@ const werke = [
     "hoehe": 862,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 3,
@@ -27,7 +29,8 @@ const werke = [
     "hoehe": 858,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 4,
@@ -37,7 +40,8 @@ const werke = [
     "hoehe": 781,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 5,
@@ -47,7 +51,8 @@ const werke = [
     "hoehe": 807,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 6,
@@ -57,7 +62,8 @@ const werke = [
     "hoehe": 856,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 7,
@@ -67,7 +73,8 @@ const werke = [
     "hoehe": 781,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 8,
@@ -77,7 +84,8 @@ const werke = [
     "hoehe": 769,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 9,
@@ -87,7 +95,8 @@ const werke = [
     "hoehe": 1161,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 10,
@@ -97,7 +106,8 @@ const werke = [
     "hoehe": 1253,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 11,
@@ -107,7 +117,8 @@ const werke = [
     "hoehe": 1230,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 12,
@@ -117,7 +128,8 @@ const werke = [
     "hoehe": 419,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 13,
@@ -127,7 +139,8 @@ const werke = [
     "hoehe": 2036,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 14,
@@ -137,7 +150,8 @@ const werke = [
     "hoehe": 2024,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 15,
@@ -147,7 +161,8 @@ const werke = [
     "hoehe": 998,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 16,
@@ -157,7 +172,8 @@ const werke = [
     "hoehe": 2398,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 17,
@@ -167,7 +183,8 @@ const werke = [
     "hoehe": 1179,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 19,
@@ -177,7 +194,8 @@ const werke = [
     "hoehe": 2062,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 20,
@@ -187,7 +205,8 @@ const werke = [
     "hoehe": 2398,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 21,
@@ -197,7 +216,8 @@ const werke = [
     "hoehe": 1432,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 22,
@@ -207,7 +227,8 @@ const werke = [
     "hoehe": 2018,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 23,
@@ -217,7 +238,8 @@ const werke = [
     "hoehe": 2262,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 24,
@@ -227,7 +249,8 @@ const werke = [
     "hoehe": 1698,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 25,
@@ -237,7 +260,8 @@ const werke = [
     "hoehe": 2400,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 26,
@@ -247,7 +271,8 @@ const werke = [
     "hoehe": 1806,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 27,
@@ -257,7 +282,8 @@ const werke = [
     "hoehe": 1464,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 28,
@@ -267,7 +293,8 @@ const werke = [
     "hoehe": 1992,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 29,
@@ -277,7 +304,8 @@ const werke = [
     "hoehe": 1464,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 30,
@@ -287,7 +315,8 @@ const werke = [
     "hoehe": 1754,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 31,
@@ -297,7 +326,8 @@ const werke = [
     "hoehe": 1668,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   },
   {
     "id": 32,
@@ -307,6 +337,7 @@ const werke = [
     "hoehe": 2186,
     "titel": "",
     "jahr": "",
-    "technik": ""
+    "technik": "",
+    "masse": ""
   }
 ];
