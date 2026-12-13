@@ -37,7 +37,7 @@
     "einstieg": "Foto von Christiane Pönisch in Schwarzweiß über die gesamte Breite",
     "text": "Später ein Zitat",
     "text_inhalt": "offen",
-    "foto": "../WhatsApp Image 2026-12-12 at 15.21.30.jpeg",
+    "foto": "rohfotos/WhatsApp Image 2026-12-12 at 15.21.30.jpeg",
     "ueberschrift": "Malerei und Grafik",
     "button": "Arbeiten ansehen"
   },
@@ -58,7 +58,7 @@
     "impressum_quelle": "offen"
   },
   "bilder": {
-    "quelle": "../Werke",
+    "quelle": "rohfotos",
     "padding": {
       "WhatsApp Image 2026-12-12 at 14.10.27.jpeg": 0.02,
       "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg": 0.02,
@@ -228,12 +228,47 @@
       30,
       31,
       32
+    ],
+    "nummern": {
+      "1": "WhatsApp Image 2026-12-12 at 14.10.27.jpeg",
+      "2": "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg",
+      "3": "WhatsApp Image 2026-12-12 at 14.10.28 (2).jpeg",
+      "4": "WhatsApp Image 2026-12-12 at 14.10.28 (3).jpeg",
+      "5": "WhatsApp Image 2026-12-12 at 14.10.28 (4).jpeg",
+      "6": "WhatsApp Image 2026-12-12 at 14.10.28 (5).jpeg",
+      "7": "WhatsApp Image 2026-12-12 at 14.10.28 (6).jpeg",
+      "8": "WhatsApp Image 2026-12-12 at 14.10.28 Kopie.jpeg",
+      "9": "WhatsApp Image 2026-12-12 at 14.10.28.jpeg",
+      "10": "WhatsApp Image 2026-12-12 at 14.10.29 (1).jpeg",
+      "11": "WhatsApp Image 2026-12-12 at 14.10.29.jpeg",
+      "12": "WhatsApp Image 2026-12-12 at 14.10.36.jpeg",
+      "13": "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg",
+      "14": "WhatsApp Image 2026-12-12 at 14.10.37 (2).jpeg",
+      "15": "WhatsApp Image 2026-12-12 at 14.10.37 (3).jpeg",
+      "16": "WhatsApp Image 2026-12-12 at 14.10.37 (4).jpeg",
+      "17": "WhatsApp Image 2026-12-12 at 14.10.37.jpeg",
+      "19": "WhatsApp Image 2026-12-12 at 14.26.56 (1).jpeg",
+      "20": "WhatsApp Image 2026-12-12 at 14.26.56 (2).jpeg",
+      "21": "WhatsApp Image 2026-12-12 at 14.26.56 (3).jpeg",
+      "22": "WhatsApp Image 2026-12-12 at 14.26.56 (4).jpeg",
+      "23": "WhatsApp Image 2026-12-12 at 14.26.56 (5).jpeg",
+      "24": "WhatsApp Image 2026-12-12 at 14.26.56 (6).jpeg",
+      "25": "WhatsApp Image 2026-12-12 at 14.26.56 (7).jpeg",
+      "26": "WhatsApp Image 2026-12-12 at 14.26.56 (8).jpeg",
+      "27": "WhatsApp Image 2026-12-12 at 14.26.56.jpeg",
+      "28": "WhatsApp Image 2026-12-12 at 14.26.57.jpeg",
+      "29": "WhatsApp Image 2026-12-12 at 14.27.02.jpeg",
+      "30": "WhatsApp Image 2026-12-12 at 14.27.03 (1).jpeg",
+      "31": "WhatsApp Image 2026-12-12 at 14.27.03.jpeg",
+      "32": "WhatsApp Image 2026-12-12 at 14.28.58.jpeg"
+    },
+    "nicht_verwendet": [
+      "WhatsApp Image 2026-12-12 at 14.10.38.jpeg"
     ]
   },
   "werkgruppen": [
     {
       "name": "Hochdruck",
-      "ordner": "Werke/Druckgrafik/Hochdruck",
       "zugeordnet": [
         "WhatsApp Image 2026-12-12 at 14.10.37",
         "WhatsApp Image 2026-12-12 at 14.26.56 (2)",
@@ -281,7 +316,6 @@
     },
     {
       "name": "Tiefdruck",
-      "ordner": "Werke/Druckgrafik/Tiefdruck",
       "zugeordnet": [
         "WhatsApp Image 2026-12-12 at 14.10.27",
         "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
@@ -362,13 +396,11 @@
     },
     {
       "name": "Malerei",
-      "ordner": "Werke/Malerei",
       "zugeordnet": []
     }
   ],
   "vorlage": {
-    "url": "https://we.inc/site-previews/ms-interior-design-linea.html",
-    "analyse": "site/VORLAGE-ANALYSE.md"
+    "url": "https://we.inc/site-previews/ms-interior-design-linea.html"
   },
   "offene_punkte": [
     "startseite.text_inhalt",
