@@ -201,7 +201,7 @@ def process_folder(
     output_dir: Path,
     padding: float = 0.02,
     wb_strength: float = 0.45,
-    max_edge: int = 2400,
+    max_edge: int = 2000,
     max_kb: int = 600,
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -253,7 +253,7 @@ if __name__ == "__main__":
     parser.add_argument("output_dir", type=Path, help="Zielordner für optimierte Bilder")
     parser.add_argument("--padding", type=float, default=0.02, help="Außenrand-Anteil (Standard: 0.02 = 2 %%)")
     parser.add_argument("--wb", type=float, default=0.45, help="Weißabgleich-Stärke 0.0–1.0 (Standard: 0.45)")
-    parser.add_argument("--max-edge", type=int, default=2400, help="Max. Kantenlänge in Pixeln (Standard: 2400)")
+    parser.add_argument("--max-edge", type=int, default=2000, help="Max. Kantenlänge in Pixeln (Standard: 2000)")
     parser.add_argument("--max-kb", type=int, default=600, help="Max. Dateigröße in KB (Standard: 600)")
     args = parser.parse_args()
 

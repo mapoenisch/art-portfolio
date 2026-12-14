@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("schriften/source-serif-4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("schriften/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root{--papier:#eee7dd;--tinte:#292623;--ton:#79523a;--rand:clamp(20px,4vw,40px);--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tinte);background:var(--papier)}
 *{box-sizing:border-box}
 body,h1,h2,p,figure{margin:0}
@@ -8,14 +24,16 @@ button:active{transform:scale(.97)}
 .wrap{max-width:1320px;padding-inline:var(--rand);margin:auto}
 header,footer,nav,.zeile,.gruppen,.leiste{display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
 header{height:80px;justify-content:space-between}
-.marke{font-size:23px;letter-spacing:-.05em}
-.label,nav,.cta,#menu,footer button,.gruppen button,#stand{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+.marke{font-size:23px;letter-spacing:-.02em}
+.label,nav,.cta,#menu,footer button,.gruppen button,#stand{font-size:.6875rem;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+nav,.cta,#menu{font-size:.8125rem;letter-spacing:.08em}
 nav a,.gruppen button,footer button,#menu{padding-block:13px;border-bottom:1px solid transparent;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 160ms var(--ease-out)}
 .gruppen button[aria-pressed=true]{border-color:currentColor}
 #menu{display:none}
 .intro{display:flex;flex-direction:column;align-items:flex-start}
 .info .label{color:var(--ton)}
-h1,h2{font-family:"Bodoni 72",Didot,"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;line-height:.98;letter-spacing:-.03em;font-size:clamp(58px,7vw,98px)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,1.35rem + 2.95vw,4rem)}
 .offen{font-size:14px;opacity:.82;overflow-wrap:anywhere}
 .cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:0 24px;height:50px;margin:32px 0 54px;transition:background 200ms var(--ease-out)}
 .cta span{font-size:19px}
@@ -33,7 +51,7 @@ picture,img{display:block;width:100%;height:auto}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 figcaption small,#daten small{display:block;font-size:12px;color:#cdc3b7;margin-top:3px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
-.info h2{font-size:clamp(52px,6vw,86px);margin:38px 0}
+.info h2{margin:38px 0}
 .portraet{aspect-ratio:4/5;display:grid;place-items:center;background:#dfd5c6}
 #kontakt p{margin-block:14px}
 #mail a{text-decoration:underline}
@@ -84,7 +102,7 @@ footer .marke{width:100%}
 @keyframes atem{0%,20%{filter:grayscale(1)}90%{filter:grayscale(0)}100%{filter:grayscale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.42) 36%,transparent 65%)}
 .intro{padding-top:clamp(90px,18.75vw,275px);padding-bottom:60px}
-h1{font-size:clamp(40px,5vw,76px);margin:0 0 20px;letter-spacing:-.02em;line-height:1.04}
+h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25rem,1.35rem + 3.8vw,4.75rem);margin:0 0 20px}
 .hero .cta{margin-bottom:0}
 .hero .intro>*{animation:einstieg 300ms var(--ease-out) both}
 .hero .intro>*:nth-child(2){animation-delay:100ms}
@@ -97,6 +115,5 @@ h1{font-size:clamp(40px,5vw,76px);margin:0 0 20px;letter-spacing:-.02em;line-hei
 .hero img{object-position:61% center}
 .hero::before{background:linear-gradient(170deg,rgba(0,0,0,.74),rgba(0,0,0,.36) 35%,transparent 57%)}
 .intro{padding-top:clamp(46px,9vh,84px)}
-h1{font-size:10vw}
 .hero .cta{margin-top:24px}
 }

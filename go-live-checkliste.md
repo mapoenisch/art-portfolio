@@ -1,9 +1,9 @@
 # Go-Live-Checkliste – Art-Portfolio Christiane Pönisch
 
-Stand: 13.12.2026
+Stand: 14.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter und mit `noindex` ausgestattet. Für ein Go-Live fehlen vor allem Inhalte von der Künstlerin, die Domain und die SEO-/Hosting-Vorbereitung.
+Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter und mit `noindex` ausgestattet. Die Domain `christiane-poenisch.de` ist festgelegt und die lokalen SEO-Dateien sind vorbereitet. Vor der Veröffentlichung fehlen Inhalte, die Rechtstexte und der Hosting-Abgleich.
 
 ---
 
@@ -11,51 +11,50 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ### Werke und Werktitel
 
-- [ ] **Alle 31 Werke haben weder Titel noch Jahr noch Technik.** In `site/werke.js` sind `titel`, `jahr` und `technik` bei jedem Eintrag leer. Dadurch zeigen alle Bildunterschriften und die Großansicht `[[PLATZHALTER: Titel]]` / `[[PLATZHALTER: Jahr]]`.
-- [ ] **Die `motiv`-Beschreibungen prüfen.** Texte wie „Dunkle Blüte mit langen Blättern“ wirken automatisch erzeugt. Sie landen als `alt`-Text und sollten von der Künstlerin bestätigt werden, sonst stimmen Bildbeschreibungen womöglich nicht.
-- [ ] **Werkgruppe „Malerei“ ist leer.** Der Button existiert in `site/index.html`, aber es gibt kein Malerei-Werk; beim Klick erscheint `[[PLATZHALTER: Werke der Malerei]]`. Entweder Werke ergänzen oder den Button vorerst entfernen (Entscheidung).
-- [ ] **Zuordnung und Ausschlüsse bestätigen:** Bild 18 fehlt absichtlich, `14.10.38` ist unter `nicht_verwendet`, `14.10.37 (1)` ist bei „warp“ übersprungen. Das sollte einmal freigegeben sein.
-- [ ] **Daten inkonsistent:** `freigegebene_druckansichten` in `portfolio.config.json` enthält u. a. die Nummern 1, 9, 13, 25 und 26 nicht, obwohl sie live sind. Klären, was dieses Feld bedeuten soll.
+- [ ] **Werkdaten vervollständigen.** In `site/werke.js` stehen 16 Werktitel, 21 Entstehungsjahre und 5 genaue Holzschnittangaben. Offen sind 14 Titel, 9 Jahre, sämtliche Maße und genauere Technikangaben für 25 Werke. Nr. 29 ist nach der Beschriftung auf dem Druck erfasst. Der Titel von Nr. 30 ist offen. Bei Werk 12 steht „3/6“ im Titelfeld. Die Angabe wirkt wie eine Auflagennummer und ist noch zu bestätigen.
+- [ ] **Malerei ergänzen.** Der Filter ist ausgeblendet, bis Werke für diese Gruppe vorliegen.
+- [x] **Doppelte Werkansicht bereinigt.** Bei „Gasse in Vejer II“ bleibt Nr. 13 in der Galerie. Nr. 32 liegt als Original weiterhin in `rohfotos/`. Nr. 18 bleibt unbelegt und Foto `14.10.38` außerhalb der Auswahl.
+- [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 30 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
 
 ### Startseite und Über
 
 - [ ] **Zitat fehlt** (`[[PLATZHALTER: Zitat]]` unter dem H1); `startseite.text_inhalt` steht auf „offen“.
 - [ ] **Porträt fehlt** (`[[PLATZHALTER: Porträt]]`, `ueber.portraet_datei: offen`).
 - [ ] **Biografie und künstlerischer Werdegang fehlen** (`[[PLATZHALTER: Biografie …]]`, `ueber.tonfall`/`eckdaten` offen).
-- [ ] **Entscheidung H1:** Laut `AGENTS.md` soll das `<h1>` der Name „Christiane Pönisch“ sein, aktuell steht dort „Malerei und Grafik“. Das widerspricht `startseite.ueberschrift` in der Config. Das muss entschieden werden (SEO-relevant).
+- [x] **Hauptüberschrift festgelegt.** „Malerei und Grafik“ bleibt die H1. „Christiane Pönisch“ steht sichtbar im Kopf und zusammen mit dem Thema im Seitentitel.
 
 ### Kontakt und Recht
 
-- [ ] **E-Mail-Adresse fehlt.** `adresse = ['', '']` in `site/seite.js`; deshalb bleibt der Platzhalter und es gibt keinen Mailto-Link.
+- [x] **Kontaktadresse eingebunden.** Der Link zu `kontakt@christiane-poenisch.de` wird aus zwei getrennten HTML-Angaben erzeugt.
 - [ ] **Social-Media-Profile fehlen** (`kontakt.social: offen`).
-- [ ] **Impressum und Datenschutzerklärung fehlen.** Die Dialoge zeigen nur `[[PLATZHALTER: Impressum]]` / `[[PLATZHALTER: Datenschutzerklärung]]`; `kontakt.impressum_quelle` ist offen. Für eine öffentliche, geschäftlich nutzbare Seite sind beides Pflichtangaben.
-- [ ] **Entscheiden:** Analytics/Cookies ja oder nein? Das beeinflusst Datenschutzerklärung und ggf. Consent-Banner.
+- [ ] **Impressum und Datenschutzerklärung fehlen.** Die Dialoge zeigen nur `[[PLATZHALTER: Impressum]]` / `[[PLATZHALTER: Datenschutzerklärung]]`; `kontakt.impressum_quelle` ist offen. Das Portfolio ist als nicht geschäftlich vorgesehen. Für eine öffentliche Seite sind die Anbieterkennzeichnung nach § 18 MStV und Datenschutzinformationen passend zur tatsächlichen Datenverarbeitung zu klären.
+- [ ] **Analytics für den Start entscheiden.** Empfehlung: ohne Analytics, Tracking-Cookies und extern eingebundene Dienste starten. Datenschutzinformationen zu Hosting und Kontakt bleiben zu klären.
 
 ---
 
-## 2. SEO- und technische Deploy-Vorbereitung (aus AGENTS.md, noch komplett offen)
+## 2. SEO- und technische Deploy-Vorbereitung
 
-- [ ] **Domain festlegen.** Ohne sie können Canonical, Open Graph, `robots.txt` und `sitemap.xml` nicht final eingetragen werden. Auch die E-Mail-Domain hängt daran.
-- [ ] **`<meta name="description">`** mit 140–160 Zeichen ergänzen.
-- [ ] **`<link rel="canonical">`** auf die endgültige Domain.
-- [ ] **Open Graph:** `og:title`, `og:description`, `og:image` (repräsentatives Werk), `og:url`.
-- [ ] **JSON-LD `Person`** mit `name` (ö), `alternateName` (oe) und `sameAs` für die Social-Profile.
+- [x] **Domain festgelegt:** `christiane-poenisch.de`. DNS, Erreichbarkeit und E-Mail-Empfang werden separat beim Hosting geprüft.
+- [x] **Meta-Beschreibung hinterlegt.** Sie fasst die Seite für Suchergebnisse zusammen; Google wählt das angezeigte Snippet.
+- [x] **Canonical gesetzt:** `https://christiane-poenisch.de/` ist die bevorzugte absolute HTTPS-Adresse der Startseite.
+- [x] **Open Graph gesetzt.** „Weststrand“ ist das Vorschaubild für geteilte Links.
+- [x] **JSON-LD `Person`** mit `name`, `alternateName` und Website-Adresse hinterlegt. `sameAs` ergänzen, sobald Social-Profile vorliegen.
 - [ ] **`noindex` erst ganz am Ende entfernen** (`<meta name="robots" content="noindex">` in `index.html`), wenn keine Platzhalter mehr existieren.
-- [ ] **`site/robots.txt`** und **`site/sitemap.xml`** anlegen (fehlen beide noch).
-- [ ] **Favicon / Touch-Icon** fehlt (nicht in AGENTS.md, aber für ein Go-Live sinnvoll; Entscheidung).
+- [x] **`site/robots.txt` und `site/sitemap.xml`** angelegt. Die Startseite behält bis zur Freigabe `noindex`.
+- [x] **Favicon und Touch-Icon** mit den Initialen CP eingebunden.
 - [ ] **Umlaut-Regel prüfen:** sichtbar „Pönisch“, in URLs/Dateinamen/E-Mail „poenisch“.
 
 ---
 
 ## 3. Bilder und Performance
 
-- [ ] **Bilddateien heißen nur `1.webp` … `32.webp`.** Laut AGENTS.md sind sprechende Namen gewünscht (`christiane-poenisch-werktitel-01.webp`). Das braucht die Werktitel und Änderungen in `werke.js`/`seite.js`.
-- [ ] **Keine Vorschaubilder.** Die Übersicht lädt dieselben großen Dateien wie die Detailansicht – bei 31 Werken ein erhebliches Ladegewicht.
-- [ ] **Detailgröße zu groß:** bis 2400 px Kantenlänge (z. B. `26.webp` = 2400×1806), AGENTS.md will 1600–2000 px. `scripts/optimize_artworks.py` nutzt `--max-edge` standardmäßig 2400.
-- [ ] **WebP oft größer als JPG** (z. B. `13.webp` 575 KB > `13.jpg` 571 KB, ebenso 19–21, 24–26, 29, 31). Encoding prüfen; insgesamt ~25 MB unter `site/`.
-- [ ] **Hero-Bild:** `christiane.jpg/webp` ist 1328×747 – auf großen Retina-Displays eventuell unscharf. Prüfen, ob eine höhere Auflösung verfügbar ist.
-- [ ] **Herkunft des Hero-Fotos dokumentieren:** `startseite.foto` verweist auf `rohfotos/…15.21.30.jpeg`, aber die Zuordnung zu `christiane.jpg` steht nicht in `bilder.nummern`.
-- [ ] **`alt`, `width`, `height`, `loading`** sind im JS grundsätzlich vorhanden – nach dem Titel-Update final gegenprüfen.
+- [ ] **Verbleibende Dateien benennen.** Für die 16 Werke mit Titel sind die Namen hinterlegt. Für 14 Werke ohne belegten Titel bleiben die Bildnummern.
+- [x] **Vorschaubilder eingebunden.** Die Galerie lädt Bilder bis 800 px Kantenlänge. Die Großansicht lädt das Detailbild beim Öffnen.
+- [x] **Detailbilder auf maximal 2000 px begrenzt.** Der Standard von `--max-edge` ist ebenfalls 2000 px.
+- [x] **WebP überprüft.** Die Galerie bevorzugt in allen 30 Fällen das jeweils kleinere WebP. Die Summe aller WebP-Vorschauen liegt bei rund 2 MB. JPG bleibt als Ersatzformat verfügbar.
+- [x] **Hero-Bild** vorerst in der vorhandenen Fassung mit 1328 × 747 px belassen.
+- [x] **Herkunft des Hero-Fotos dokumentiert.** `startseite.foto` verweist auf das umbenannte Original `rohfotos/christiane-poenisch-startseite.jpeg`. `startseite.webbilder` nennt die beiden Website-Dateien.
+- [x] **Bildattribute geprüft.** Vorschau und Detailansicht verwenden ihre jeweiligen Abmessungen sowie Alternativtexte mit Werktitel oder Werknummer. Die Galeriebilder laden verzögert.
 
 ---
 
@@ -65,7 +64,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 
 ### Phase 1: Vorbereitung und Hosting (Cloudflare)
 
-- [ ] **Domain-Strategie prüfen:** Hauptdomain konsequent mit `oe` nutzen (z. B. `vorname-nachname.de`).
+- [x] **Hauptdomain festgelegt:** `christiane-poenisch.de`.
   - *Optional:* Falls die Domain mit echtem `ö` noch frei und günstig ist, zusätzlich registrieren und unter **Rules → Redirect Rules** eine dauerhafte `301`-Weiterleitung auf die `oe`-Domain einrichten.
 - [ ] **Cloudflare Pages Deployment einrichten:**
   - Git-Repository mit Cloudflare Pages verbinden.

@@ -27,17 +27,19 @@ Dann <http://localhost:8000> öffnen.
    python3 -m venv .venv
    .venv/bin/pip install -r scripts/requirements.txt
    ```
-3. Optimieren (mit `--padding 0.0` ohne Außenrand):
+3. Detailbilder und Vorschauen mit denselben Einstellungen für Zuschnitt und Weißabgleich optimieren. Mit `--padding 0.0` entfällt der Außenrand.
    ```bash
    .venv/bin/python scripts/optimize_artworks.py rohfotos/neu /tmp/portfolio-neu
+   .venv/bin/python scripts/optimize_artworks.py rohfotos/neu /tmp/portfolio-vorschau --max-edge 800 --max-kb 100
    ```
-4. WebP und JPG mit der nächsten freien Nummer nach `site/bilder/` kopieren, Eintrag in `site/werke.js` ergänzen und die Zuordnung in `portfolio.config.json` (`bilder.nummern`) nachtragen.
+4. Die Detailbilder nach `site/bilder/` und die Vorschauen nach `site/bilder/vorschau/` kopieren. Pro Werk denselben Basisnamen verwenden. Mit Werktitel gilt `christiane-poenisch-werktitel-nummer`, andernfalls genügt die Werknummer.
+5. In `site/werke.js` die ID, gegebenenfalls den Basisnamen als `dateiname` und die tatsächlichen Abmessungen von Detailbild und Vorschau eintragen. `detail_webp` bzw. `vorschau_webp` setzen, wenn WebP für die jeweilige Größe ausgeliefert werden soll. Die Zuordnung zum Rohfoto in `portfolio.config.json` unter `bilder.nummern` ergänzen.
 
 Titel, Jahr, Maße und Technik stehen in `site/werke.js`.
 
 ## Gestaltung
 
-- Schrift: lokale Systemschriften ohne Serifen.
+- Schrift: lokal eingebundene Source Serif 4 für Überschriften, serifenlose Systemschrift für die übrigen Texte.
 - Werklisten: drei Spalten ab 900 px nutzbarer Breite, zwei ab 540 px, darunter eine. Mobiles Menü bis 760 px.
 - Großansicht immer unbeschnitten, bedienbar mit Pfeiltasten und Escape.
 - Bei reduzierter Bewegung entfallen die Übergänge.

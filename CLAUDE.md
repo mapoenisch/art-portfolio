@@ -1,5 +1,7 @@
 # Art-Portfolio – Christiane Pönisch
 
+**Projektweite Regel:** `AGENTS.md` und `CLAUDE.md` müssen immer denselben Inhalt haben. Übernimm jede Änderung im selben Arbeitsschritt in beide Dateien und prüfe vor Abschluss mit `diff -u AGENTS.md CLAUDE.md`, dass sie identisch sind.
+
 Statische Portfolio-Website „Malerei und Grafik“ (HTML, CSS, JavaScript, kein Build-Schritt).
 Überblick und Befehle stehen in `README.md`.
 
@@ -32,7 +34,7 @@ Ziel: Google und andere Suchmaschinen können die Inhalte gut auslesen.
 - `<link rel="canonical">` auf die endgültige Domain.
 - Open Graph: `og:title`, `og:description`, `og:image` (repräsentatives Bild aus `bilder/`), `og:url`.
 - JSON-LD im `<head>`: `@type: "Person"`, `"name"` mit ö, `"alternateName"` mit oe, `"sameAs"` mit den Social-Profilen.
-- `<h1>` mit dem Namen, eine kurze Vorstellung und die Kontaktmöglichkeit stehen fest im HTML und werden nicht erst durch JavaScript erzeugt.
+- `<h1>` „Malerei und Grafik“ und der Name „Christiane Pönisch“ in der Kopfzeile stehen fest im HTML. Die Kontaktadresse wird aus getrennten Angaben im HTML zusammengesetzt.
 - Canonical, `og:url` und `og:image` erst eintragen, wenn die Domain feststeht.
 
 ## JavaScript
@@ -79,15 +81,10 @@ Sitemap: https://DOMAIN/sitemap.xml
 - Umlaute: ö im sichtbaren Text und `<title>`, oe in URLs, Dateinamen, E-Mail.
 - Lighthouse (Chrome/Edge, `F12` → „Lighthouse“): Performance, Accessibility, Best Practices, SEO jeweils 90–100.
 - Keine Platzhalter mehr, dann `noindex` entfernen.
-- Impressum und Datenschutzerklärung leicht erreichbar im Footer (nötig bei geschäftlicher Nutzung, z. B. Aufträge, Verkäufe, Werbung).
+- Anbieterkennzeichnung nach § 18 MStV und ggf. § 5 DDG sowie Datenschutzhinweise zur tatsächlichen Datenverarbeitung vor Veröffentlichung klären und im Footer leicht erreichbar machen.
 
-## Stand der Umsetzung (13.12.2026)
+## Stand der Umsetzung (14.12.2026)
 
-Noch offen; erst in der Deploy-Vorbereitung und auf Auftrag umsetzen:
-
-- `<h1>` lautet „Malerei und Grafik“ statt des Namens.
-- Meta-Description, Canonical, Open Graph, JSON-LD, `robots.txt` und `sitemap.xml` fehlen.
-- Bilder heißen nach Nummern (`1.webp`), Vorschaubilder fehlen. Sprechende Namen brauchen die Werktitel; `werke.js` und `seite.js` bauen die Pfade aus der `id` und müssen mitgeändert werden.
-- `scripts/optimize_artworks.py` nutzt als maximale Kantenlänge 2400 px (Option `--max-edge`).
-
-Beim Erledigen den Punkt hier streichen und `AGENTS.md` gleich mitändern: beide Dateien sind inhaltsgleich.
+- Die Domain `christiane-poenisch.de` ist in den Metadaten, `robots.txt` und `sitemap.xml` eingetragen. Social-Profile fehlen noch für `sameAs`.
+- Die Galerie nutzt Vorschauen bis 800 px, die Detailbilder bleiben bei höchstens 2000 px. Bilder mit Werktitel tragen sprechende Namen.
+- Noch offen sind die Werktitel für die übrigen Bilder, offene Inhalte aus der Config, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.

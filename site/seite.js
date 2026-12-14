@@ -2,11 +2,17 @@ const $ = s => document.querySelector(s);
 const wand = $('#wand'), lupe = $('#lupe'), menu = $('#menu');
 const gruppen = [...document.querySelectorAll('.gruppen button')];
 let auswahl, index, ersteAnsicht = true;
-const bild = (w, sofort=false) => {
-  const alt = [w.titel || w.motiv,w.technik || w.gruppe,w.jahr].filter(Boolean).join(', ');
-  return `<picture><source srcset="bilder/${w.id}.webp" type="image/webp"><img src="bilder/${w.id}.jpg" width="${w.breite}" height="${w.hoehe}" alt="${alt}" loading="${sofort?'eager':'lazy'}"></picture>`;
+const bild = (w, detail=false) => {
+  const datei = w.dateiname || w.id;
+  const pfad = detail ? `bilder/${datei}` : `bilder/vorschau/${datei}`;
+  const breite = detail ? w.breite : w.vorschau_breite;
+  const hoehe = detail ? w.hoehe : w.vorschau_hoehe;
+  const webp = detail ? w.detail_webp : w.vorschau_webp;
+  const quelle = webp ? `<source srcset="${pfad}.webp" type="image/webp">` : '';
+  const alt = [w.titel || `Werk ${w.id}`, 'Christiane Pönisch', w.technik || w.gruppe, w.jahr].filter(Boolean).join(', ');
+  return `<picture>${quelle}<img src="${pfad}.jpg" width="${breite}" height="${hoehe}" alt="${alt}" loading="${detail?'eager':'lazy'}"></picture>`;
 };
-const daten = w => `${w.id}. ${w.titel || w.motiv || '[[PLATZHALTER: Titel]]'}, ${w.jahr || '[[PLATZHALTER: Jahr]]'}<small>${w.masse || '[[PLATZHALTER: Maße]]'} · ${w.technik || w.gruppe}</small>`;
+const daten = w => `${w.id}. ${w.titel || '[[PLATZHALTER: Titel]]'}, ${w.jahr || '[[PLATZHALTER: Jahr]]'}<small>${w.masse || '[[PLATZHALTER: Maße]]'} · ${w.technik || w.gruppe}</small>`;
 function verteilen(){
   const breite = wand.clientWidth;
   const n = breite<540 ? 1 : breite<900 ? 2 : 3;
@@ -28,7 +34,7 @@ function gruppe(button){
   gruppen.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   auswahl = werke.filter(w=>w.gruppe===button.textContent);
   $('#zahl').textContent = auswahl.length ? auswahl.length+' Werke':'';
-  wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w,i<3)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('') || '<p>[[PLATZHALTER: Werke der Malerei]]</p>';
+  wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('');
   if(!ersteAnsicht) wand.classList.add('einblenden');
   ersteAnsicht = false;
   verteilen();
@@ -68,11 +74,11 @@ document.querySelectorAll('[data-recht]').forEach(b=>b.onclick=()=>{
   $('#recht p').textContent='[[PLATZHALTER: '+(b.textContent==='Datenschutz'?'Datenschutzerklärung':'Impressum')+']]';
   $('#recht').showModal();
 });
-// Für die spätere Kontaktadresse Nutzername und Domain getrennt eintragen.
-const adresse = ['', ''];
-if(adresse.every(Boolean)){
-  const a=document.createElement('a');
-  a.textContent=adresse.join('@');
-  a.href='mailto:'+a.textContent;
-  $('#mail').replaceChildren(a);
+const mail = $('#mail');
+const { name, domain } = mail.dataset;
+if (name && domain) {
+  const link = document.createElement('a');
+  link.textContent = `${name}@${domain}`;
+  link.href = `mailto:${link.textContent}`;
+  mail.replaceChildren(link);
 }
