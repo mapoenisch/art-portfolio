@@ -14,12 +14,11 @@
   font-display: swap;
 }
 
-:root{--papier:#eee7dd;--tinte:#292623;--ton:#79523a;--rand:clamp(20px,4vw,40px);--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tinte);background:var(--papier)}
+:root{--papier:#eee7dd;--tinte:#292623;--ton:#79523a;--rand:clamp(20px,4vw,40px);--ease-out:cubic-bezier(.23,1,.32,1);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tinte);background:var(--papier);scrollbar-gutter:stable}
 *{box-sizing:border-box}
 body,h1,h2,p,figure{margin:0}
 a,button{color:inherit;text-decoration:none}
 button{font:inherit;padding:0;border:0;background:none;cursor:pointer;transition:transform 160ms var(--ease-out)}
-button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid #bc7137;outline-offset:5px}
 .wrap{max-width:1320px;padding-inline:var(--rand);margin:auto}
 header,footer,nav,.zeile,.gruppen,.leiste{display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
@@ -35,7 +34,7 @@ nav a,.gruppen button,footer button,#menu{padding-block:13px;border-bottom:1px s
 h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(2rem,1.35rem + 2.95vw,4rem)}
 .offen{font-size:14px;opacity:.82;overflow-wrap:anywhere}
-.cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:0 24px;height:50px;margin:32px 0 54px;transition:background 200ms var(--ease-out)}
+.cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:0 24px;height:50px;margin:32px 0 54px;transition:background-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
 .cta span{font-size:19px}
 picture,img{display:block;width:100%;height:auto}
 .dunkel,#lupe{background:var(--tinte);color:var(--papier)}
@@ -43,16 +42,24 @@ picture,img{display:block;width:100%;height:auto}
 .zeile,.leiste{justify-content:space-between}
 .zeile{align-items:baseline}
 .gruppen{margin:36px 0 56px;border-bottom:1px solid #ffffff36}
-.gruppen button{color:#d2c8bc}
+.gruppen:has(+.untergruppen:not([hidden])){margin-bottom:0}
+.untergruppen{margin-top:10px}
+.gruppen[hidden]{display:none}
+.gruppen button{color:#d2c8bc;padding-inline:12px}
 .gruppen button[aria-pressed=true]{color:white}
 #wand{position:relative}
 #wand figure{position:absolute;margin:0}
-#wand button{display:block;width:100%;cursor:zoom-in;transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+#wand button{display:block;width:100%;cursor:zoom-in}
+#wand picture{overflow:hidden}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 figcaption small,#daten small{display:block;font-size:12px;color:#cdc3b7;margin-top:3px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 .info h2{margin:38px 0}
-.portraet{aspect-ratio:4/5;display:grid;place-items:center;background:#dfd5c6}
+#ueber{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+.portraet{--bildabstand:clamp(8px,1.3vw,18px);aspect-ratio:1088/1002;display:grid;grid-template-columns:minmax(0,3.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:var(--bildabstand);min-width:0;min-height:0;width:100%;align-self:center}
+.portraet picture,.selbstportraits{min-height:0;min-width:0;height:100%}
+.portraet img{width:100%;height:100%;object-fit:contain}
+.selbstportraits{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--bildabstand)}
 #kontakt p{margin-block:14px}
 #mail a{text-decoration:underline}
 footer{padding-block:54px}
@@ -60,53 +67,59 @@ footer .marke{margin-right:auto}
 dialog{border:none;background:var(--papier);color:inherit;padding:36px}
 dialog::backdrop{background:#171411dc}
 dialog[open]{animation:dialog-in 200ms var(--ease-out)}
-dialog[open]::backdrop{animation:backdrop-in 200ms ease}
+dialog[open]::backdrop{animation:einblenden 200ms ease}
 @keyframes dialog-in{from{opacity:0;transform:scale(.98)}}
-@keyframes backdrop-in{from{opacity:0}}
+@keyframes einblenden{from{opacity:0}}
 dialog h2{font-size:clamp(32px,5vw,68px);margin-bottom:28px}
 dialog .cta{margin-bottom:0}
 body:has(dialog[open]){overflow:hidden}
+:root:has(#lupe[open]){background:var(--tinte)}
 #lupe{width:100%;height:100dvh;max-width:none;max-height:none;padding:12px var(--rand) 24px}
 #lupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #gross,#gross picture,#gross img{height:100%;min-height:0;object-fit:contain}
 .leiste button{font-size:32px;width:48px;height:56px;flex-shrink:0}
 @media (hover:hover) and (pointer:fine){
 nav a:hover,footer button:hover,.gruppen button:hover{border-color:currentColor}
-.cta:hover{background:#634735}
-#wand button:hover{opacity:.86}
+.cta:hover{background-color:#634735}
+}
+.cta:active{background-color:#4f3628}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+#wand img{transition:transform 180ms var(--ease-out)}
+#wand button:hover img{transform:scale(1.02)}
 }
 @media(max-width:760px){
 header{position:relative;height:74px}
 .marke{font-size:20px}
 #menu{display:block}
-nav{display:block;position:absolute;inset:100% 0 auto;background:var(--papier);padding:0 var(--rand) 28px;z-index:2;opacity:0;visibility:hidden;translate:0 -4px;transition:opacity 150ms var(--ease-out),translate 150ms var(--ease-out),visibility 150ms}
+nav{display:block;position:absolute;inset:100% 0 auto;background:var(--papier);padding:0 var(--rand) 28px;z-index:2;opacity:0;visibility:hidden;transition:opacity 150ms var(--ease-out),visibility 150ms}
 nav a{display:block}
-#menu[aria-expanded=true]+nav{opacity:1;visibility:visible;translate:0 0}
+#menu[aria-expanded=true]+nav{opacity:1;visibility:visible}
 .info{display:flex;flex-direction:column;gap:32px;align-items:stretch}
+#ueber{gap:32px}
 .cta{margin:24px 0 0}
 .gruppen{gap:0;justify-content:space-between;margin:22px 0 36px}
-.gruppen button{letter-spacing:.08em}
+.untergruppen{justify-content:flex-start;gap:24px;margin-top:8px}
+.gruppen button{letter-spacing:.08em;padding-inline:8px}
 .info h2{margin:20px 0}
 footer{flex-wrap:wrap}
 footer .marke{width:100%}
 .leiste{gap:6px}
 #daten small{font-size:11px}
 }
-@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+nav{translate:0 -4px;transition:opacity 150ms var(--ease-out),visibility 150ms,translate 150ms var(--ease-out)}
+#menu[aria-expanded=true]+nav{translate:0 0}
+}
 
 .zitat{font-size:clamp(16px,1.4vw,19px);max-width:34ch;opacity:.9}
 .hero{position:relative;isolation:isolate;color:white;background:#151515;min-height:max(56.25vw,100svh - 80px,510px)}
 .hero picture{position:absolute;inset:0;z-index:-2}
-.hero img{height:100%;object-fit:cover;object-position:56% center;filter:grayscale(1);animation:atem 10s var(--ease-in-out) infinite}
-@keyframes atem{0%,20%{filter:grayscale(1)}90%{filter:grayscale(0)}100%{filter:grayscale(1)}}
+.hero img{height:100%;object-fit:cover;object-position:56% center;filter:grayscale(0)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.42) 36%,transparent 65%)}
 .intro{padding-top:clamp(90px,18.75vw,275px);padding-bottom:60px}
 h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25rem,1.35rem + 3.8vw,4.75rem);margin:0 0 20px}
 .hero .cta{margin-bottom:0}
 .hero .intro>*{animation:einstieg 300ms var(--ease-out) both}
-.hero .intro>*:nth-child(2){animation-delay:100ms}
-.hero .intro>*:nth-child(3){animation-delay:200ms}
 @keyframes einstieg{from{opacity:0;translate:0 8px}}
 #wand.einblenden figure{animation:kachel 240ms var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms)}
 @keyframes kachel{from{opacity:0;translate:0 6px}}
@@ -116,4 +129,22 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 .hero::before{background:linear-gradient(170deg,rgba(0,0,0,.74),rgba(0,0,0,.36) 35%,transparent 57%)}
 .intro{padding-top:clamp(46px,9vh,84px)}
 .hero .cta{margin-top:24px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+button:active,.cta:active{transform:scale(.97)}
+.hero img{animation:atem 10s cubic-bezier(.77,0,.175,1) 1 both}
+.hero .intro>*:nth-child(2){animation-delay:55ms}
+.hero .intro>*:nth-child(3){animation-delay:110ms}
+}
+@keyframes atem{
+  0%,20%{filter:grayscale(1)}
+  90%,100%{filter:grayscale(0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+.hero .intro>*,#wand.einblenden figure,dialog[open],dialog[open]::backdrop{
+  animation:einblenden 140ms var(--ease-out) both;
+}
 }

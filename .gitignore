@@ -1,3 +1,6 @@
 rohfotos/
 .venv/
 .DS_Store
+.agents/
+.agent/
+.impeccable/hook.cache.json

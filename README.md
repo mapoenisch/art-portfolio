@@ -42,7 +42,7 @@ Titel, Jahr, Maße und Technik stehen in `site/werke.js`.
 - Schrift: lokal eingebundene Source Serif 4 für Überschriften, serifenlose Systemschrift für die übrigen Texte.
 - Werklisten: drei Spalten ab 900 px nutzbarer Breite, zwei ab 540 px, darunter eine. Mobiles Menü bis 760 px.
 - Großansicht immer unbeschnitten, bedienbar mit Pfeiltasten und Escape.
-- Bei reduzierter Bewegung entfallen die Übergänge.
+- Bei reduzierter Bewegung bleiben kurze Überblendungen und Farbrückmeldungen erhalten.
 - Suchmaschinen sind ausgeschlossen (`noindex`), solange Platzhalter enthalten sind.
 
 Offene Inhalte stehen in `portfolio.config.json` unter `offene_punkte`.
