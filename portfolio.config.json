@@ -33,10 +33,15 @@
       "Jahr",
       "Maße",
       "Technik"
+    ],
+    "werkangaben_malerei": [
+      "Titel",
+      "Jahr",
+      "Technik"
     ]
   },
   "startseite": {
-    "einstieg": "Foto von Christiane Pönisch in Schwarzweiß über die gesamte Breite",
+    "einstieg": "Foto von Christiane Pönisch über die gesamte Breite, beginnt schwarzweiß und wird farbig (Endzustand: Farbe)",
     "text": "Später ein Zitat",
     "text_inhalt": "offen",
     "foto": "rohfotos/christiane-poenisch-startseite.jpeg",

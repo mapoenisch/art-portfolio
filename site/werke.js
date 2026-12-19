@@ -172,7 +172,7 @@ const werke = [
     "titel": "Stürmisch",
     "jahr": "2007",
     "technik": "Tiefdruck, Radierung 3/6",
-    "masse": "3 x 20 cm",
+    "masse": "20 x 3 cm",
     "detail_webp": true,
     "vorschau_breite": 800,
     "vorschau_hoehe": 309,

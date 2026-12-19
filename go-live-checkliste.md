@@ -107,7 +107,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 - [ ] **Lighthouse-Lauf** (Performance, Accessibility, Best Practices, SEO) nach Fertigstellung; Ziel 90–100.
 - [ ] **Mobile/Desktop testen:** Menü, Werkgruppen-Umschaltung, Lightbox mit Pfeiltasten/Escape, reduzierte Bewegung. Die Streuliste wird per JS absolut positioniert; ein ResizeObserver setzt dabei die Höhe – auf echten Geräten gegenprüfen.
 - [ ] **`.DS_Store` und Arbeitsdateien prüfen/aufräumen:** `.DS_Store` (bereits in `.gitignore`) im Projektwurzelverzeichnis löschen und entscheiden, ob `formular-mit-technik-ausgefuellt.pdf` archiviert, committet oder entfernt wird (liegt außerhalb von `site/` und wird nicht mitdeployt).
-- [ ] **`AGENTS.md` „Stand der Umsetzung“ vor Go-Live finalisieren** und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind am 15.12.2026 aktualisiert und identisch).
+- [ ] **`AGENTS.md` „Stand der Umsetzung“ vor Go-Live finalisieren** und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind am 19.12.2026 aktualisiert und identisch).
 - [ ] **`portfolio.config.json` `offene_punkte`** vollständig abarbeiten und danach leeren.
 - [ ] **`rohfotos/` separat sichern:** 28 MB Originale sind nur lokal und bewusst nicht in Git (README weist darauf hin). Ohne Backup droht Datenverlust.
 
