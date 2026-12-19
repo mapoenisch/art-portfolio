@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-19T13:57:42.519Z",
+        "reason": "Die dunklen Abschnitte haben 68–120 px vertikalen und 20–40 px horizontalen Innenabstand im direkten .wrap.block-Kind. Die unterstrichenen Galeriefilter haben 13 px vertikales Button-Padding; ihre Unterstreichung liegt bewusst an der durchgehenden Trennlinie."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-19T13:57:42.533Z",
+        "reason": "Bestehende Gestaltung des Kunstportfolios: warmes Papier (#eee7dd) als bewusst beibehaltener Kontrast zum dunklen Ausstellungsbereich (#292623). Die Erweiterung der Galerie erhält dieses Farbsystem."
+      }
+    ]
+  }
+}

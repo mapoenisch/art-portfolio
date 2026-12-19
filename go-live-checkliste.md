@@ -1,9 +1,9 @@
 # Go-Live-Checkliste – Art-Portfolio Christiane Pönisch
 
-Stand: 14.12.2026
-Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
+Stand: 19.12.2026
+Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter und mit `noindex` ausgestattet. Die Domain `christiane-poenisch.de` ist festgelegt und die lokalen SEO-Dateien sind vorbereitet. Vor der Veröffentlichung fehlen Inhalte, die Rechtstexte und der Hosting-Abgleich.
+Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 19 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, auf Startseite, „Über Mich“, Kontakt/Social Media und bei den Rechtstexten noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen.
 
 ---
 
@@ -11,15 +11,24 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ### Werke und Werktitel
 
-- [ ] **Werkdaten vervollständigen.** In `site/werke.js` stehen 16 Werktitel, 21 Entstehungsjahre und 5 genaue Holzschnittangaben. Offen sind 14 Titel, 9 Jahre, sämtliche Maße und genauere Technikangaben für 25 Werke. Nr. 29 ist nach der Beschriftung auf dem Druck erfasst. Der Titel von Nr. 30 ist offen. Bei Werk 12 steht „3/6“ im Titelfeld. Die Angabe wirkt wie eine Auflagennummer und ist noch zu bestätigen.
-- [ ] **Malerei ergänzen.** Der Filter ist ausgeblendet, bis Werke für diese Gruppe vorliegen.
+- [x] **Werkdaten aus dem Formular übernommen.** Alle 30 Arbeiten in `site/werke.js` haben jetzt Titel, Entstehungsjahr, Maße (`cm`) und Technikangaben; bei den Druckgrafiken stehen keine `[[PLATZHALTER: …]]` mehr.
+- [ ] **Offene Werk-Details und Widersprüche klären:**
+  - **Konkrete Tiefdruck-Technik fehlt bei 3 Werken** (bisher nur „Tiefdruck“): Nr. 4 (*Beobachterin*, 2012), Nr. 14 & Nr. 16 (*Dorf bleibt Dorf von Ina Müller*, 2022).
+  - **Nr. 10 (`o.T.`):** Entscheiden, ob `o.T.` bleiben oder ein eigener Titel vergeben werden soll.
+  - **Nr. 22 (*Karl-Heine-Kanal*):** Auf dem Druck steht `Am Kanal` / `7/2000`, auf dem Notizzettel `Karl-Heine-Kanal` / `2004`. Aktuell: `Karl-Heine-Kanal`, Jahr `2000` – Jahreszahl bestätigen.
+  - **Nr. 23 (*Vejer por la tarde*):** Auf dem Druck steht `Vejer` / `2024`, auf dem Notizzettel `Vejer por la tarde` / `2025`. Aktuell: `Vejer por la tarde`, Jahr `2024` – Jahreszahl bestätigen.
+  - **Nr. 31 (*Freunde - 2 Schafe*):** Druck/Motiv zeigen `2 Schafe`, Notizzettel sagt `drei Schafe`. Aktuell: `Freunde - 2 Schafe` – kurz abnicken.
+  - **Doppelte Titel bei Varianten:** Nr. 3 & 7 (`Nice, 7:51`), Nr. 5 & 6 (`Siebeneichen`), Nr. 14 & 16 (`Dorf bleibt Dorf von Ina Müller`) – prüfen, ob unterscheidende Zusätze (z. B. `I`/`II` oder Farbvariante) gewünscht sind.
+  - **Auflagen/Abzüge (optional):** Bei Nr. 12 (`3/6`), 15 (`3/11`), 17 (`EA`), 21 (`5/10, Handabzug`), 22 (`9/12, Handabzug`), 27 (`9/10, Handabzug`), 28 (`1/12, Handabzug`), 29 (`11/12`) und 30 (`5/10, Handabzug`) erfasst; bei den übrigen Werken bei Bedarf ergänzen.
+- [x] **Malerei ergänzt.** 12 Stillleben (Nr. 33–44) und 7 Portraits (Nr. 45–51) sind eingebunden.
+- [ ] **Werkangaben zur Malerei ergänzen.** Titel, Jahr und Technik für alle 19 Werke fehlen.
 - [x] **Doppelte Werkansicht bereinigt.** Bei „Gasse in Vejer II“ bleibt Nr. 13 in der Galerie. Nr. 32 liegt als Original weiterhin in `rohfotos/`. Nr. 18 bleibt unbelegt und Foto `14.10.38` außerhalb der Auswahl.
-- [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 30 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
+- [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 49 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
 
-### Startseite und Über
+### Startseite und Über Mich
 
 - [ ] **Zitat fehlt** (`[[PLATZHALTER: Zitat]]` unter dem H1); `startseite.text_inhalt` steht auf „offen“.
-- [ ] **Porträt fehlt** (`[[PLATZHALTER: Porträt]]`, `ueber.portraet_datei: offen`).
+- [x] **Atelierfoto und Selbstportraits eingebunden.** Vier aufbereitete Fotos ersetzen den Porträt-Platzhalter unter „Über Mich“.
 - [ ] **Biografie und künstlerischer Werdegang fehlen** (`[[PLATZHALTER: Biografie …]]`, `ueber.tonfall`/`eckdaten` offen).
 - [x] **Hauptüberschrift festgelegt.** „Malerei und Grafik“ bleibt die H1. „Christiane Pönisch“ steht sichtbar im Kopf und zusammen mit dem Thema im Seitentitel.
 
@@ -48,7 +57,7 @@ Kurzfassung: Die Seite ist technisch lauffähig, aber noch voller Platzhalter un
 
 ## 3. Bilder und Performance
 
-- [ ] **Verbleibende Dateien benennen.** Für die 16 Werke mit Titel sind die Namen hinterlegt. Für 14 Werke ohne belegten Titel bleiben die Bildnummern.
+- [x] **Alle 30 Bilddateien sprechend benannt.** Alle Detailbilder in `site/bilder/` und Vorschauen in `site/bilder/vorschau/` tragen das Schema `christiane-poenisch-<werktitel>-<id>` (`.jpg` und `.webp`); `dateiname` in `site/werke.js` ist vollständig gepflegt.
 - [x] **Vorschaubilder eingebunden.** Die Galerie lädt Bilder bis 800 px Kantenlänge. Die Großansicht lädt das Detailbild beim Öffnen.
 - [x] **Detailbilder auf maximal 2000 px begrenzt.** Der Standard von `--max-edge` ist ebenfalls 2000 px.
 - [x] **WebP überprüft.** Die Galerie bevorzugt in allen 30 Fällen das jeweils kleinere WebP. Die Summe aller WebP-Vorschauen liegt bei rund 2 MB. JPG bleibt als Ersatzformat verfügbar.
@@ -97,9 +106,9 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 
 - [ ] **Lighthouse-Lauf** (Performance, Accessibility, Best Practices, SEO) nach Fertigstellung; Ziel 90–100.
 - [ ] **Mobile/Desktop testen:** Menü, Werkgruppen-Umschaltung, Lightbox mit Pfeiltasten/Escape, reduzierte Bewegung. Die Streuliste wird per JS absolut positioniert; ein ResizeObserver setzt dabei die Höhe – auf echten Geräten gegenprüfen.
-- [ ] **`.DS_Store`** im Projektwurzelverzeichnis löschen (ist bereits in `.gitignore`).
-- [ ] **`AGENTS.md` „Stand der Umsetzung“ aktualisieren**, sobald Punkte erledigt sind, und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind aktuell identisch).
-- [ ] **`portfolio.config.json` `offene_punkte`** abarbeiten und danach leeren.
+- [ ] **`.DS_Store` und Arbeitsdateien prüfen/aufräumen:** `.DS_Store` (bereits in `.gitignore`) im Projektwurzelverzeichnis löschen und entscheiden, ob `formular-mit-technik-ausgefuellt.pdf` archiviert, committet oder entfernt wird (liegt außerhalb von `site/` und wird nicht mitdeployt).
+- [ ] **`AGENTS.md` „Stand der Umsetzung“ vor Go-Live finalisieren** und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind am 15.12.2026 aktualisiert und identisch).
+- [ ] **`portfolio.config.json` `offene_punkte`** vollständig abarbeiten und danach leeren.
 - [ ] **`rohfotos/` separat sichern:** 28 MB Originale sind nur lokal und bewusst nicht in Git (README weist darauf hin). Ohne Backup droht Datenverlust.
 
 ---
@@ -107,6 +116,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 ## 6. Was schon gut ist
 
 - Struktur, Registrierung und Navigation funktionieren; `lang="de"`, Titel mit „ö“, `noindex` ist korrekt gesetzt.
+- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 19 Malerei-Werke sind die Werkangaben noch offen.
 - Semantisches HTML (`figure`/`figcaption`), Lightbox, Tastaturbedienung und `prefers-reduced-motion` sind umgesetzt.
 - Git ist sauber: keine `rohfotos`, keine `.venv`, kein `.DS_Store` getrackt; die letzten Commits dokumentieren die Design- und Doku-Schritte.
 
@@ -114,9 +124,8 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 
 ## 7. Empfohlene Reihenfolge
 
-1. Werktitel/Jahr/Technik, Biografie, Kontakt, Impressum/Datenschutz und Domain beschaffen bzw. entscheiden.
-2. Bildoptimierung und sprechende Dateinamen.
-3. SEO-Metadaten, `robots.txt` und `sitemap.xml`.
-4. `noindex` entfernen und Lighthouse prüfen.
-5. Cloudflare Pages deployen, Search Console einrichten.
-6. Social-Profile verknüpfen und Sitemap einreichen.
+1. Offene Werk-Details klären (konkrete Tiefdruck-Technik für Nr. 4, 14, 16 sowie Rückfragen zu Nr. 10, 22, 23, 31) und die Werkangaben der Malerei ergänzen.
+2. Startseiten-Zitat, Biografie, Social-Profile sowie Impressum und Datenschutzerklärung einpflegen.
+3. Finale Umlaut- und Link-Prüfung, `noindex` entfernen und Lighthouse prüfen.
+4. Cloudflare Pages deployen, Search Console einrichten.
+5. Social-Profile verknüpfen und Sitemap einreichen.

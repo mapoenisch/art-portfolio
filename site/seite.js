@@ -1,6 +1,9 @@
 const $ = s => document.querySelector(s);
 const wand = $('#wand'), lupe = $('#lupe'), menu = $('#menu');
-const gruppen = [...document.querySelectorAll('.gruppen button')];
+const gruppen = [...document.querySelectorAll('#werkgruppen button')];
+const malereiGruppen = $('#malerei-gruppen');
+const untergruppen = [...malereiGruppen.querySelectorAll('button')];
+let aktiveGruppe = gruppen[0], aktiveUntergruppe = untergruppen[0];
 let auswahl, index, ersteAnsicht = true;
 const bild = (w, detail=false) => {
   const datei = w.dateiname || w.id;
@@ -9,10 +12,14 @@ const bild = (w, detail=false) => {
   const hoehe = detail ? w.hoehe : w.vorschau_hoehe;
   const webp = detail ? w.detail_webp : w.vorschau_webp;
   const quelle = webp ? `<source srcset="${pfad}.webp" type="image/webp">` : '';
-  const alt = [w.titel || `Werk ${w.id}`, 'Christiane Pönisch', w.technik || w.gruppe, w.jahr].filter(Boolean).join(', ');
+  const alt = [w.titel || `${w.untergruppe || 'Werk'} ${w.id}`, 'Christiane Pönisch', w.technik || w.gruppe, w.jahr].filter(Boolean).join(', ');
   return `<picture>${quelle}<img src="${pfad}.jpg" width="${breite}" height="${hoehe}" alt="${alt}" loading="${detail?'eager':'lazy'}"></picture>`;
 };
-const daten = w => `${w.id}. ${w.titel || '[[PLATZHALTER: Titel]]'}, ${w.jahr || '[[PLATZHALTER: Jahr]]'}<small>${w.masse || '[[PLATZHALTER: Maße]]'} · ${w.technik || w.gruppe}</small>`;
+const daten = w => {
+  const technik = w.technik || (w.untergruppe ? '[[PLATZHALTER: Technik]]' : w.gruppe);
+  const masse = w.masse || (w.untergruppe ? '' : '[[PLATZHALTER: Maße]]');
+  return `${w.id}. ${w.titel || '[[PLATZHALTER: Titel]]'}, ${w.jahr || '[[PLATZHALTER: Jahr]]'}<small>${[masse, technik].filter(Boolean).join(' · ')}</small>`;
+};
 function verteilen(){
   const breite = wand.clientWidth;
   const n = breite<540 ? 1 : breite<900 ? 2 : 3;
@@ -30,23 +37,27 @@ function verteilen(){
   });
   wand.style.height = auswahl.length?Math.max(...boden)+'px':'auto';
 }
-function gruppe(button){
-  gruppen.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  auswahl = werke.filter(w=>w.gruppe===button.textContent);
+function gruppe(){
+  gruppen.forEach(b=>b.setAttribute('aria-pressed',String(b===aktiveGruppe)));
+  untergruppen.forEach(b=>b.setAttribute('aria-pressed',String(b===aktiveUntergruppe)));
+  const istMalerei = aktiveGruppe.textContent === 'Malerei';
+  malereiGruppen.hidden = !istMalerei;
+  auswahl = werke.filter(w=>w.gruppe===aktiveGruppe.textContent && (!istMalerei || w.untergruppe===aktiveUntergruppe.textContent));
   $('#zahl').textContent = auswahl.length ? auswahl.length+' Werke':'';
   wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('');
   if(!ersteAnsicht) wand.classList.add('einblenden');
   ersteAnsicht = false;
   verteilen();
 }
-gruppen.forEach(b=>b.onclick=()=>gruppe(b));
-gruppe(gruppen[0]);
+gruppen.forEach(b=>b.onclick=()=>{aktiveGruppe=b; gruppe()});
+untergruppen.forEach(b=>b.onclick=()=>{aktiveUntergruppe=b; gruppe()});
+gruppe();
 new ResizeObserver(verteilen).observe(wand);
 function zeigen(i){
   index = (i+auswahl.length)%auswahl.length;
   const w = auswahl[index];
   $('#gross').innerHTML = bild(w,true);
-  $('#stand').textContent = w.gruppe+' · '+(index+1)+' / '+auswahl.length;
+  $('#stand').textContent = [w.gruppe, w.untergruppe, `${index+1} / ${auswahl.length}`].filter(Boolean).join(' · ');
   $('#daten').innerHTML = daten(w);
   if(!lupe.open) lupe.showModal();
 }

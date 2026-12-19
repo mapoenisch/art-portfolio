@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Christiane Pönisch – Malerei und Grafik</title>
-<meta name="description" content="Malerei und Grafik von Christiane Pönisch. Das Portfolio zeigt eine Auswahl ihrer Druckgrafiken in Hochdruck und Tiefdruck mit Werkangaben und Detailansichten.">
+<meta name="description" content="Malerei und Grafik von Christiane Pönisch. Das Portfolio zeigt Stillleben, Portraits sowie Druckgrafiken in Hochdruck und Tiefdruck mit Detailansichten.">
 <link rel="canonical" href="https://christiane-poenisch.de/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christiane Pönisch – Malerei und Grafik">
-<meta property="og:description" content="Malerei und Grafik von Christiane Pönisch. Das Portfolio zeigt eine Auswahl ihrer Druckgrafiken in Hochdruck und Tiefdruck mit Werkangaben und Detailansichten.">
+<meta property="og:description" content="Malerei und Grafik von Christiane Pönisch. Das Portfolio zeigt Stillleben, Portraits sowie Druckgrafiken in Hochdruck und Tiefdruck mit Detailansichten.">
 <meta property="og:image" content="https://christiane-poenisch.de/bilder/christiane-poenisch-weststrand-24.jpg">
 <meta property="og:image:alt" content="Weststrand (2025), Hochdruck von Christiane Pönisch">
 <meta property="og:url" content="https://christiane-poenisch.de/">
@@ -33,7 +33,7 @@
 <a class="marke" href="#anfang">Christiane Pönisch</a>
 <button id="menu" aria-controls="nav" aria-expanded="false">Menü</button>
 <nav id="nav" aria-label="Hauptmenü">
-<a href="#arbeiten">Arbeiten</a><a href="#ueber">Über Christiane Pönisch</a><a href="#kontakt">Kontakt</a>
+<a href="#arbeiten">Arbeiten</a><a href="#ueber">Über Mich</a><a href="#kontakt">Kontakt</a>
 </nav>
 </header>
 <main>
@@ -48,16 +48,26 @@
 <section class="dunkel" id="arbeiten">
 <div class="wrap block">
 <div class="zeile"><h2>Arbeiten</h2><span id="zahl" class="label"></span></div>
-<div class="gruppen" aria-label="Werkgruppen" role="group">
-<button aria-pressed="true">Hochdruck</button><button aria-pressed="false">Tiefdruck</button>
+<div class="gruppen" id="werkgruppen" aria-label="Werkgruppen" role="group">
+<button aria-pressed="true">Hochdruck</button><button aria-pressed="false">Tiefdruck</button><button aria-pressed="false">Malerei</button>
+</div>
+<div class="gruppen untergruppen" id="malerei-gruppen" aria-label="Malerei-Werkgruppen" role="group" hidden>
+<button aria-pressed="true">Stillleben</button><button aria-pressed="false">Portrait</button>
 </div>
 <div id="wand" aria-live="polite"></div>
 </div>
 </section>
 <section class="wrap block info" id="ueber">
-<div><p class="label">Über die Künstlerin</p><h2>Christiane<br>Pönisch</h2>
+<div><h2>Über Mich</h2>
 <p class="offen">[[PLATZHALTER: Biografie und künstlerischer Werdegang]]</p></div>
-<div class="portraet offen">[[PLATZHALTER: Porträt]]</div>
+<div class="portraet">
+<picture><source srcset="bilder/christiane-poenisch-ueber-mich.webp" type="image/webp"><img src="bilder/christiane-poenisch-ueber-mich.jpg" width="1490" height="1800" loading="lazy" decoding="async" alt="Christiane Pönisch am Arbeitstisch mit der Druckplatte ihres Selbstportraits."></picture>
+<div class="selbstportraits" role="group" aria-label="Selbstportraits von Christiane Pönisch">
+<picture><source srcset="bilder/christiane-poenisch-selbstportrait-blau.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-blau.jpg" width="578" height="900" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture>
+<picture><source srcset="bilder/christiane-poenisch-selbstportrait-rosa.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-rosa.jpg" width="624" height="900" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture>
+<picture><source srcset="bilder/christiane-poenisch-selbstportrait-orange.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-orange.jpg" width="620" height="900" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture>
+</div>
+</div>
 </section>
 <section class="dunkel" id="kontakt">
 <div class="wrap block info"><h2>Kontakt</h2><div class="offen"><p id="mail" data-name="kontakt" data-domain="christiane-poenisch.de">E-Mail</p><p>[[PLATZHALTER: Social Media]]</p></div></div>

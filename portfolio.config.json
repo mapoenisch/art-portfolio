@@ -10,7 +10,7 @@
     "name": "Christiane Pönisch"
   },
   "kuratierung": {
-    "umfang": "30 Werkfotos. „Gasse in Vejer II“ ist einmal als Nr. 13 in der Galerie vertreten.",
+    "umfang": "49 Werkfotos: 30 Druckgrafiken, 12 Stillleben und 7 Portraits. „Gasse in Vejer II“ ist einmal als Nr. 13 in der Galerie vertreten.",
     "gleichgewicht": "Schwerpunkt Druckgrafik",
     "detailansichten": "Vorerst nur Gesamtansichten der Werke. Detail- und Raumansichten können später ergänzt werden.",
     "prozess": "Später als eigener Bereich „Atelier / Prozess“"
@@ -19,16 +19,19 @@
     "sortierung": "A – Nach Technik oder Medium",
     "gruppen": [
       "Druckgrafik/Hochdruck",
-      "Druckgrafik/Tiefdruck"
+      "Druckgrafik/Tiefdruck",
+      "Malerei/Stillleben",
+      "Malerei/Portrait"
     ],
     "menue": [
       "Arbeiten",
-      "Über Christiane Pönisch",
+      "Über Mich",
       "Kontakt"
     ],
     "werkangaben": [
       "Titel",
       "Jahr",
+      "Maße",
       "Technik"
     ]
   },
@@ -48,8 +51,38 @@
     "tonfall": "offen",
     "eckdaten": "offen",
     "eckdaten_inhalt": "offen",
-    "portraet": "Wird noch gemacht",
-    "portraet_datei": "offen"
+    "portraet": "Atelierfoto links, drei Selbstportraits übereinander rechts",
+    "portraet_datei": "rohfotos/ueber-mich.jpeg",
+    "portraet_bilder": [
+      {
+        "quelle": "rohfotos/ueber-mich.jpeg",
+        "webp": "site/bilder/christiane-poenisch-ueber-mich.webp",
+        "jpg": "site/bilder/christiane-poenisch-ueber-mich.jpg",
+        "breite": 1490,
+        "hoehe": 1800
+      },
+      {
+        "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25 (1).jpeg",
+        "webp": "site/bilder/christiane-poenisch-selbstportrait-blau.webp",
+        "jpg": "site/bilder/christiane-poenisch-selbstportrait-blau.jpg",
+        "breite": 578,
+        "hoehe": 900
+      },
+      {
+        "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25.jpeg",
+        "webp": "site/bilder/christiane-poenisch-selbstportrait-rosa.webp",
+        "jpg": "site/bilder/christiane-poenisch-selbstportrait-rosa.jpg",
+        "breite": 624,
+        "hoehe": 900
+      },
+      {
+        "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.26 (3).jpeg",
+        "webp": "site/bilder/christiane-poenisch-selbstportrait-orange.webp",
+        "jpg": "site/bilder/christiane-poenisch-selbstportrait-orange.jpg",
+        "breite": 620,
+        "hoehe": 900
+      }
+    ]
   },
   "gestaltung": {
     "schrift": "Source Serif 4 für Überschriften, serifenlose Systemschrift für die übrigen Texte"
@@ -235,12 +268,375 @@
       "28": "WhatsApp Image 2026-12-12 at 14.26.57.jpeg",
       "29": "WhatsApp Image 2026-12-12 at 14.27.02.jpeg",
       "30": "WhatsApp Image 2026-12-12 at 14.27.03 (1).jpeg",
-      "31": "WhatsApp Image 2026-12-12 at 14.27.03.jpeg"
+      "31": "WhatsApp Image 2026-12-12 at 14.27.03.jpeg",
+      "33": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
+      "34": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
+      "35": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
+      "36": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
+      "37": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
+      "38": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
+      "39": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
+      "40": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
+      "41": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
+      "42": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
+      "43": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
+      "44": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg",
+      "45": "Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
+      "46": "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
+      "47": "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
+      "48": "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
+      "49": "Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
+      "50": "Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
+      "51": "Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg"
     },
     "nicht_verwendet": [
       "WhatsApp Image 2026-12-12 at 14.10.38.jpeg",
       "WhatsApp Image 2026-12-12 at 14.28.58.jpeg"
-    ]
+    ],
+    "malerei_eckpunkte_pixel": {
+      "33": [
+        [
+          247.62,
+          152.38
+        ],
+        [
+          2600.0,
+          161.9
+        ],
+        [
+          2695.24,
+          3590.48
+        ],
+        [
+          142.86,
+          3590.48
+        ]
+      ],
+      "34": [
+        [
+          276.19,
+          142.86
+        ],
+        [
+          2809.52,
+          190.48
+        ],
+        [
+          2885.71,
+          3914.29
+        ],
+        [
+          104.76,
+          3904.76
+        ]
+      ],
+      "35": [
+        [
+          214.63,
+          68.18
+        ],
+        [
+          3756.1,
+          146.1
+        ],
+        [
+          3697.56,
+          2795.45
+        ],
+        [
+          214.63,
+          2853.9
+        ]
+      ],
+      "36": [
+        [
+          97.56,
+          233.77
+        ],
+        [
+          3912.2,
+          146.1
+        ],
+        [
+          3795.12,
+          2892.86
+        ],
+        [
+          146.34,
+          2746.75
+        ]
+      ],
+      "37": [
+        [
+          238.1,
+          190.48
+        ],
+        [
+          2819.05,
+          152.38
+        ],
+        [
+          2809.52,
+          3885.71
+        ],
+        [
+          238.1,
+          3838.1
+        ]
+      ],
+      "38": [
+        [
+          142.86,
+          190.48
+        ],
+        [
+          2790.48,
+          161.9
+        ],
+        [
+          2952.38,
+          3780.95
+        ],
+        [
+          19.05,
+          3790.48
+        ]
+      ],
+      "39": [
+        [
+          228.57,
+          114.29
+        ],
+        [
+          2800.0,
+          171.43
+        ],
+        [
+          2847.62,
+          3857.14
+        ],
+        [
+          161.9,
+          3847.62
+        ]
+      ],
+      "40": [
+        [
+          123.81,
+          333.33
+        ],
+        [
+          2752.38,
+          314.29
+        ],
+        [
+          2828.57,
+          3790.48
+        ],
+        [
+          66.67,
+          3780.95
+        ]
+      ],
+      "41": [
+        [
+          200.0,
+          0.0
+        ],
+        [
+          2800.0,
+          0.0
+        ],
+        [
+          2952.38,
+          3752.38
+        ],
+        [
+          95.24,
+          3780.95
+        ]
+      ],
+      "42": [
+        [
+          448.78,
+          409.09
+        ],
+        [
+          3619.51,
+          379.87
+        ],
+        [
+          3619.51,
+          2737.01
+        ],
+        [
+          468.29,
+          2775.97
+        ]
+      ],
+      "43": [
+        [
+          136.59,
+          175.32
+        ],
+        [
+          3736.59,
+          262.99
+        ],
+        [
+          3726.83,
+          2737.01
+        ],
+        [
+          126.83,
+          2756.49
+        ]
+      ],
+      "44": [
+        [
+          209.52,
+          800.0
+        ],
+        [
+          2733.33,
+          790.48
+        ],
+        [
+          2828.57,
+          3800.0
+        ],
+        [
+          114.29,
+          3771.43
+        ]
+      ],
+      "45": [
+        [
+          771.43,
+          1076.19
+        ],
+        [
+          2361.9,
+          1076.19
+        ],
+        [
+          2352.38,
+          3238.1
+        ],
+        [
+          752.38,
+          3228.57
+        ]
+      ],
+      "46": [
+        [
+          533.33,
+          790.48
+        ],
+        [
+          2590.48,
+          809.52
+        ],
+        [
+          2552.38,
+          3495.24
+        ],
+        [
+          485.71,
+          3466.67
+        ]
+      ],
+      "47": [
+        [
+          304.76,
+          438.1
+        ],
+        [
+          2742.86,
+          466.67
+        ],
+        [
+          2790.48,
+          3638.1
+        ],
+        [
+          257.14,
+          3647.62
+        ]
+      ],
+      "48": [
+        [
+          400.0,
+          485.71
+        ],
+        [
+          2704.76,
+          476.19
+        ],
+        [
+          2695.24,
+          3742.86
+        ],
+        [
+          390.48,
+          3723.81
+        ]
+      ],
+      "49": [
+        [
+          733.33,
+          1000.0
+        ],
+        [
+          2457.14,
+          1009.52
+        ],
+        [
+          2447.62,
+          3342.86
+        ],
+        [
+          704.76,
+          3314.29
+        ]
+      ],
+      "50": [
+        [
+          723.81,
+          904.76
+        ],
+        [
+          2295.24,
+          933.33
+        ],
+        [
+          2276.19,
+          3066.67
+        ],
+        [
+          666.67,
+          3057.14
+        ]
+      ],
+      "51": [
+        [
+          790.48,
+          1123.81
+        ],
+        [
+          2257.14,
+          1142.86
+        ],
+        [
+          2238.1,
+          3114.29
+        ],
+        [
+          752.38,
+          3104.76
+        ]
+      ]
+    }
   },
   "werkgruppen": [
     {
@@ -370,8 +766,86 @@
       }
     },
     {
-      "name": "Malerei",
-      "zugeordnet": []
+      "name": "Stillleben",
+      "medium": "Malerei",
+      "zugeordnet": [
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
+        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg"
+      ],
+      "bildwirkung": "Streuliste",
+      "raster": {
+        "typ": "streu",
+        "spalten": 3,
+        "zuschnitt": "unbeschnitten",
+        "seitenverhaeltnis": "Originalformat",
+        "bildunterschrift": [
+          "Titel",
+          "Jahr",
+          "Technik"
+        ],
+        "ausrichtung": "linksbündig",
+        "bilder": [
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
+          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg"
+        ]
+      },
+      "auswahl": "alle"
+    },
+    {
+      "name": "Portrait",
+      "medium": "Malerei",
+      "zugeordnet": [
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
+        "Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg"
+      ],
+      "bildwirkung": "Streuliste",
+      "raster": {
+        "typ": "streu",
+        "spalten": 3,
+        "zuschnitt": "unbeschnitten",
+        "seitenverhaeltnis": "Originalformat",
+        "bildunterschrift": [
+          "Titel",
+          "Jahr",
+          "Technik"
+        ],
+        "ausrichtung": "linksbündig",
+        "bilder": [
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
+          "Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg"
+        ]
+      },
+      "auswahl": "alle"
     }
   ],
   "vorlage": {
@@ -381,12 +855,13 @@
     "startseite.text_inhalt",
     "ueber.tonfall",
     "ueber.eckdaten",
-    "ueber.portraet_datei",
     "kontakt.social",
     "kontakt.impressum_quelle",
     "ueber.eckdaten_inhalt",
-    "Fehlende Werktitel, Entstehungsjahre, Maße und genaue Techniken ergänzen",
-    "Malerei – Werke"
+    "Genaue Tiefdruck-Technik für Nr. 4, 14 und 16 ergänzen",
+    "Rückfragen zu Werkdaten klären (Nr. 10 o.T., Nr. 22 Jahr 2000 vs. 2004, Nr. 23 Jahr 2024 vs. 2025, Nr. 31 2 vs. 3 Schafe)",
+    "Malerei / Stillleben – Titel, Jahr und Technik für Nr. 33–44 ergänzen",
+    "Malerei / Portrait – Titel, Jahr und Technik für Nr. 45–51 ergänzen"
   ],
   "domain": "christiane-poenisch.de"
 }
