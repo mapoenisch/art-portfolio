@@ -1,9 +1,9 @@
 # Go-Live-Checkliste – Art-Portfolio Christiane Pönisch
 
-Stand: 19.12.2026
+Stand: 20.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 19 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, auf Startseite, „Über Mich“ und Kontakt/Social Media noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
+Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 23 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, unter „Über Mich“ und Kontakt/Social Media noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
 
 ---
 
@@ -20,14 +20,14 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
   - **Nr. 31 (*Freunde - 2 Schafe*):** Druck/Motiv zeigen `2 Schafe`, Notizzettel sagt `drei Schafe`. Aktuell: `Freunde - 2 Schafe` – kurz abnicken.
   - **Doppelte Titel bei Varianten:** Nr. 3 & 7 (`Nice, 7:51`), Nr. 5 & 6 (`Siebeneichen`), Nr. 14 & 16 (`Dorf bleibt Dorf von Ina Müller`) – prüfen, ob unterscheidende Zusätze (z. B. `I`/`II` oder Farbvariante) gewünscht sind.
   - **Auflagen/Abzüge (optional):** Bei Nr. 12 (`3/6`), 15 (`3/11`), 17 (`EA`), 21 (`5/10, Handabzug`), 22 (`9/12, Handabzug`), 27 (`9/10, Handabzug`), 28 (`1/12, Handabzug`), 29 (`11/12`) und 30 (`5/10, Handabzug`) erfasst; bei den übrigen Werken bei Bedarf ergänzen.
-- [x] **Malerei ergänzt.** 12 Stillleben (Nr. 33–44) und 7 Portraits (Nr. 45–51) sind eingebunden.
-- [ ] **Werkangaben zur Malerei ergänzen.** Titel, Jahr und Technik für alle 19 Werke fehlen.
+- [x] **Malerei ergänzt.** 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) sind eingebunden.
+- [ ] **Werkangaben zur Malerei ergänzen.** Titel, Jahr und Technik für alle 23 Werke fehlen.
 - [x] **Doppelte Werkansicht bereinigt.** Bei „Gasse in Vejer II“ bleibt Nr. 13 in der Galerie. Nr. 32 liegt als Original weiterhin in `rohfotos/`. Nr. 18 bleibt unbelegt und Foto `14.10.38` außerhalb der Auswahl.
-- [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 49 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
+- [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 53 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
 
 ### Startseite und Über Mich
 
-- [ ] **Zitat fehlt** (`[[PLATZHALTER: Zitat]]` unter dem H1); `startseite.text_inhalt` steht auf „offen“.
+- [x] **Startseiten-Zitat ergänzt.** Das von Marc gelieferte Andy-Warhol-Zitat steht unter dem H1.
 - [x] **Atelierfoto und Selbstportraits eingebunden.** Vier aufbereitete Fotos ersetzen den Porträt-Platzhalter unter „Über Mich“.
 - [ ] **Biografie und künstlerischer Werdegang fehlen** (`[[PLATZHALTER: Biografie …]]`, `ueber.tonfall`/`eckdaten` offen).
 - [x] **Hauptüberschrift festgelegt.** „Malerei und Grafik“ bleibt die H1. „Christiane Pönisch“ steht sichtbar im Kopf und zusammen mit dem Thema im Seitentitel.
@@ -116,7 +116,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 ## 6. Was schon gut ist
 
 - Struktur, Registrierung und Navigation funktionieren; `lang="de"`, Titel mit „ö“, `noindex` ist korrekt gesetzt.
-- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 19 Malerei-Werke sind die Werkangaben noch offen.
+- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 23 Malerei-Werke sind die Werkangaben noch offen.
 - Semantisches HTML (`figure`/`figcaption`), Lightbox, Tastaturbedienung und `prefers-reduced-motion` sind umgesetzt.
 - Git ist sauber: keine `rohfotos`, keine `.venv`, kein `.DS_Store` getrackt; die letzten Commits dokumentieren die Design- und Doku-Schritte.
 
@@ -125,7 +125,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 ## 7. Empfohlene Reihenfolge
 
 1. Offene Werk-Details klären (konkrete Tiefdruck-Technik für Nr. 4, 14, 16 sowie Rückfragen zu Nr. 10, 22, 23, 31) und die Werkangaben der Malerei ergänzen.
-2. Startseiten-Zitat, Biografie und Social-Profile einpflegen. Die erstellten Rechtstexte mit der tatsächlichen Hosting- und E-Mail-Konfiguration abgleichen.
+2. Biografie und Social-Profile einpflegen. Die erstellten Rechtstexte mit der tatsächlichen Hosting- und E-Mail-Konfiguration abgleichen.
 3. Finale Umlaut- und Link-Prüfung, `noindex` entfernen und Lighthouse prüfen.
 4. Cloudflare Pages deployen, Search Console einrichten.
 5. Social-Profile verknüpfen und Sitemap einreichen.

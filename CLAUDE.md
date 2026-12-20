@@ -83,10 +83,11 @@ Sitemap: https://DOMAIN/sitemap.xml
 - Keine Platzhalter mehr, dann `noindex` entfernen.
 - Anbieterkennzeichnung nach § 18 MStV und ggf. § 5 DDG sowie Datenschutzhinweise zur tatsächlichen Datenverarbeitung vor Veröffentlichung klären und im Footer leicht erreichbar machen.
 
-## Stand der Umsetzung (19.12.2026)
+## Stand der Umsetzung (20.12.2026)
 
 - Die Domain `christiane-poenisch.de` ist in den Metadaten, `robots.txt` und `sitemap.xml` eingetragen. Social-Profile fehlen noch für `sameAs`.
 - Alle 30 Druckgrafiken in `site/werke.js` haben Titel, Entstehungsjahr, Maße und Technikangaben; alle Detail- und Vorschaubilder unter `site/bilder/` tragen sprechende Namen (`christiane-poenisch-<werktitel>-<id>`).
-- Malerei ist mit 12 Stillleben (Nr. 33–44) und 7 Portraits (Nr. 45–51) samt Vorschau- und Detailbildern eingebunden. Titel, Jahr und Technik stehen noch aus.
+- Malerei ist mit 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) samt Vorschau- und Detailbildern eingebunden. Titel, Jahr und Technik stehen noch aus.
+- Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
 - Unter „Über Mich“ sind das Atelierfoto und drei farbige Selbstportraits eingebunden.
-- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 4, 14 und 16 sowie einzelne Rückfragen zu den Werkdaten (Nr. 10, 22, 23, 31), außerdem Werkangaben zur Malerei, Zitat/Biografie, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.
+- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 4, 14 und 16 sowie einzelne Rückfragen zu den Werkdaten (Nr. 10, 22, 23, 31), außerdem Werkangaben zur Malerei, Biografie, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.
