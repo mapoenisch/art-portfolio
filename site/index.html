@@ -49,33 +49,37 @@
 <section class="dunkel" id="arbeiten">
 <div class="wrap block">
 <div class="zeile"><h2>Arbeiten</h2><span id="zahl" class="label"></span></div>
+<div class="werkfilter" id="werkfilter">
 <div class="gruppen" id="werkgruppen" aria-label="Werkgruppen" role="group">
 <button aria-pressed="true">Hochdruck</button><button aria-pressed="false">Tiefdruck</button><button aria-pressed="false">Malerei</button>
 </div>
 <div class="gruppen untergruppen" id="malerei-gruppen" aria-label="Malerei-Werkgruppen" role="group" hidden>
 <button aria-pressed="true">Stillleben</button><button aria-pressed="false">Portrait</button>
 </div>
-<div id="wand" aria-live="polite"></div>
+</div>
+<p id="galerie-status" class="nur-lesbar" role="status" aria-atomic="true"></p>
+<p class="galerie-hinweis">Bilder auswählen, um sie zu vergrößern.</p>
+<div id="wand"></div>
 </div>
 </section>
 <section class="wrap block info" id="ueber">
 <div><h2>Über Mich</h2>
 <!-- [[PLATZHALTER: Biografie und künstlerischer Werdegang]] -->
 <p class="offen">Folgt in Kürze!</p></div>
-<div class="portraet">
+<div class="portraet-bereich"><div class="portraet">
 <picture><source srcset="bilder/christiane-poenisch-ueber-mich.webp" type="image/webp"><img src="bilder/christiane-poenisch-ueber-mich.jpg" width="1490" height="1800" loading="lazy" decoding="async" alt="Christiane Pönisch am Arbeitstisch mit der Druckplatte ihres Selbstportraits."></picture>
 <div class="selbstportraits" role="group" aria-label="Selbstportraits von Christiane Pönisch">
-<picture><source srcset="bilder/christiane-poenisch-selbstportrait-blau.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-blau.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture>
-<picture><source srcset="bilder/christiane-poenisch-selbstportrait-rosa.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-rosa.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture>
-<picture><source srcset="bilder/christiane-poenisch-selbstportrait-orange.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-orange.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture>
+<button type="button" data-selbstportrait="0" aria-haspopup="dialog" aria-controls="lupe" aria-label="Selbstportrait in Blau vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-blau.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-blau.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture></button>
+<button type="button" data-selbstportrait="1" aria-haspopup="dialog" aria-controls="lupe" aria-label="Selbstportrait in Rosa vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-rosa.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-rosa.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture></button>
+<button type="button" data-selbstportrait="2" aria-haspopup="dialog" aria-controls="lupe" aria-label="Selbstportrait in Orange vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-orange.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-orange.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture></button>
 </div>
-</div>
+</div><p class="selbstportrait-hinweis">Selbstportraits zum Vergrößern auswählen.</p></div>
 </section>
 <section class="dunkel" id="kontakt">
-<div class="wrap block info"><h2>Kontakt</h2><div class="offen"><p class="mailadresse" data-name="kontakt" data-domain="christiane-poenisch.de"><span>kontakt</span>&#64;<span>christiane-poenisch.de</span></p><p class="mailadresse" data-name="christianepoenisch" data-domain="gmail.com"><span>christianepoenisch</span>&#64;<span>gmail.com</span></p><p>[[PLATZHALTER: Social Media]]</p></div></div>
+<div class="wrap block info"><h2>Kontakt</h2><div class="offen"><p class="mailadresse" data-name="kontakt" data-domain="christiane-poenisch.de"><span>kontakt</span>&#64;<span>christiane-poenisch.de</span></p></div></div>
 </section>
 </main>
 <footer class="wrap"><a class="marke" href="#anfang">Christiane Pönisch ↑</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
 <dialog id="lupe" aria-label="Werkansicht"><div class="leiste"><span id="stand"></span><button aria-label="Schließen" autofocus>×</button></div>
-<div id="gross"></div><div class="leiste"><button aria-label="Vorheriges Werk">←</button><div id="daten"></div><button aria-label="Nächstes Werk">→</button></div></dialog>
+<div class="grossbereich"><div id="gross"></div><div id="bildstatus" hidden><p id="bildmeldung"></p><button id="bild-neu" type="button" hidden>Erneut versuchen</button></div></div><p id="lupe-status" class="nur-lesbar" role="status" aria-atomic="true"></p><div class="leiste"><button aria-label="Vorheriges Werk">←</button><div id="daten"></div><button aria-label="Nächstes Werk">→</button></div></dialog>
 </body></html>
