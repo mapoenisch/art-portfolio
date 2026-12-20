@@ -24,9 +24,9 @@ button{font:inherit;padding:0;border:0;background:none;cursor:pointer;transition
 header,footer,nav,.zeile,.gruppen,.leiste{display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
 header{height:80px;justify-content:space-between}
 .marke{font-size:23px;letter-spacing:-.02em}
-.label,nav,.cta,#menu,footer button,.gruppen button,#stand{font-size:.6875rem;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+.label,nav,.cta,#menu,.recht-link,.gruppen button,#stand{font-size:.6875rem;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
 nav,.cta,#menu{font-size:.8125rem;letter-spacing:.08em}
-nav a,.gruppen button,footer button,#menu{padding-block:13px;border-bottom:1px solid transparent;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 160ms var(--ease-out)}
+nav a,.gruppen button,.recht-link,#menu{padding-block:13px;border-bottom:1px solid transparent;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 160ms var(--ease-out)}
 .gruppen button[aria-pressed=true]{border-color:currentColor}
 #menu{display:none}
 .intro{display:flex;flex-direction:column;align-items:flex-start}
@@ -53,17 +53,27 @@ picture,img{display:block;width:100%;height:auto}
 #wand picture{overflow:hidden}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 figcaption small,#daten small{display:block;font-size:12px;color:#cdc3b7;margin-top:3px}
+.beschriftung-unsichtbar{visibility:hidden}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 .info h2{margin:38px 0}
 #ueber{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
-.portraet{--bildabstand:clamp(8px,1.3vw,18px);aspect-ratio:1088/1002;display:grid;grid-template-columns:minmax(0,3.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:var(--bildabstand);min-width:0;min-height:0;width:100%;align-self:center}
+.portraet{aspect-ratio:1088/1002;display:grid;grid-template-columns:76.235% 20.487%;grid-template-rows:minmax(0,1fr);justify-content:space-between;min-width:0;min-height:0;width:100%;align-self:center}
 .portraet picture,.selbstportraits{min-height:0;min-width:0;height:100%}
 .portraet img{width:100%;height:100%;object-fit:contain}
-.selbstportraits{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--bildabstand)}
+.selbstportraits{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));row-gap:2.51%}
 #kontakt p{margin-block:14px}
-#mail a{text-decoration:underline}
+.mailadresse a{text-decoration:underline}
 footer{padding-block:54px}
 footer .marke{margin-right:auto}
+.rechtseite{display:flex;flex-direction:column;min-height:100vh}
+.rechtseite>header,.rechtseite>main,.rechtseite>footer{width:100%}
+.rechtseite>main{flex:1;margin-block:0}
+.rechtstext{max-width:760px;overflow-wrap:anywhere;line-height:1.75}
+.rechtstext h2{font-size:clamp(1.4rem,1.1rem + 1vw,2rem);margin-block:36px 12px}
+.rechtstext p{margin-block:12px}
+.rechtstext address{font-style:normal}
+.rechtstext a{text-decoration:underline;text-underline-offset:3px}
+.recht-link[aria-current=page]{border-color:currentColor}
 dialog{border:none;background:var(--papier);color:inherit;padding:36px}
 dialog::backdrop{background:#171411dc}
 dialog[open]{animation:dialog-in 200ms var(--ease-out)}
@@ -79,7 +89,7 @@ body:has(dialog[open]){overflow:hidden}
 #gross,#gross picture,#gross img{height:100%;min-height:0;object-fit:contain}
 .leiste button{font-size:32px;width:48px;height:56px;flex-shrink:0}
 @media (hover:hover) and (pointer:fine){
-nav a:hover,footer button:hover,.gruppen button:hover{border-color:currentColor}
+nav a:hover,.recht-link:hover,.gruppen button:hover{border-color:currentColor}
 .cta:hover{background-color:#634735}
 }
 .cta:active{background-color:#4f3628}

@@ -70,22 +70,22 @@
         "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25 (1).jpeg",
         "webp": "site/bilder/christiane-poenisch-selbstportrait-blau.webp",
         "jpg": "site/bilder/christiane-poenisch-selbstportrait-blau.jpg",
-        "breite": 578,
-        "hoehe": 900
+        "breite": 638,
+        "hoehe": 908
       },
       {
         "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25.jpeg",
         "webp": "site/bilder/christiane-poenisch-selbstportrait-rosa.webp",
         "jpg": "site/bilder/christiane-poenisch-selbstportrait-rosa.jpg",
-        "breite": 624,
-        "hoehe": 900
+        "breite": 638,
+        "hoehe": 908
       },
       {
         "quelle": "rohfotos/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.26 (3).jpeg",
         "webp": "site/bilder/christiane-poenisch-selbstportrait-orange.webp",
         "jpg": "site/bilder/christiane-poenisch-selbstportrait-orange.jpg",
-        "breite": 620,
-        "hoehe": 900
+        "breite": 638,
+        "hoehe": 908
       }
     ]
   },
@@ -95,8 +95,11 @@
   "kontakt": {
     "weg": "Anklickbarer, verschleierter E-Mail-Link",
     "email": "kontakt@christiane-poenisch.de",
+    "email_alternativ": "christianepoenisch@gmail.com",
+    "mail_routing": "Cloudflare Email Routing an Gmail",
     "social": "offen",
-    "impressum_quelle": "offen",
+    "impressum_quelle": "Von Marc bestätigte Angaben vom 20.12.2026",
+    "datenschutz_hosting": "Cloudflare Pages (von Marc bestätigt)",
     "nutzung": "Nicht geschäftlich"
   },
   "bilder": {
@@ -861,7 +864,7 @@
     "ueber.tonfall",
     "ueber.eckdaten",
     "kontakt.social",
-    "kontakt.impressum_quelle",
+    "Vor Veröffentlichung die Cloudflare-Konfiguration (Datenverarbeitung, Protokollaufbewahrung, Cookies und Analysefunktionen) mit der Datenschutzerklärung abgleichen und beide E-Mail-Adressen auf Erreichbarkeit prüfen",
     "ueber.eckdaten_inhalt",
     "Genaue Tiefdruck-Technik für Nr. 4, 14 und 16 ergänzen",
     "Rückfragen zu Werkdaten klären (Nr. 10 o.T., Nr. 22 Jahr 2000 vs. 2004, Nr. 23 Jahr 2024 vs. 2025, Nr. 31 2 vs. 3 Schafe)",

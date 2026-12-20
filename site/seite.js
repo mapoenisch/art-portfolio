@@ -44,7 +44,7 @@ function gruppe(){
   malereiGruppen.hidden = !istMalerei;
   auswahl = werke.filter(w=>w.gruppe===aktiveGruppe.textContent && (!istMalerei || w.untergruppe===aktiveUntergruppe.textContent));
   $('#zahl').textContent = auswahl.length ? auswahl.length+' Werke':'';
-  wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w)}</button><figcaption>${daten(w)}</figcaption></figure>`).join('');
+  wand.innerHTML = auswahl.map((w,i)=>`<figure style="--i:${Math.min(i,8)}"><button data-index="${i}">${bild(w)}</button><figcaption${istMalerei ? ' class="beschriftung-unsichtbar"' : ''}>${daten(w)}</figcaption></figure>`).join('');
   if(!ersteAnsicht) wand.classList.add('einblenden');
   ersteAnsicht = false;
   verteilen();
@@ -58,7 +58,9 @@ function zeigen(i){
   const w = auswahl[index];
   $('#gross').innerHTML = bild(w,true);
   $('#stand').textContent = [w.gruppe, w.untergruppe, `${index+1} / ${auswahl.length}`].filter(Boolean).join(' · ');
-  $('#daten').innerHTML = daten(w);
+  const werkdaten = $('#daten');
+  werkdaten.innerHTML = daten(w);
+  werkdaten.classList.toggle('beschriftung-unsichtbar', w.gruppe === 'Malerei');
   if(!lupe.open) lupe.showModal();
 }
 wand.onclick=e=>{
@@ -80,16 +82,3 @@ document.addEventListener('keydown',e=>{
     menu.setAttribute('aria-expanded','false');menu.focus();
   }
 });
-document.querySelectorAll('[data-recht]').forEach(b=>b.onclick=()=>{
-  $('#thema').textContent=b.textContent;
-  $('#recht p').textContent='[[PLATZHALTER: '+(b.textContent==='Datenschutz'?'Datenschutzerklärung':'Impressum')+']]';
-  $('#recht').showModal();
-});
-const mail = $('#mail');
-const { name, domain } = mail.dataset;
-if (name && domain) {
-  const link = document.createElement('a');
-  link.textContent = `${name}@${domain}`;
-  link.href = `mailto:${link.textContent}`;
-  mail.replaceChildren(link);
-}
