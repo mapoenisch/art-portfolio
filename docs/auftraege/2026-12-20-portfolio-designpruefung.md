@@ -18,3 +18,8 @@ Die Ergebnisse aus Impeccable Audit, Impeccable Critique und der Überprüfung n
 - Simulierte langsame und fehlerhafte Bildanfragen einschließlich Wiederholversuch geprüft. Im getesteten Zustand wurden keine JavaScript- oder HTTP-Fehler beobachtet, abgesehen von absichtlich unterbrochenen Anfragen.
 - Gemessener Mindestkontrast des Zitats bei 320 Pixeln von 3,73:1 auf 9,33:1 verbessert. Impeccable-Quellcode-Detektor: keine Funde.
 - Physischer Smartphone- und Screenreader-Test stehen noch aus. Die Biografie, offene Werkdaten und die Freigabe zur Veröffentlichung stehen weiterhin aus.
+
+## Review-Nachbesserung (PR #7)
+
+- Den Galeriezustand bei Vorwärts- und Rückwärtsnavigation aus den URL-Parametern wiederherstellen, einschließlich Werkgruppen, Untergruppen sowie Werk- und Selbstportrait-Großansichten. Beim Wiederherstellen wird der bestehende History-Eintrag nicht umgeschrieben.
+- Den gemeldeten Ablauf, Vorwärtsnavigation, Dialogschließung, Fokus-Rückgabe, Direktlinks und Rückkehr zur Standardgruppe bei 1440 und 390 Pixeln geprüft. Die ursprüngliche Browser-Regressionsprüfung bei allen vier Auflösungen und simulierten Bildfehlern erneut bestanden.

@@ -184,13 +184,6 @@ function wechsel(b, e, untergruppe = false) {
 gruppen.forEach(b => b.onclick = e => wechsel(b, e));
 untergruppen.forEach(b => b.onclick = e => wechsel(b, e, true));
 
-const startURL = new URL(location.href);
-const startWerk = [...werke, ...selbstportraits].find(w => String(w.id) === startURL.searchParams.get('werk'));
-const startGruppe = startWerk && startWerk.gruppe !== 'Selbstportraits' ? startWerk.gruppe : startURL.searchParams.get('gruppe');
-const startUntergruppe = startWerk?.untergruppe || startURL.searchParams.get('untergruppe');
-aktiveGruppe = gruppen.find(b => b.textContent.toLowerCase() === startGruppe?.toLowerCase()) || aktiveGruppe;
-aktiveUntergruppe = untergruppen.find(b => b.textContent.toLowerCase() === startUntergruppe?.toLowerCase()) || aktiveUntergruppe;
-gruppe();
 let letzteBreite = wand.clientWidth;
 new ResizeObserver(() => {
   if(wand.clientWidth === letzteBreite) return;
@@ -264,12 +257,12 @@ function zeigen(i, speichern = true) {
   if(speichern) urlAktualisieren(w);
 }
 
-function oeffnen(liste, i, ausloeser, e) {
+function oeffnen(liste, i, ausloeser, e, speichern = true) {
   dialogAuswahl = liste;
   rueckkehr = ausloeser;
   lupe.classList.toggle('ohne-motion', !e || e.detail === 0);
-  lupe.showModal();
-  zeigen(i);
+  if(!lupe.open) lupe.showModal();
+  zeigen(i, speichern);
 }
 
 wand.onclick = e => {
@@ -284,19 +277,26 @@ wand.onclick = e => {
   if(button) oeffnen(auswahl, Number(button.dataset.index), button, e);
 };
 selbstportraitButtons.forEach((b, i) => b.onclick = e => oeffnen(selbstportraits, i, b, e));
-closeButton.onclick = () => lupe.close();
+closeButton.onclick = () => schliessen();
 prev.onclick = () => zeigen(index - 1);
 next.onclick = () => zeigen(index + 1);
 retryButton.onclick = () => {
   closeButton.focus();
   detailLaden(dialogAuswahl[index], true);
 };
-lupe.addEventListener('close', () => {
+function schliessen(speichern = true) {
+  lupe.close();
   clearTimeout(ladeTimer);
   gross.replaceChildren();
   bildstatusSetzen();
-  urlAktualisieren();
-  if(rueckkehr?.isConnected) rueckkehr.focus({preventScroll: true});
+  if(speichern) {
+    urlAktualisieren();
+    if(rueckkehr?.isConnected) rueckkehr.focus({preventScroll: true});
+  }
+}
+lupe.addEventListener('cancel', e => {
+  e.preventDefault();
+  schliessen();
 });
 lupe.onkeydown = e => {
   if(e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -305,18 +305,41 @@ lupe.onkeydown = e => {
   }
 };
 
-if(startWerk) {
-  const istSelbstportrait = startWerk.gruppe === 'Selbstportraits';
+function urlWiederherstellen(beimStart = false) {
+  const url = new URL(location.href);
+  const werk = [...werke, ...selbstportraits].find(w => String(w.id) === url.searchParams.get('werk'));
+  const istSelbstportrait = werk?.gruppe === 'Selbstportraits';
+  const gruppenname = werk && !istSelbstportrait ? werk.gruppe : url.searchParams.get('gruppe');
+  const untergruppenname = werk?.untergruppe || url.searchParams.get('untergruppe');
+  const neueGruppe = gruppen.find(b => b.textContent.toLowerCase() === gruppenname?.toLowerCase()) || gruppen[0];
+  const neueUntergruppe = untergruppen.find(b => b.textContent.toLowerCase() === untergruppenname?.toLowerCase()) || untergruppen[0];
+  if(beimStart || aktiveGruppe !== neueGruppe || aktiveUntergruppe !== neueUntergruppe) {
+    aktiveGruppe = neueGruppe;
+    aktiveUntergruppe = neueUntergruppe;
+    gruppe();
+  }
+
   const liste = istSelbstportrait ? selbstportraits : auswahl;
-  const i = liste.indexOf(startWerk);
-  if(i >= 0) {
-    const ausloeser = istSelbstportrait ? selbstportraitButtons[i] : wand.querySelector(`[data-index="${i}"]`);
+  const i = liste.indexOf(werk);
+  if(i < 0) {
+    if(lupe.open) schliessen(false);
+    return;
+  }
+  if(lupe.open && dialogAuswahl === liste && index === i) return;
+
+  const ausloeser = istSelbstportrait ? selbstportraitButtons[i] : wand.querySelector(`[data-index="${i}"]`);
+  if(beimStart) {
     requestAnimationFrame(() => {
+      if(location.href !== url.href) return;
       ausloeser.scrollIntoView({behavior: 'instant', block: 'center'});
-      oeffnen(liste, i, ausloeser);
+      oeffnen(liste, i, ausloeser, null, false);
     });
+  } else {
+    oeffnen(liste, i, ausloeser, null, false);
   }
 }
+window.addEventListener('popstate', () => urlWiederherstellen());
+urlWiederherstellen(true);
 
 menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', e => {
