@@ -3,7 +3,7 @@
 Stand: 19.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 19 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, auf Startseite, „Über Mich“, Kontakt/Social Media und bei den Rechtstexten noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen.
+Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 19 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, auf Startseite, „Über Mich“ und Kontakt/Social Media noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
 
 ---
 
@@ -34,10 +34,10 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
 
 ### Kontakt und Recht
 
-- [x] **Kontaktadresse eingebunden.** Der Link zu `kontakt@christiane-poenisch.de` wird aus zwei getrennten HTML-Angaben erzeugt.
+- [x] **Kontaktadressen eingebunden.** Beide bestätigten E-Mail-Adressen werden als Links aus getrennten HTML-Angaben erzeugt. Die Domain-Adresse wird nach Einrichtung von Cloudflare Email Routing an Gmail weitergeleitet.
 - [ ] **Social-Media-Profile fehlen** (`kontakt.social: offen`).
-- [ ] **Impressum und Datenschutzerklärung fehlen.** Die Dialoge zeigen nur `[[PLATZHALTER: Impressum]]` / `[[PLATZHALTER: Datenschutzerklärung]]`; `kontakt.impressum_quelle` ist offen. Das Portfolio ist als nicht geschäftlich vorgesehen. Für eine öffentliche Seite sind die Anbieterkennzeichnung nach § 18 MStV und Datenschutzinformationen passend zur tatsächlichen Datenverarbeitung zu klären.
-- [ ] **Analytics für den Start entscheiden.** Empfehlung: ohne Analytics, Tracking-Cookies und extern eingebundene Dienste starten. Datenschutzinformationen zu Hosting und Kontakt bleiben zu klären.
+- [x] **Impressum und Datenschutzerklärung erstellt.** Separate Unterseiten sind im Footer verlinkt. Die bestätigten Angaben zum nicht geschäftlichen Portfolio, Cloudflare Pages, Cloudflare Email Routing und Gmail sind berücksichtigt.
+- [ ] **Datenschutz vor Veröffentlichung abgleichen.** Cloudflare-Auftragsverarbeitung, Aufbewahrung von Protokolldaten, tatsächlich eingesetzte Sicherheits- und Analysefunktionen sowie die Erreichbarkeit beider E-Mail-Adressen prüfen. Der Website-Code enthält keine Tracking- oder Analysedienste und keine extern eingebetteten Dienste.
 
 ---
 
@@ -125,7 +125,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 ## 7. Empfohlene Reihenfolge
 
 1. Offene Werk-Details klären (konkrete Tiefdruck-Technik für Nr. 4, 14, 16 sowie Rückfragen zu Nr. 10, 22, 23, 31) und die Werkangaben der Malerei ergänzen.
-2. Startseiten-Zitat, Biografie, Social-Profile sowie Impressum und Datenschutzerklärung einpflegen.
+2. Startseiten-Zitat, Biografie und Social-Profile einpflegen. Die erstellten Rechtstexte mit der tatsächlichen Hosting- und E-Mail-Konfiguration abgleichen.
 3. Finale Umlaut- und Link-Prüfung, `noindex` entfernen und Lighthouse prüfen.
 4. Cloudflare Pages deployen, Search Console einrichten.
 5. Social-Profile verknüpfen und Sitemap einreichen.
