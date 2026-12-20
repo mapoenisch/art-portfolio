@@ -95,7 +95,6 @@
   "kontakt": {
     "weg": "Anklickbarer, verschleierter E-Mail-Link",
     "email": "kontakt@christiane-poenisch.de",
-    "email_alternativ": "christianepoenisch@gmail.com",
     "mail_routing": "Cloudflare Email Routing an Gmail",
     "social": "offen",
     "impressum_quelle": "Von Marc bestätigte Angaben vom 20.12.2026",
@@ -947,7 +946,7 @@
     "ueber.tonfall",
     "ueber.eckdaten",
     "kontakt.social",
-    "Vor Veröffentlichung die Cloudflare-Konfiguration (Datenverarbeitung, Protokollaufbewahrung, Cookies und Analysefunktionen) mit der Datenschutzerklärung abgleichen und beide E-Mail-Adressen auf Erreichbarkeit prüfen",
+    "Vor Veröffentlichung die Cloudflare-Konfiguration (Datenverarbeitung, Protokollaufbewahrung, Cookies und Analysefunktionen) mit der Datenschutzerklärung abgleichen und die Kontaktadresse auf Erreichbarkeit prüfen",
     "ueber.eckdaten_inhalt",
     "Genaue Tiefdruck-Technik für Nr. 4, 14 und 16 ergänzen",
     "Rückfragen zu Werkdaten klären (Nr. 10 o.T., Nr. 22 Jahr 2000 vs. 2004, Nr. 23 Jahr 2024 vs. 2025, Nr. 31 2 vs. 3 Schafe)",

@@ -14,9 +14,12 @@
   font-display: swap;
 }
 
-:root{--papier:#eee7dd;--tinte:#292623;--ton:#79523a;--rand:clamp(20px,4vw,40px);--ease-out:cubic-bezier(.23,1,.32,1);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tinte);background:var(--papier);scrollbar-gutter:stable}
+:root{--papier:#eee7dd;--tinte:#292623;--ton:#79523a;--rand:clamp(20px,4vw,40px);--ease-out:cubic-bezier(.23,1,.32,1);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--tinte);background:var(--tinte);scrollbar-gutter:stable;scrollbar-color:#a68b73 var(--tinte)}
 *{box-sizing:border-box}
 body,h1,h2,p,figure{margin:0}
+body{background:var(--papier)}
+:root:has(.rechtseite){background:var(--papier);scrollbar-color:var(--ton) var(--papier)}
+.nur-lesbar{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 a,button{color:inherit;text-decoration:none}
 button{font:inherit;padding:0;border:0;background:none;cursor:pointer;transition:transform 160ms var(--ease-out)}
 :focus-visible{outline:3px solid #bc7137;outline-offset:5px}
@@ -34,33 +37,42 @@ nav a,.gruppen button,.recht-link,#menu{padding-block:13px;border-bottom:1px sol
 h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(2rem,1.35rem + 2.95vw,4rem)}
 .offen{font-size:14px;opacity:.82;overflow-wrap:anywhere}
-.cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:0 24px;height:50px;margin:32px 0 54px;transition:background-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
+.cta{display:inline-flex;align-items:center;gap:28px;color:var(--papier);background:var(--tinte);padding:10px 24px;min-height:50px;max-width:100%;overflow-wrap:anywhere;margin:32px 0 54px;transition:background-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
 .cta span{font-size:19px}
 picture,img{display:block;width:100%;height:auto}
 .dunkel,#lupe{background:var(--tinte);color:var(--papier)}
 .block{padding-block:clamp(68px,8vw,120px)}
 .zeile,.leiste{justify-content:space-between}
-.zeile{align-items:baseline}
-.gruppen{margin:36px 0 56px;border-bottom:1px solid #ffffff36}
-.gruppen:has(+.untergruppen:not([hidden])){margin-bottom:0}
-.untergruppen{margin-top:10px}
+.zeile{align-items:baseline;flex-wrap:wrap;gap:12px 24px}
+.zeile h2{min-width:0;overflow-wrap:anywhere}
+.werkfilter{position:sticky;top:0;z-index:3;background:var(--tinte);padding-block:12px 0;margin-top:24px}
+.gruppen{flex-wrap:wrap;gap:clamp(12px,3vw,48px);border-bottom:1px solid #ffffff36}
+.untergruppen{margin-top:8px}
+.galerie-hinweis{margin:18px 0 34px;font-size:.875rem;color:#cdc3b7}
 .gruppen[hidden]{display:none}
-.gruppen button{color:#d2c8bc;padding-inline:12px}
+.gruppen button{color:#d2c8bc;padding-inline:12px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
 .gruppen button[aria-pressed=true]{color:white}
 #wand{position:relative}
 #wand figure{position:absolute;margin:0}
-#wand button{display:block;width:100%;cursor:zoom-in}
+#wand button[data-index]{display:block;width:100%;cursor:zoom-in;position:relative;scroll-margin-top:calc(var(--filterhoehe,110px) + 12px)}
+#wand button[data-index].bildfehler img{visibility:hidden}
+.vorschau-fehler{position:absolute;inset:0;display:grid;place-items:center;padding:12px;border:1px solid #ffffff36;color:var(--papier);font-size:.875rem}
+.vorschau-neu{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.875rem;margin-top:4px}
+.vorschau-neu[hidden]{display:none}
 #wand picture{overflow:hidden}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 figcaption small,#daten small{display:block;font-size:12px;color:#cdc3b7;margin-top:3px}
-.beschriftung-unsichtbar{visibility:hidden}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 .info h2{margin:38px 0}
 #ueber{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
 .portraet{aspect-ratio:1088/1002;display:grid;grid-template-columns:76.235% 20.487%;grid-template-rows:minmax(0,1fr);justify-content:space-between;min-width:0;min-height:0;width:100%;align-self:center}
+.portraet-bereich{min-width:0}
 .portraet picture,.selbstportraits{min-height:0;min-width:0;height:100%}
 .portraet img{width:100%;height:100%;object-fit:contain}
 .selbstportraits{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));row-gap:2.51%}
+.selbstportraits button{min-width:0;min-height:0;cursor:zoom-in;display:block}
+.selbstportraits button picture{overflow:hidden}
+.selbstportrait-hinweis{font-size:.875rem;margin-top:12px;color:var(--ton)}
 #kontakt p{margin-block:14px}
 .mailadresse a{text-decoration:underline}
 footer{padding-block:54px}
@@ -76,8 +88,8 @@ footer .marke{margin-right:auto}
 .recht-link[aria-current=page]{border-color:currentColor}
 dialog{border:none;background:var(--papier);color:inherit;padding:36px}
 dialog::backdrop{background:#171411dc}
-dialog[open]{animation:dialog-in 200ms var(--ease-out)}
-dialog[open]::backdrop{animation:einblenden 200ms ease}
+dialog[open]:not(.ohne-motion){animation:dialog-in 200ms var(--ease-out)}
+dialog[open]:not(.ohne-motion)::backdrop{animation:einblenden 180ms ease}
 @keyframes dialog-in{from{opacity:0;transform:scale(.98)}}
 @keyframes einblenden{from{opacity:0}}
 dialog h2{font-size:clamp(32px,5vw,68px);margin-bottom:28px}
@@ -86,7 +98,14 @@ body:has(dialog[open]){overflow:hidden}
 :root:has(#lupe[open]){background:var(--tinte)}
 #lupe{width:100%;height:100dvh;max-width:none;max-height:none;padding:12px var(--rand) 24px}
 #lupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.grossbereich{position:relative;min-width:0;min-height:0}
 #gross,#gross picture,#gross img{height:100%;min-height:0;object-fit:contain}
+.detail-unfertig{visibility:hidden}
+#bildstatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px}
+#bildstatus[hidden],#bild-neu[hidden]{display:none}
+#bild-neu{padding:10px 16px;min-height:44px;border:1px solid currentColor}
+#daten{min-width:0}
+#stand{overflow-wrap:anywhere;min-width:0}
 .leiste button{font-size:32px;width:48px;height:56px;flex-shrink:0}
 @media (hover:hover) and (pointer:fine){
 nav a:hover,.recht-link:hover,.gruppen button:hover{border-color:currentColor}
@@ -94,21 +113,23 @@ nav a:hover,.recht-link:hover,.gruppen button:hover{border-color:currentColor}
 }
 .cta:active{background-color:#4f3628}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-#wand img{transition:transform 180ms var(--ease-out)}
-#wand button:hover img{transform:scale(1.02)}
+#wand img,.selbstportraits img{transition:transform 180ms var(--ease-out)}
+#wand button[data-index]:hover img,.selbstportraits button:hover img{transform:scale(1.02)}
 }
 @media(max-width:760px){
 header{position:relative;height:74px}
 .marke{font-size:20px}
-#menu{display:block}
+#menu{display:block;min-width:44px;min-height:44px}
 nav{display:block;position:absolute;inset:100% 0 auto;background:var(--papier);padding:0 var(--rand) 28px;z-index:2;opacity:0;visibility:hidden;transition:opacity 150ms var(--ease-out),visibility 150ms}
 nav a{display:block}
 #menu[aria-expanded=true]+nav{opacity:1;visibility:visible}
 .info{display:flex;flex-direction:column;gap:32px;align-items:stretch}
 #ueber{gap:32px}
 .cta{margin:24px 0 0}
-.gruppen{gap:0;justify-content:space-between;margin:22px 0 36px}
-.untergruppen{justify-content:flex-start;gap:24px;margin-top:8px}
+.werkfilter{margin-top:12px;padding-top:8px}
+.gruppen{gap:4px 8px;justify-content:space-between}
+.untergruppen{justify-content:flex-start;gap:4px 16px}
+.galerie-hinweis{margin:14px 0 26px}
 .gruppen button{letter-spacing:.08em;padding-inline:8px}
 .info h2{margin:20px 0}
 footer{flex-wrap:wrap}
@@ -131,7 +152,7 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 .hero .cta{margin-bottom:0}
 .hero .intro>*{animation:einstieg 300ms var(--ease-out) both}
 @keyframes einstieg{from{opacity:0;translate:0 8px}}
-#wand.einblenden figure{animation:kachel 240ms var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms)}
+#wand.einblenden figure{animation:kachel 140ms var(--ease-out) both;animation-delay:calc(var(--i,0)*30ms)}
 @keyframes kachel{from{opacity:0;translate:0 6px}}
 @media(max-width:760px){
 .hero{min-height:max(100svh - 74px,560px)}
@@ -142,8 +163,8 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 }
 
 @media(prefers-reduced-motion:no-preference){
-html{scroll-behavior:smooth}
-button:active,.cta:active{transform:scale(.97)}
+:root:not(.tastatur-bedienung){scroll-behavior:smooth}
+:root:not(.tastatur-bedienung) button:active,:root:not(.tastatur-bedienung) .cta:active{transform:scale(.97)}
 .hero img{animation:atem 10s cubic-bezier(.77,0,.175,1) 1 both}
 .hero .intro>*:nth-child(2){animation-delay:55ms}
 .hero .intro>*:nth-child(3){animation-delay:110ms}
@@ -154,7 +175,13 @@ button:active,.cta:active{transform:scale(.97)}
 }
 
 @media(prefers-reduced-motion:reduce){
-.hero .intro>*,#wand.einblenden figure,dialog[open],dialog[open]::backdrop{
+.hero .intro>*,#wand.einblenden figure,dialog[open]:not(.ohne-motion),dialog[open]:not(.ohne-motion)::backdrop{
   animation:einblenden 140ms var(--ease-out) both;
 }
 }
+
+@media (max-width:360px){
+  .hero::before{background:linear-gradient(170deg,rgba(0,0,0,.79),rgba(0,0,0,.67) 45%,transparent 72%)}
+}
+:root.tastatur-bedienung #wand.einblenden figure,:root.tastatur-bedienung dialog[open],:root.tastatur-bedienung dialog[open]::backdrop{animation:none}
+:root.tastatur-bedienung button,:root.tastatur-bedienung nav,:root.tastatur-bedienung nav a,:root.tastatur-bedienung .cta{transition:none}
