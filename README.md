@@ -6,9 +6,9 @@ Portfolio-Website „Malerei und Grafik“. Statisches HTML, CSS und JavaScript 
 
 | Pfad | Inhalt |
 | --- | --- |
-| `site/` | die Website (`index.html`, `stil.css`, `seite.js`, `werke.js`, `bilder/`) |
+| `site/` | die Website (`index.html`, `stil.css`, `seite.js`, `werke.js`, `galerie-ohne-js.html`, `bilder/`) |
 | `portfolio.config.json` | alle Antworten, Werkgruppen, offene Punkte und die Zuordnung Bildnummer → Originalfoto |
-| `scripts/` | Bildoptimierung für neue Werkfotos |
+| `scripts/` | Bildoptimierung und Erzeugen der statischen Ersatzgalerie |
 | `rohfotos/` | Originalfotos, nur lokal (nicht in Git, **separat sichern**) |
 
 ## Website ansehen
@@ -35,7 +35,13 @@ Dann <http://localhost:8000> öffnen.
 4. Die Detailbilder nach `site/bilder/` und die Vorschauen nach `site/bilder/vorschau/` kopieren. Pro Werk denselben Basisnamen verwenden. Mit Werktitel gilt `christiane-poenisch-werktitel-nummer`, andernfalls genügt die Werknummer.
 5. In `site/werke.js` die ID, gegebenenfalls den Basisnamen als `dateiname` und die tatsächlichen Abmessungen von Detailbild und Vorschau eintragen. `detail_webp` bzw. `vorschau_webp` setzen, wenn WebP für die jeweilige Größe ausgeliefert werden soll. Die Zuordnung zum Rohfoto in `portfolio.config.json` unter `bilder.nummern` ergänzen.
 
-Titel, Jahr, Maße und Technik stehen in `site/werke.js`.
+6. Die JavaScript-unabhängige Ersatzgalerie nach Änderungen an `werke.js` aktualisieren:
+   ```bash
+   python3 scripts/galerie_fallback.py
+   ```
+   `python3 scripts/galerie_fallback.py --check` prüft, ob die Ersatzgalerie aktuell ist. Für das Ausliefern der Website ist kein Build-Schritt notwendig.
+
+Titel, Jahr, Maße, Technik und motivbezogene Alternativtexte stehen in `site/werke.js`.
 
 ## Gestaltung
 

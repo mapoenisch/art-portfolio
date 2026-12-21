@@ -1,6 +1,8 @@
 const $ = s => document.querySelector(s);
 const wand = $('#wand'), lupe = $('#lupe'), menu = $('#menu');
 const werkfilter = $('#werkfilter'), malereiGruppen = $('#malerei-gruppen');
+const galerieMenue = $('#galerie-menue'), arbeitsbereich = $('#arbeiten');
+const galerieKopfleiste = $('#galerie-kopfleiste');
 const gruppen = [...document.querySelectorAll('#werkgruppen button')];
 const untergruppen = [...malereiGruppen.querySelectorAll('button')];
 const selbstportraitButtons = [...document.querySelectorAll('[data-selbstportrait]')];
@@ -20,6 +22,8 @@ const selbstportraits = selbstportraitButtons.map(button => {
 });
 let aktiveGruppe = gruppen[0], aktiveUntergruppe = untergruppen[0];
 let auswahl = [], dialogAuswahl = [], index = 0, rueckkehr;
+const gemesseneHoehen = new WeakMap();
+let layoutFrame = null;
 
 const werkname = w => w.gruppe === 'Selbstportraits' ? w.titel :
   (w.titel || `Werk Nr. ${w.id} · ${w.untergruppe || w.gruppe}`);
@@ -63,16 +67,27 @@ function technikErklaeren(technik) {
 
 function daten(w, ziel) {
   ziel.replaceChildren();
-  const zeile = w.gruppe === 'Selbstportraits' ? w.titel :
-    [w.titel ? `${w.id}. ${w.titel}` : `Werk Nr. ${w.id}${w.untergruppe ? ` · ${w.untergruppe}` : ''}`, w.jahr].filter(Boolean).join(', ');
-  ziel.append(document.createTextNode(zeile));
-  const details = [w.masse, w.technik ? technikErklaeren(w.technik) : (w.untergruppe ? '' : w.gruppe)]
-    .filter(Boolean).join(' · ');
-  if(details && w.gruppe !== 'Selbstportraits') {
-    const klein = document.createElement('small');
-    klein.textContent = details;
-    ziel.append(klein);
+  const istMalerei = w.gruppe === 'Malerei';
+  const istSelbstportrait = w.gruppe === 'Selbstportraits';
+  const titelzeile = document.createElement('span');
+  titelzeile.className = 'werktitel';
+  if(istSelbstportrait) titelzeile.textContent = w.titel;
+  else if(istMalerei && !w.titel && !w.jahr) titelzeile.textContent = `${w.id} · ohne Titel u. Jahr`;
+  else titelzeile.textContent = [w.titel || 'ohne Titel', w.jahr || 'ohne Jahr'].join(', ');
+  ziel.append(titelzeile);
+  if(istSelbstportrait) return;
+
+  const details = [w.masse || (istMalerei ? '[[Platzhalter Breite x Höhe]]' : ''),
+    w.technik ? technikErklaeren(w.technik) : w.gruppe].filter(Boolean).join(' · ');
+  const klein = document.createElement('small');
+  klein.textContent = details;
+  if(!istMalerei || w.titel || w.jahr) {
+    const nummer = document.createElement('span');
+    nummer.className = 'werknummer';
+    nummer.textContent = `Nr. ${w.id} · `;
+    klein.prepend(nummer);
   }
+  ziel.append(klein);
 }
 
 function verteilen() {
@@ -82,7 +97,11 @@ function verteilen() {
   const boden = Array(n).fill(0);
   const figuren = [...wand.querySelectorAll('figure')];
   for(const figur of figuren) figur.style.width = spalte * (n === 1 ? .93 : .84) + 'px';
-  const hoehen = figuren.map(figur => figur.offsetHeight);
+  const hoehen = figuren.map(figur => {
+    const hoehe = figur.offsetHeight;
+    gemesseneHoehen.set(figur, hoehe);
+    return hoehe;
+  });
   figuren.forEach((figur, i) => {
     const x = boden.indexOf(Math.min(...boden));
     const oben = boden[x] + (n === 1 ? 0 : ((i * 37) % 5) * spalte * .065);
@@ -95,26 +114,68 @@ function verteilen() {
   wand.style.height = figuren.length ? Math.max(...boden) + 'px' : 'auto';
 }
 
+function layoutEinplanen() {
+  if(layoutFrame !== null) return;
+  layoutFrame = requestAnimationFrame(() => {
+    layoutFrame = null;
+    verteilen();
+  });
+}
+const figurObserver = new ResizeObserver(eintraege => {
+  if(eintraege.some(({target}) => target.isConnected && target.offsetHeight !== gemesseneHoehen.get(target))) {
+    layoutEinplanen();
+  }
+});
+
 function vorschauLaden(figur, w, neu = false) {
   const button = figur.querySelector('[data-index]');
   const erneut = figur.querySelector('[data-vorschau-neu]');
   const picture = bild(w, false, neu);
   const img = picture.querySelector('img');
   button.replaceChildren(picture);
-  button.classList.remove('bildfehler');
+  button.classList.remove('bildfehler', 'bildlaedt');
+  button.removeAttribute('aria-describedby');
   erneut.hidden = true;
+  let ladestatus;
+  if(neu) {
+    img.loading = 'eager';
+    ladestatus = document.createElement('span');
+    ladestatus.className = 'vorschau-ladestatus';
+    ladestatus.id = `vorschau-status-${w.id}`;
+    ladestatus.textContent = 'Vorschau wird geladen …';
+    button.classList.add('bildlaedt');
+    button.setAttribute('aria-describedby', ladestatus.id);
+    button.append(ladestatus);
+    $('#galerie-status').textContent = `${werkname(w)}. Vorschau wird geladen.`;
+  }
+  const geladen = () => {
+    if(!picture.isConnected || !neu) return;
+    ladestatus.remove();
+    button.classList.remove('bildlaedt');
+    button.removeAttribute('aria-describedby');
+    $('#galerie-status').textContent = `${werkname(w)}. Vorschau geladen.`;
+  };
   const fehlgeschlagen = () => {
     if(!picture.isConnected || button.classList.contains('bildfehler')) return;
+    ladestatus?.remove();
+    button.classList.remove('bildlaedt');
     const meldung = document.createElement('span');
     meldung.className = 'vorschau-fehler';
+    meldung.id = `vorschau-fehler-${w.id}`;
     meldung.textContent = 'Vorschau nicht verfügbar. Werk ansehen.';
     button.classList.add('bildfehler');
     button.append(meldung);
+    button.setAttribute('aria-describedby', meldung.id);
     erneut.hidden = false;
-    verteilen();
+    if(neu) $('#galerie-status').textContent = `${werkname(w)}. Vorschau konnte nicht geladen werden.`;
+    layoutEinplanen();
   };
+  img.addEventListener('load', geladen, {once: true});
   img.addEventListener('error', fehlgeschlagen, {once: true});
-  if(img.complete && !img.naturalWidth) fehlgeschlagen();
+  if(img.complete) {
+    if(img.naturalWidth) geladen();
+    else fehlgeschlagen();
+  }
 }
 
 function werkfigur(w, i) {
@@ -133,12 +194,13 @@ function werkfigur(w, i) {
   erneut.dataset.vorschauNeu = i;
   erneut.className = 'vorschau-neu';
   erneut.textContent = 'Vorschau erneut laden';
+  erneut.setAttribute('aria-label', `Vorschau erneut laden – Werk Nr. ${w.id}`);
   erneut.hidden = true;
   figur.append(button, beschriftung, erneut);
   return figur;
 }
 
-function urlAktualisieren(w = null, zurGalerie = false) {
+function urlAktualisieren(w = null, zurGalerie = false, neuerEintrag = false) {
   const url = new URL(location.href);
   url.searchParams.set('gruppe', aktiveGruppe.textContent.toLowerCase());
   if(aktiveGruppe.textContent === 'Malerei') url.searchParams.set('untergruppe', aktiveUntergruppe.textContent.toLowerCase());
@@ -150,7 +212,8 @@ function urlAktualisieren(w = null, zurGalerie = false) {
     url.searchParams.delete('werk');
     if(zurGalerie) url.hash = 'arbeiten';
   }
-  history.replaceState(null, '', url);
+  if(neuerEintrag) history.pushState({portfolioWerk: true}, '', url);
+  else history.replaceState(w ? history.state : null, '', url);
 }
 
 function gruppe({animieren = false, speichern = false, zurAuswahl = false} = {}) {
@@ -161,24 +224,40 @@ function gruppe({animieren = false, speichern = false, zurAuswahl = false} = {})
   auswahl = werke.filter(w => w.gruppe === aktiveGruppe.textContent && (!istMalerei || w.untergruppe === aktiveUntergruppe.textContent));
   const anzahl = `${auswahl.length} Werke`;
   $('#zahl').textContent = anzahl;
+  const verfahren = {
+    Hochdruck: 'Beim Hochdruck wird Farbe von den erhabenen Stellen der Druckform auf Papier übertragen.',
+    Tiefdruck: 'Beim Tiefdruck gelangt Farbe aus den Vertiefungen der Druckform auf Papier.'
+  };
+  $('#verfahren-hinweis').textContent = verfahren[aktiveGruppe.textContent] || '';
+  $('#verfahren-hinweis').hidden = istMalerei;
   $('#galerie-status').textContent = `${aktiveGruppe.textContent}${istMalerei ? `, ${aktiveUntergruppe.textContent}` : ''}: ${anzahl}`;
   wand.classList.toggle('einblenden', animieren);
   const figuren = auswahl.map(werkfigur);
+  figurObserver.disconnect();
   wand.replaceChildren(...figuren);
   figuren.forEach((figur, i) => vorschauLaden(figur, auswahl[i]));
+  if(layoutFrame !== null) {
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = null;
+  }
   verteilen();
+  figuren.forEach(figur => figurObserver.observe(figur));
   if(speichern) {
     urlAktualisieren(null, true);
     if(zurAuswahl) $('#arbeiten').scrollIntoView({behavior: 'instant', block: 'start'});
   }
 }
 
+let letzterWechsel = -Infinity;
 function wechsel(b, e, untergruppe = false) {
   if(b === (untergruppe ? aktiveUntergruppe : aktiveGruppe)) return;
   const zurAuswahl = werkfilter.getBoundingClientRect().top <= 1;
+  const jetzt = performance.now();
+  const animieren = e.detail > 0 && jetzt - letzterWechsel >= 250;
+  letzterWechsel = jetzt;
   if(untergruppe) aktiveUntergruppe = b;
   else aktiveGruppe = b;
-  gruppe({animieren: e.detail > 0, speichern: true, zurAuswahl});
+  gruppe({animieren, speichern: true, zurAuswahl});
 }
 
 gruppen.forEach(b => b.onclick = e => wechsel(b, e));
@@ -188,12 +267,36 @@ let letzteBreite = wand.clientWidth;
 new ResizeObserver(() => {
   if(wand.clientWidth === letzteBreite) return;
   letzteBreite = wand.clientWidth;
-  verteilen();
+  layoutEinplanen();
 }).observe(wand);
-document.fonts.ready.then(verteilen);
-new ResizeObserver(() => {
-  wand.style.setProperty('--filterhoehe', `${werkfilter.offsetHeight}px`);
-}).observe(werkfilter);
+document.fonts.ready.then(layoutEinplanen);
+function filterAnpassen() {
+  const gruppenhoehe = werkfilter.offsetHeight;
+  const kopfhoehe = galerieKopfleiste.offsetHeight;
+  const sichtHoehe = window.visualViewport?.height || window.innerHeight;
+  const gesamt = gruppenhoehe + kopfhoehe;
+  const genuegendPlatz = hoehe => hoehe <= sichtHoehe * .45 && sichtHoehe - hoehe >= 160;
+  const filterKlebend = genuegendPlatz(gesamt);
+  const kopfKlebend = filterKlebend || genuegendPlatz(kopfhoehe);
+  werkfilter.classList.toggle('nicht-klebend', !filterKlebend);
+  galerieKopfleiste.classList.toggle('nicht-klebend', !kopfKlebend);
+  arbeitsbereich.style.setProperty('--gruppenhoehe', filterKlebend ? `${gruppenhoehe}px` : '0px');
+  arbeitsbereich.style.setProperty('--filterhoehe', `${(filterKlebend ? gruppenhoehe : 0) + (kopfKlebend ? kopfhoehe : 0)}px`);
+}
+const filterObserver = new ResizeObserver(filterAnpassen);
+filterObserver.observe(werkfilter);
+filterObserver.observe(galerieKopfleiste);
+window.addEventListener('resize', filterAnpassen);
+window.visualViewport?.addEventListener('resize', filterAnpassen);
+
+galerieMenue.addEventListener('click', () => {
+  requestAnimationFrame(() => {
+    if(getComputedStyle(menu).display !== 'none') {
+      menu.setAttribute('aria-expanded', 'true');
+      menu.focus({preventScroll: true});
+    } else $('#nav a').focus({preventScroll: true});
+  });
+});
 
 const gross = $('#gross'), bildstatus = $('#bildstatus'), bildmeldung = $('#bildmeldung');
 const retryButton = $('#bild-neu');
@@ -201,6 +304,7 @@ const closeButton = lupe.querySelector('[aria-label="Schließen"]');
 const prev = lupe.querySelector('[aria-label="Vorheriges Werk"]');
 const next = lupe.querySelector('[aria-label="Nächstes Werk"]');
 let ladeTimer;
+let schliessAnfrage = false;
 
 function bildstatusSetzen(text = '', fehler = false) {
   bildmeldung.textContent = text;
@@ -247,7 +351,12 @@ function detailLaden(w, neu = false) {
 }
 
 function zeigen(i, speichern = true) {
-  index = (i + dialogAuswahl.length) % dialogAuswahl.length;
+  index = Math.max(0, Math.min(i, dialogAuswahl.length - 1));
+  const fokus = document.activeElement;
+  prev.disabled = index === 0;
+  next.disabled = index === dialogAuswahl.length - 1;
+  if(fokus === prev && prev.disabled) (next.disabled ? closeButton : next).focus();
+  if(fokus === next && next.disabled) (prev.disabled ? closeButton : prev).focus();
   const w = dialogAuswahl[index];
   const stand = [w.gruppe, w.untergruppe, `${index + 1} / ${dialogAuswahl.length}`].filter(Boolean).join(' · ');
   $('#stand').textContent = stand;
@@ -262,21 +371,21 @@ function oeffnen(liste, i, ausloeser, e, speichern = true) {
   rueckkehr = ausloeser;
   lupe.classList.toggle('ohne-motion', !e || e.detail === 0);
   if(!lupe.open) lupe.showModal();
-  zeigen(i, speichern);
+  zeigen(i, false);
+  if(speichern) urlAktualisieren(dialogAuswahl[index], false, true);
 }
 
 wand.onclick = e => {
   const retry = e.target.closest('[data-vorschau-neu]');
   if(retry) {
     vorschauLaden(retry.closest('figure'), auswahl[Number(retry.dataset.vorschauNeu)], true);
-    verteilen();
+    layoutEinplanen();
     retry.closest('figure').querySelector('[data-index]').focus();
     return;
   }
   const button = e.target.closest('[data-index]');
   if(button) oeffnen(auswahl, Number(button.dataset.index), button, e);
 };
-selbstportraitButtons.forEach((b, i) => b.onclick = e => oeffnen(selbstportraits, i, b, e));
 closeButton.onclick = () => schliessen();
 prev.onclick = () => zeigen(index - 1);
 next.onclick = () => zeigen(index + 1);
@@ -285,13 +394,27 @@ retryButton.onclick = () => {
   detailLaden(dialogAuswahl[index], true);
 };
 function schliessen(speichern = true) {
+  if(!lupe.open) return;
+  if(speichern && history.state?.portfolioWerk) {
+    if(!schliessAnfrage) {
+      schliessAnfrage = true;
+      history.back();
+    }
+    return;
+  }
+  const fokusZurueck = speichern || schliessAnfrage;
+  schliessAnfrage = false;
   lupe.close();
   clearTimeout(ladeTimer);
   gross.replaceChildren();
   bildstatusSetzen();
-  if(speichern) {
-    urlAktualisieren();
-    if(rueckkehr?.isConnected) rueckkehr.focus({preventScroll: true});
+  if(speichern) urlAktualisieren();
+  if(fokusZurueck && rueckkehr?.isConnected) {
+    const ausloeser = rueckkehr;
+    if(speichern) ausloeser.focus({preventScroll: true});
+    else requestAnimationFrame(() => {
+      if(!lupe.open && ausloeser.isConnected) ausloeser.focus({preventScroll: true});
+    });
   }
 }
 lupe.addEventListener('cancel', e => {
@@ -338,10 +461,41 @@ function urlWiederherstellen(beimStart = false) {
     oeffnen(liste, i, ausloeser, null, false);
   }
 }
-window.addEventListener('popstate', () => urlWiederherstellen());
-urlWiederherstellen(true);
+if(typeof werke !== 'undefined' && Array.isArray(werke) && werke.length) {
+  try {
+    wand.hidden = false;
+    urlWiederherstellen(true);
+    if(auswahl.length) {
+      werkfilter.hidden = false;
+      galerieKopfleiste.hidden = false;
+      $('#galerie-hinweis').hidden = false;
+      $('#galerie-ausfall').hidden = true;
+      selbstportraitButtons.forEach((b, i) => {
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.setAttribute('aria-controls', 'lupe');
+        b.onclick = e => {
+          e.preventDefault();
+          oeffnen(selbstportraits, i, b, e);
+        };
+      });
+      filterAnpassen();
+      window.addEventListener('popstate', () => {
+        urlWiederherstellen();
+        schliessAnfrage = false;
+      });
+    } else wand.hidden = true;
+  } catch(fehler) {
+    wand.hidden = true;
+    werkfilter.hidden = true;
+    galerieKopfleiste.hidden = true;
+    $('#galerie-hinweis').hidden = true;
+    $('#galerie-ausfall').hidden = false;
+    console.error('Die interaktive Galerie konnte nicht gestartet werden.', fehler);
+  }
+}
 
 menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+menu.hidden = false;
 document.addEventListener('click', e => {
   if(e.target !== menu) menu.setAttribute('aria-expanded', 'false');
 });

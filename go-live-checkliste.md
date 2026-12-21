@@ -3,7 +3,7 @@
 Stand: 20.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 23 Malerei-Werke sind mit Platzhaltern für Titel, Jahr und Technik eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie, unter „Über Mich“ und Kontakt/Social Media noch Platzhalter existieren und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
+Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 23 Malerei-Werke sind mit bestätigter Technik (Öl auf Papier), dem Hinweis „ohne Titel u. Jahr“ und dem Maße-Platzhalter eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie und unter „Über Mich“ noch Angaben fehlen sowie Social-Profile offen sind und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
 
 ---
 
@@ -21,7 +21,7 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
   - **Doppelte Titel bei Varianten:** Nr. 3 & 7 (`Nice, 7:51`), Nr. 5 & 6 (`Siebeneichen`), Nr. 14 & 16 (`Dorf bleibt Dorf von Ina Müller`) – prüfen, ob unterscheidende Zusätze (z. B. `I`/`II` oder Farbvariante) gewünscht sind.
   - **Auflagen/Abzüge (optional):** Bei Nr. 12 (`3/6`), 15 (`3/11`), 17 (`EA`), 21 (`5/10, Handabzug`), 22 (`9/12, Handabzug`), 27 (`9/10, Handabzug`), 28 (`1/12, Handabzug`), 29 (`11/12`) und 30 (`5/10, Handabzug`) erfasst; bei den übrigen Werken bei Bedarf ergänzen.
 - [x] **Malerei ergänzt.** 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) sind eingebunden.
-- [ ] **Werkangaben zur Malerei ergänzen.** Titel, Jahr und Technik für alle 23 Werke fehlen.
+- [ ] **Werkangaben zur Malerei ergänzen.** Die Maße für alle 23 Werke folgen; „ohne Titel u. Jahr“ und Öl auf Papier sind bestätigt.
 - [x] **Doppelte Werkansicht bereinigt.** Bei „Gasse in Vejer II“ bleibt Nr. 13 in der Galerie. Nr. 32 liegt als Original weiterhin in `rohfotos/`. Nr. 18 bleibt unbelegt und Foto `14.10.38` außerhalb der Auswahl.
 - [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 53 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
 
@@ -116,7 +116,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 ## 6. Was schon gut ist
 
 - Struktur, Registrierung und Navigation funktionieren; `lang="de"`, Titel mit „ö“, `noindex` ist korrekt gesetzt.
-- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 23 Malerei-Werke sind die Werkangaben noch offen.
+- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 23 Malerei-Werke folgen die Maße. Die Beschriftung „ohne Titel u. Jahr“ und die Technik Öl auf Papier sind bestätigt.
 - Semantisches HTML (`figure`/`figcaption`), Lightbox, Tastaturbedienung und `prefers-reduced-motion` sind umgesetzt.
 - Git ist sauber: keine `rohfotos`, keine `.venv`, kein `.DS_Store` getrackt; die letzten Commits dokumentieren die Design- und Doku-Schritte.
 
