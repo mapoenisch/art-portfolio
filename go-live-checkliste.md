@@ -53,6 +53,23 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
 - [x] **Favicon und Touch-Icon** mit den Initialen CP eingebunden.
 - [ ] **Umlaut-Regel prüfen:** sichtbar „Pönisch“, in URLs/Dateinamen/E-Mail „poenisch“.
 
+### SEO-Optimizer-Prüfung (21.12.2026)
+
+Der SEO Optimizer 2.4.1 ist für das Projekt einsatzbereit. Die einmalige HTML-Prüfung des lokalen Stands `550085f` dient als Ausgangswert für die spätere Freigabe. Die Werte hängen vom übergebenen Quelltext ab; Lighthouse, Live-Indexierung, Rankings und tatsächliche KI-Erwähnungen werden separat geprüft.
+
+| Seite | Gesamt | SEO | Inhalt | Conversion | Barrierefreiheit | Technik |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `index.html` – Christiane Pönisch | 75 | 50 | 85 | 70 | 100 | 100 |
+| `galerie-ohne-js.html` – Malerei und Grafik | 63 | 0 | 100 | 70 | 100 | 100 |
+
+- [x] Startseitentitel (39 Zeichen), Meta-Beschreibung (152 Zeichen), Person-JSON-LD, Canonical und Open Graph geprüft. Das angegebene Vorschaubild existiert.
+- [x] Statische Galerie mit 53 Werken geprüft. Alle 53 Bilder besitzen Alt-Text und Abmessungen. Die generierte Galerie ist aktuell (`python3 scripts/galerie_fallback.py --check`). Die lokale HTML-Link- und Dateiprüfung aller vier HTML-Seiten ergab keine fehlenden Ziele oder doppelten IDs.
+- [ ] **Höchste Priorität:** Biografie und Werkdaten entsprechend den offenen Punkten in `portfolio.config.json` bestätigen. Erst nach inhaltlicher Freigabe `noindex` für Startseite und indexierbare Galerie entfernen. Der Generator setzt das Galerie-`noindex` derzeit fest.
+- [ ] **Statische Galerie als Such-Landingpage:** Im Generator einen eindeutigen Titel (z. B. „Druckgrafik und Malerei von Christiane Pönisch“), eine individuelle Meta-Beschreibung, Canonical auf `https://christiane-poenisch.de/galerie-ohne-js.html` und passende Open-Graph-Daten ergänzen. Nach Freigabe die Galerie in die Sitemap aufnehmen. Der Link zur Galerie soll auch bei funktionierendem JavaScript zugänglich sein.
+- [ ] **Künstlerinnenprofil:** Verifizierte Kurzbiografie mit künstlerischem Werdegang, Arbeitsweise, Techniken und belegten Stationen unter „Über Mich“ ergänzen. Name, Tätigkeit und Werkgruppen in natürlicher Sprache im initialen HTML darstellen. Offizielle Profile bei Verfügbarkeit über `Person.sameAs` verknüpfen, gegebenenfalls Porträt und Beschreibung in das Person-Markup aufnehmen.
+- [ ] **Bildersuche:** Motivbezogene Alt-Texte, Werktitel, Technik und Werkdaten auch in der indexierbaren Galerie bereitstellen. Optional eine Bilder-Sitemap für die Werkbilder ergänzen. [Google-Bilder-Leitfaden](https://developers.google.com/search/docs/appearance/google-images/)
+- [ ] **Freigabeprüfung wiederholen:** `seo:seo-audit` für Startseite und Galerie, `seo:technical-seo` für Canonicals, Robots, Sitemap und Links, `seo:ai-search-seo` für Quellenzugriff und Künstlerinnenprofil. Prüfergebnis anhand des Portfolio-Ziels bewerten (der generische Checker erwartet u. a. Verkaufs-CTAs, Bewertungen und Kontaktformulare).
+
 ---
 
 ## 3. Bilder und Performance
@@ -87,6 +104,25 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 - [ ] **Inhaberschaft über Cloudflare bestätigen:** `TXT`-Verifizierungscode in Cloudflare unter **DNS → Records** als `TXT`-Eintrag mit Namen `@` anlegen (oder automatische Cloudflare-Verifizierung nutzen), dann in der Search Console bestätigen.
 - [ ] **Sitemap einreichen:** Unter **„Sitemaps“** `sitemap.xml` eintragen und senden.
 - [ ] **Indexierung anstoßen:** Startseiten-URL in der **„URL-Prüfung“** eingeben und **„Indexierung beantragen“**.
+
+### Bing und KI-Suchmaschinen (zusätzlich zu Google)
+
+- [ ] **Bing Webmaster Tools:** Domain verifizieren (bei vorhandener Google-Property optional aus Search Console importieren), die Sitemap einreichen und die Indexierung der Startseite und Galerie prüfen. [Bing-Verifizierung](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b)
+- [ ] **Suchcrawler in Cloudflare prüfen:** Googlebot, Bingbot, OAI-SearchBot für ChatGPT Search und PerplexityBot dürfen öffentliche Suchseiten und zugehörige Medien abrufen. `robots.txt` erlaubt derzeit bereits alle Crawler. [OpenAI-Crawler](https://developers.openai.com/api/docs/bots) · [Perplexity-Crawler](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
+- [ ] **Training-Crawler gesondert klären:** Die Künstlerin entscheidet über den Zugriff für GPTBot und andere Trainingscrawler. OpenAI erlaubt eine getrennte Steuerung von Such- und Trainingszugriff. [OpenAI-Crawler](https://developers.openai.com/api/docs/bots)
+- [ ] **Zitierfähige Quellen:** Bestätigte biografische Angaben, Werktitel, Werkgruppen, Materialien und Techniken direkt in HTML anbieten. Vorhandene glaubwürdige Ausstellungs-, Kultur- oder Künstlerprofile mit dem Portfolio verlinken. [Google-Leitfaden für generative KI-Suche](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [ ] **Monatliche Erfolgskontrolle:** In Search Console und Bing Impressionen, Klicks, Suchanfragen, indexierte Seiten und Bildersuche prüfen. KI-Suchanfragen jeweils mehrmals in frischen Chats mit Websuche durchführen (ChatGPT, Copilot, Perplexity). Je Durchlauf Datum, Anfrage, Erwähnung, Quellenlink und Richtigkeit festhalten. Suchmaschinen und KI-Antworten entscheiden über die tatsächliche Aufnahme.
+
+Erste Suchanfragen für den Start (als Hypothesen, ohne Suchvolumendaten):
+
+| Suchanfrage | Ziel |
+| --- | --- |
+| Christiane Pönisch / Christiane Poenisch | Startseite, Identität |
+| Christiane Pönisch Malerei und Grafik | Startseite, Tätigkeit |
+| Christiane Pönisch Druckgrafik | Galerie, Hochdruck/Tiefdruck |
+| Christiane Pönisch Stillleben / Portraits | Galerie, Malerei |
+| Wer ist Christiane Pönisch und wo kann ich ihre Werke ansehen? | KI-Antwort mit Quellenlink und korrekter Kurzbeschreibung |
+| Welche Mal- und Drucktechniken nutzt Christiane Pönisch? | KI-Antwort mit belegten Informationen |
 
 ### Phase 3: Digitale Identität verknüpfen (Vertrauenssignale für Google)
 
