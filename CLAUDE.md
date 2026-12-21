@@ -22,7 +22,7 @@ Ziel: Google und andere Suchmaschinen können die Inhalte gut auslesen.
 
 ## Projektstruktur
 
-- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: `index.html`, `stil.css`, `seite.js`, `werke.js`, `bilder/`, `robots.txt`, `sitemap.xml`.
+- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: `index.html`, `stil.css`, `seite.js`, `werke.js`, `galerie-ohne-js.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
 - `portfolio.config.json`, `scripts/` und `rohfotos/` bleiben außerhalb von `site/`.
 - `rohfotos/` steht in `.gitignore`.
 
@@ -86,8 +86,8 @@ Sitemap: https://DOMAIN/sitemap.xml
 ## Stand der Umsetzung (20.12.2026)
 
 - Die Domain `christiane-poenisch.de` ist in den Metadaten, `robots.txt` und `sitemap.xml` eingetragen. Social-Profile fehlen noch für `sameAs`.
-- Alle 30 Druckgrafiken in `site/werke.js` haben Titel, Entstehungsjahr, Maße und Technikangaben; alle Detail- und Vorschaubilder unter `site/bilder/` tragen sprechende Namen (`christiane-poenisch-<werktitel>-<id>`).
-- Malerei ist mit 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) samt Vorschau- und Detailbildern eingebunden. Titel, Jahr und Technik stehen noch aus.
+- Alle 30 Druckgrafiken in `site/werke.js` haben Titel, Entstehungsjahr, Maße, Technikangaben und motivbezogene Alternativtexte; alle Detail- und Vorschaubilder unter `site/bilder/` tragen sprechende Namen (`christiane-poenisch-<werktitel>-<id>`).
+- Malerei ist mit 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) samt Vorschau- und Detailbildern eingebunden. Die bestätigte Technik ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße folgen und werden bis dahin als Platzhalter angezeigt.
 - Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
 - Unter „Über Mich“ sind das Atelierfoto und drei farbige Selbstportraits eingebunden.
 - Noch offen sind die konkrete Tiefdruck-Technik für Nr. 4, 14 und 16 sowie einzelne Rückfragen zu den Werkdaten (Nr. 10, 22, 23, 31), außerdem Werkangaben zur Malerei, Biografie, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.

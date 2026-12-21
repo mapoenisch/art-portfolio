@@ -37,8 +37,11 @@
     "werkangaben_malerei": [
       "Titel",
       "Jahr",
+      "Maße",
       "Technik"
-    ]
+    ],
+    "malerei_technik": "Öl auf Papier",
+    "malerei_beschriftung": "Nr. · ohne Titel u. Jahr; [[Platzhalter Breite x Höhe]] · Öl auf Papier"
   },
   "startseite": {
     "einstieg": "Foto von Christiane Pönisch über die gesamte Breite, beginnt schwarzweiß und wird farbig (Endzustand: Farbe)",
@@ -94,6 +97,7 @@
   },
   "kontakt": {
     "weg": "Anklickbarer, verschleierter E-Mail-Link",
+    "einladung": "Fragen zu den gezeigten Arbeiten? Gerne per E-Mail.",
     "email": "kontakt@christiane-poenisch.de",
     "mail_routing": "Cloudflare Email Routing an Gmail",
     "social": "offen",
@@ -950,8 +954,8 @@
     "ueber.eckdaten_inhalt",
     "Genaue Tiefdruck-Technik für Nr. 4, 14 und 16 ergänzen",
     "Rückfragen zu Werkdaten klären (Nr. 10 o.T., Nr. 22 Jahr 2000 vs. 2004, Nr. 23 Jahr 2024 vs. 2025, Nr. 31 2 vs. 3 Schafe)",
-    "Malerei / Stillleben – Titel, Jahr und Technik für Nr. 33–44, 52–53 ergänzen",
-    "Malerei / Portrait – Titel, Jahr und Technik für Nr. 45–51, 54–55 ergänzen"
+    "Malerei / Stillleben – Maße für Nr. 33–44, 52–53 ergänzen",
+    "Malerei / Portrait – Maße für Nr. 45–51, 54–55 ergänzen"
   ],
   "domain": "christiane-poenisch.de"
 }
