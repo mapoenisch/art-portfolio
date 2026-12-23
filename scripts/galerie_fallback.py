@@ -9,12 +9,17 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ZIEL = ROOT / 'site' / 'galerie-ohne-js.html'
+ZIEL = ROOT / 'site' / 'alle-werke.html'
+BASIS = 'https://christiane-poenisch.de/'
+TITEL = 'Alle Werke: Druckgrafik und Malerei von Christiane Pönisch'
+BESCHREIBUNG = ('Alle gezeigten Werke von Christiane Pönisch auf einer Seite: Hochdruck, Tiefdruck, '
+                'Stillleben und Portraits mit Titel, Jahr, Maßen und Technik.')
 GRUPPEN = (
     ('Hochdruck', None, 'hochdruck', 'Hochdruck'),
     ('Tiefdruck', None, 'tiefdruck', 'Tiefdruck'),
     ('Malerei', 'Stillleben', 'stillleben', 'Malerei · Stillleben'),
     ('Malerei', 'Portrait', 'portrait', 'Malerei · Portrait'),
+    ('Selbstportraits', None, 'selbstportraits', 'Selbstportraits'),
 )
 
 
@@ -56,13 +61,43 @@ def werkfigur(werk):
     )
 
 
+def strukturierte_daten(werke):
+    """Werkliste für Suchmaschinen; geschätzte Maße („ca.“) bleiben bewusst weg."""
+    liste = []
+    for werk in werke:
+        datei = werk.get('dateiname') or str(werk['id'])
+        eintrag = {
+            '@type': 'VisualArtwork',
+            'name': werk.get('titel') or f'Ohne Titel (Werk Nr. {werk["id"]})',
+            'creator': {'@id': f'{BASIS}#person'},
+            'artform': 'Malerei' if werk['gruppe'] == 'Malerei' else 'Druckgrafik',
+            'artMedium': technik_kurz(werk.get('technik') or werk['gruppe']),
+            'image': f'{BASIS}bilder/{datei}.jpg',
+        }
+        if re.fullmatch(r'\d{4}', werk.get('jahr') or ''):
+            eintrag['dateCreated'] = werk['jahr']
+        liste.append({'@type': 'ListItem', 'position': len(liste) + 1, 'item': eintrag})
+    daten = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'Person', '@id': f'{BASIS}#person', 'name': 'Christiane Pönisch', 'url': BASIS},
+            {'@type': 'CollectionPage', '@id': f'{BASIS}{ZIEL.name}', 'url': f'{BASIS}{ZIEL.name}',
+             'name': TITEL, 'inLanguage': 'de', 'about': {'@id': f'{BASIS}#person'},
+             'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(liste), 'itemListElement': liste}},
+        ],
+    }
+    return json.dumps(daten, ensure_ascii=False, indent=1).replace('</', '<\\/')
+
+
 def galerie_erzeugen(werke):
     gruppenlinks = '\n'.join(f'<a href="#{kennung}">{escape(name)}</a>'
                               for _, _, kennung, name in GRUPPEN)
     abschnitte = []
+    gezeigt = []
     for gruppe, untergruppe, kennung, name in GRUPPEN:
         auswahl = [w for w in werke if w['gruppe'] == gruppe and
                    (untergruppe is None or w.get('untergruppe') == untergruppe)]
+        gezeigt += auswahl
         figuren = '\n'.join(werkfigur(w) for w in auswahl)
         abschnitte.append(f'<section class="fallback-abschnitt" id="{kennung}">\n'
                           f'<h2>{escape(name)}</h2>\n<p class="werkzahl">{len(auswahl)} Werke</p>\n'
@@ -73,25 +108,38 @@ def galerie_erzeugen(werke):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Arbeiten – Einfache Galerie von Christiane Pönisch</title>
+<title>{TITEL}</title>
+<meta name="description" content="{BESCHREIBUNG}">
+<link rel="canonical" href="{BASIS}{ZIEL.name}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christiane Pönisch">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="{TITEL}">
+<meta property="og:description" content="{BESCHREIBUNG}">
+<meta property="og:image" content="{BASIS}bilder/7-Weststrand-2025.jpg">
+<meta property="og:image:alt" content="Weststrand (2025), Hochdruck von Christiane Pönisch">
+<meta property="og:url" content="{BASIS}{ZIEL.name}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="stylesheet" href="stil.css">
+<script type="application/ld+json">
+{strukturierte_daten(gezeigt)}
+</script>
 </head>
 <body class="einfache-galerie">
 <header class="wrap">
-<a class="marke" href="index.html">Christiane Pönisch</a>
-<a class="recht-link" href="index.html">Startseite</a>
+<a class="marke" href="./">Christiane Pönisch</a>
+<nav aria-label="Hauptmenü"><a href="arbeiten.html">Arbeiten</a><a href="ueber-mich.html">Über Mich</a><a href="kontakt.html">Kontakt</a></nav>
 </header>
 <main class="wrap block">
-<h1>Arbeiten</h1>
-<p class="fallback-einleitung">Einfache Galerie ohne JavaScript. Bilder auswählen, um sie in voller Größe zu öffnen.</p>
+<h1 class="seitentitel">Alle Werke</h1>
+<p class="fallback-einleitung">Druckgrafik und Malerei von Christiane Pönisch auf einer Seite. Ein Klick auf das Bild öffnet es in voller Größe.</p>
 <div class="fallback-gruppen" role="navigation" aria-label="Werkgruppen">
 {gruppenlinks}
 </div>
 {inhalt}
 </main>
-<footer class="wrap"><a class="marke" href="index.html">Christiane Pönisch</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
+<footer class="wrap"><a class="marke" href="./">Christiane Pönisch</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
 </body>
 </html>
 '''
