@@ -71,6 +71,9 @@ function vorschauLaden(figur, w, neu = false) {
   const erneut = figur.querySelector('[data-vorschau-neu]');
   const picture = bild(w, false, neu);
   const img = picture.querySelector('img');
+  // Das oberste Werk jeder Spalte ist sofort sichtbar und wird deshalb nicht verzögert geladen.
+  if(auswahl.find(x => x.spalte === w.spalte) === w) img.loading = 'eager';
+  if(auswahl[0] === w) img.fetchPriority = 'high';
   button.replaceChildren(picture, lupeSymbol());
   button.classList.remove('bildfehler', 'bildlaedt');
   button.removeAttribute('aria-describedby');
@@ -252,6 +255,7 @@ if(typeof werke !== 'undefined' && Array.isArray(werke) && werke.length) {
     wand.hidden = true;
     werkfilter.hidden = true;
     $('#zahl').textContent = '';
+    $('#galerie-ausfall').classList.add('sofort');
     $('#galerie-ausfall').hidden = false;
     console.error('Die interaktive Galerie konnte nicht gestartet werden.', fehler);
   }

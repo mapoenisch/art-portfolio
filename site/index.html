@@ -24,6 +24,7 @@
   "url": "https://christiane-poenisch.de/"
 }
 </script>
+<link rel="preload" href="schriften/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script defer src="seite.js"></script>
 </head>
@@ -37,11 +38,11 @@
 </header>
 <main>
 <section class="hero">
-<picture><source srcset="bilder/christiane.webp" type="image/webp"><img src="bilder/christiane.jpg" width="1328" height="747" alt="Christiane Pönisch zeichnet im Grünen zwischen alten Steinsäulen." fetchpriority="high" decoding="async"></picture>
+<picture><source media="(max-width:480px)" srcset="bilder/christiane-hochformat.webp" type="image/webp" width="560" height="747"><source srcset="bilder/christiane.webp" type="image/webp"><img src="bilder/christiane.jpg" width="1328" height="747" alt="Christiane Pönisch zeichnet im Grünen zwischen alten Steinsäulen." fetchpriority="high" decoding="async"></picture>
 <div class="intro wrap">
 <h1>Malerei und Grafik</h1>
 <p class="zitat">„Kreativität ist der Spaß, den man als Arbeit verkaufen kann.“ – Andy Warhol</p>
-<a class="cta" href="arbeiten.html">Arbeiten ansehen <span aria-hidden="true">→</span></a>
+<a class="cta" href="arbeiten.html">Arbeiten ansehen <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </section>
 </main>

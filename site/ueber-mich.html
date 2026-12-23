@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://christiane-poenisch.de/ueber-mich.html">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" href="schriften/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script defer src="werke.js"></script>
 <script defer src="seite.js"></script>
@@ -36,16 +37,16 @@
 <p>Seit dem Studium malt sie regelmäßig, unter Anleitung von G. A. Schulz und Kurt Dornis. In Workshops beschäftigte sie sich mit Druckgrafik: im Sommerkurs auf Siebeneichen und bei Hochdruck und Partner in Leipzig.</p>
 <p>Ihre Arbeiten waren in Einzel- und Gruppenausstellungen zu sehen, zum Beispiel in Leipzig (Universität), in Markkleeberg (Westphalsches Haus) und in Markranstädt (St. Laurentiuskirche).</p></div>
 <div class="portraet-bereich"><div class="portraet">
-<picture><source srcset="bilder/christiane-poenisch-ueber-mich.webp" type="image/webp"><img src="bilder/christiane-poenisch-ueber-mich.jpg" width="1490" height="1800" decoding="async" alt="Christiane Pönisch am Arbeitstisch mit der Druckplatte ihres Selbstportraits."></picture>
+<picture><source srcset="bilder/christiane-poenisch-ueber-mich-480.webp 480w,bilder/christiane-poenisch-ueber-mich-800.webp 800w,bilder/christiane-poenisch-ueber-mich.webp 1490w" sizes="(max-width:760px) 70vw,(max-width:1320px) 42vw,560px" type="image/webp"><img src="bilder/christiane-poenisch-ueber-mich.jpg" width="1490" height="1800" fetchpriority="high" decoding="async" alt="Christiane Pönisch am Arbeitstisch mit der Druckplatte ihres Selbstportraits."></picture>
 <div class="selbstportraits" role="group" aria-label="Selbstportraits von Christiane Pönisch">
-<a href="bilder/56-Selbstportrait-in-Blau-2021.webp" data-werk="56" aria-label="Selbstportrait in Blau vergrößern"><picture><source srcset="bilder/56-Selbstportrait-in-Blau-2021.webp" type="image/webp"><img src="bilder/56-Selbstportrait-in-Blau-2021.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
-<a href="bilder/57-Selbstportrait-in-Rosa-2021.webp" data-werk="57" aria-label="Selbstportrait in Rosa vergrößern"><picture><source srcset="bilder/57-Selbstportrait-in-Rosa-2021.webp" type="image/webp"><img src="bilder/57-Selbstportrait-in-Rosa-2021.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
-<a href="bilder/58-Selbstportrait-in-Orange-2021.webp" data-werk="58" aria-label="Selbstportrait in Orange vergrößern"><picture><source srcset="bilder/58-Selbstportrait-in-Orange-2021.webp" type="image/webp"><img src="bilder/58-Selbstportrait-in-Orange-2021.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
+<a href="bilder/56-Selbstportrait-in-Blau-2021.webp" data-werk="56" aria-label="Selbstportrait in Blau vergrößern"><picture><source srcset="bilder/vorschau/56-Selbstportrait-in-Blau-2021.webp" type="image/webp"><img src="bilder/vorschau/56-Selbstportrait-in-Blau-2021.jpg" width="400" height="569" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
+<a href="bilder/57-Selbstportrait-in-Rosa-2021.webp" data-werk="57" aria-label="Selbstportrait in Rosa vergrößern"><picture><source srcset="bilder/vorschau/57-Selbstportrait-in-Rosa-2021.webp" type="image/webp"><img src="bilder/vorschau/57-Selbstportrait-in-Rosa-2021.jpg" width="400" height="569" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
+<a href="bilder/58-Selbstportrait-in-Orange-2021.webp" data-werk="58" aria-label="Selbstportrait in Orange vergrößern"><picture><source srcset="bilder/vorschau/58-Selbstportrait-in-Orange-2021.webp" type="image/webp"><img src="bilder/vorschau/58-Selbstportrait-in-Orange-2021.jpg" width="400" height="569" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture><span class="lupe-symbol" aria-hidden="true"></span></a>
 </div>
 </div></div>
 </section>
 </main>
 <footer class="wrap"><a class="marke" href="index.html">Christiane Pönisch</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
-<dialog id="lupe" aria-label="Werkansicht"><div class="leiste"><span id="stand"></span><button aria-label="Schließen" autofocus>×</button></div>
-<div class="grossbereich"><div id="gross"></div><div id="bildstatus" hidden><p id="bildmeldung"></p><button id="bild-neu" type="button" hidden>Erneut versuchen</button></div></div><p id="lupe-status" class="nur-lesbar" role="status" aria-atomic="true"></p><div class="leiste"><button aria-label="Vorheriges Werk">←</button><div id="daten"></div><button aria-label="Nächstes Werk">→</button></div></dialog>
+<dialog id="lupe" aria-label="Werkansicht"><div class="leiste"><span id="stand"></span><button aria-label="Schließen" autofocus><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="grossbereich"><div id="gross"></div><div id="bildstatus" hidden><p id="bildmeldung"></p><button id="bild-neu" type="button" hidden>Erneut versuchen</button></div></div><p id="lupe-status" class="nur-lesbar" role="status" aria-atomic="true"></p><div class="leiste"><button aria-label="Vorheriges Werk"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><div id="daten"></div><button aria-label="Nächstes Werk"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></dialog>
 </body></html>

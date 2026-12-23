@@ -132,6 +132,11 @@ function zeigen(i, speichern = true) {
   const stand = [w.gruppe, w.untergruppe, `${index + 1} / ${dialogAuswahl.length}`].filter(Boolean).join(' · ');
   $('#stand').textContent = stand;
   daten(w, $('#daten'));
+  const anfrage = document.createElement('a');
+  anfrage.className = 'anfrage';
+  anfrage.href = `kontakt.html?werk=${w.id}`;
+  anfrage.textContent = 'Zu diesem Werk anfragen';
+  $('#daten').append(anfrage);
   $('#lupe-status').textContent = `${stand}. ${beschreibung(w)}`;
   detailLaden(w);
   if(speichern) urlAktualisieren(w);
@@ -180,6 +185,22 @@ function schliessen(speichern = true) {
 lupe.addEventListener('cancel', e => {
   e.preventDefault();
   schliessen();
+});
+// Wischen auf Touchgeräten; bei vergrößerter Ansicht bleibt die Geste dem Verschieben vorbehalten.
+const grossbereich = lupe.querySelector('.grossbereich');
+let wischStart = null;
+grossbereich.addEventListener('touchstart', e => {
+  const gezoomt = (window.visualViewport?.scale || 1) > 1.01;
+  wischStart = e.touches.length === 1 && !gezoomt ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null;
+}, {passive: true});
+grossbereich.addEventListener('touchcancel', () => { wischStart = null; });
+grossbereich.addEventListener('touchend', e => {
+  if(!wischStart) return;
+  const dx = e.changedTouches[0].clientX - wischStart.x, dy = e.changedTouches[0].clientY - wischStart.y;
+  wischStart = null;
+  if(Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const ziel = index + (dx < 0 ? 1 : -1);
+  if(ziel >= 0 && ziel < dialogAuswahl.length) zeigen(ziel);
 });
 lupe.onkeydown = e => {
   if(e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
