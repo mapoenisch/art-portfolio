@@ -92,18 +92,15 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 
 - [x] **Hauptdomain festgelegt:** `christiane-poenisch.de`.
   - *Optional:* Falls die Domain mit echtem `ö` noch frei und günstig ist, zusätzlich registrieren und unter **Rules → Redirect Rules** eine dauerhafte `301`-Weiterleitung auf die `oe`-Domain einrichten.
-- [ ] **Cloudflare Pages Deployment einrichten:**
-  - Git-Repository mit Cloudflare Pages verbinden.
-  - **Build output directory** exakt auf `site` setzen (damit `rohfotos/`, `scripts/` und `portfolio.config.json` nicht öffentlich erreichbar sind).
-  - SSL/TLS aktivieren und prüfen, dass die Seite sauber über `https://` erreichbar ist.
+- [x] **Livegang am 23.12.2026.** Der Cloudflare Worker `christiane-poenisch` liefert nur `site/` aus und ist mit dem GitHub-Repository (Branch `main`) verbunden. HTTPS, `www`-Weiterleitung, Fehlerseite und Header sind live geprüft. Offen: Der automatische Build nach einem Merge ist noch nicht bestätigt, der erste Build wurde von Hand gestartet.
 - [x] **Bot-Zugriff in Cloudflare geprüft (23.12.2026):** Bot Fight Mode und alle Sperren für KI-Bots sind ausgeschaltet.
 
 ### Phase 2: Google Search Console (sofort nach Go-Live)
 
-- [ ] **Property anlegen:** Property-Typ **„Domain“** wählen (deckt alle Varianten mit/ohne `www` und `https` ab).
-- [ ] **Inhaberschaft über Cloudflare bestätigen:** `TXT`-Verifizierungscode in Cloudflare unter **DNS → Records** als `TXT`-Eintrag mit Namen `@` anlegen (oder automatische Cloudflare-Verifizierung nutzen), dann in der Search Console bestätigen.
-- [ ] **Sitemap einreichen:** Unter **„Sitemaps“** `sitemap.xml` eintragen und senden.
-- [ ] **Indexierung anstoßen:** Startseiten-URL in der **„URL-Prüfung“** eingeben und **„Indexierung beantragen“**.
+- [x] **Property angelegt:** Domain-Property `christiane-poenisch.de` (23.12.2026).
+- [x] **Inhaberschaft bestätigt** über einen `TXT`-Eintrag in Cloudflare. Der Eintrag muss dauerhaft bestehen bleiben.
+- [x] **Sitemap eingereicht:** Status „Erfolgreich“, 5 Seiten erkannt.
+- [x] **Indexierung beantragt** für Startseite, Arbeiten, Alle Werke, Über Mich und Kontakt (23.12.2026). Die Einstellung „Generative KI-Funktionen der Google Suche“ steht auf „Einschließen“.
 
 ### Bing und KI-Suchmaschinen (zusätzlich zu Google)
 
