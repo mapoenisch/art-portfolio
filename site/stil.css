@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 body,h1,h2,p,figure{margin:0}
 body{background:var(--papier)}
-:root:has(.rechtseite){background:var(--papier);scrollbar-color:var(--ton) var(--papier)}
+:root:has(.rechtseite),:root:has(#ueber){background:var(--papier);scrollbar-color:var(--ton) var(--papier)}
 .nur-lesbar{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 a,button{color:inherit;text-decoration:none}
 button{font:inherit;padding:0;border:0;background:none;cursor:pointer;transition:transform 160ms var(--ease-out)}
@@ -31,7 +31,7 @@ header{min-height:80px;justify-content:space-between;flex-wrap:wrap;padding-bloc
 nav,.cta,#menu{font-size:.8125rem;letter-spacing:.08em}
 nav{flex-wrap:wrap;max-width:100%}
 nav a,.gruppen button,.recht-link,#menu{padding-block:13px;border-bottom:1px solid transparent;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 160ms var(--ease-out)}
-.gruppen button[aria-pressed=true]{border-color:currentColor}
+.gruppen button[aria-pressed=true],nav a[aria-current=page]{border-color:currentColor}
 #menu,#menu[hidden]{display:none}
 .intro{display:flex;flex-direction:column;align-items:flex-start}
 .info .label{color:var(--ton)}
@@ -47,22 +47,15 @@ picture,img{display:block;width:100%;height:auto}
 .zeile{align-items:baseline;flex-wrap:wrap;gap:12px 24px}
 .zeile h2{min-width:0;overflow-wrap:anywhere}
 #arbeiten{--filterhoehe:0px}
-.werkfilter{position:sticky;top:0;z-index:4;background:var(--tinte);padding-block:12px 0;margin-top:24px}
+.werkfilter{margin-bottom:34px;position:sticky;top:0;z-index:4;background:var(--tinte);padding-block:12px 0;margin-top:24px}
 .werkfilter.nicht-klebend{position:static}
-.galerie-kopfleiste{position:sticky;top:var(--gruppenhoehe,0px);z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;background:var(--tinte);border-bottom:1px solid #ffffff36}
-.galerie-kopfleiste.nicht-klebend{position:static}
-.werkfilter[hidden],.galerie-kopfleiste[hidden],.galerie-hinweis[hidden],.galerie-ausfall[hidden]{display:none}
-.werkzahl{padding:8px 0;color:#cdc3b7;font-size:.8125rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
-.galerie-menue{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;padding:8px 8px;color:var(--papier);font-size:.875rem;line-height:1.25;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
-.galerie-menue span{font-size:1.1em}
+.werkfilter[hidden],.galerie-ausfall[hidden]{display:none}
+.werkzahl{color:#cdc3b7;font-size:.8125rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
 .galerie-ausfall{padding:24px 0;color:var(--papier);font-size:1rem}
 .galerie-ausfall p+p{margin-top:12px}
 .galerie-ausfall a{text-decoration:underline;text-underline-offset:4px}
 .gruppen{flex-wrap:wrap;gap:clamp(12px,3vw,48px);border-bottom:1px solid #ffffff36}
 .untergruppen{margin-top:8px}
-.galerie-hinweis{margin:12px 0 34px;font-size:.875rem;color:#cdc3b7;max-width:65ch}
-#verfahren-hinweis{display:block;margin-bottom:4px}
-#verfahren-hinweis[hidden]{display:none}
 .gruppen[hidden]{display:none}
 .gruppen button{font-size:.8125rem;color:#d2c8bc;padding-inline:12px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
 .gruppen button[aria-pressed=true]{color:white}
@@ -79,18 +72,16 @@ picture,img{display:block;width:100%;height:auto}
 figcaption,#daten{margin-top:14px;text-align:left;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
 .werktitel{display:block}
 figcaption small,#daten small{display:block;font-size:.875rem;line-height:1.5;color:#cdc3b7;margin-top:4px}
-.werknummer{font-variant-numeric:tabular-nums}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
-.info h2{margin:38px 0}
+.info .seitentitel{margin:0 0 38px}
 #ueber{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
 .portraet{aspect-ratio:1088/1002;display:grid;grid-template-columns:76.235% 20.487%;grid-template-rows:minmax(0,1fr);justify-content:space-between;min-width:0;min-height:0;width:100%;align-self:center}
 .portraet-bereich{min-width:0}
 .portraet picture,.selbstportraits{min-height:0;min-width:0;height:100%}
 .portraet img{width:100%;height:100%;object-fit:contain}
 .selbstportraits{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));row-gap:2.51%}
-.selbstportraits [data-selbstportrait]{min-width:0;min-height:0;cursor:zoom-in;display:block}
-.selbstportraits [data-selbstportrait] picture{overflow:hidden}
-.selbstportrait-hinweis{font-size:.875rem;margin-top:12px;color:var(--ton)}
+.selbstportraits [data-werk]{min-width:0;min-height:0;cursor:zoom-in;display:block}
+.selbstportraits [data-werk] picture{overflow:hidden}
 #kontakt .kontakt-inhalt{font-size:.875rem;overflow-wrap:anywhere;min-width:0;color:var(--papier)}
 #kontakt p{margin-block:14px}
 #kontakt .mailadresse{font-size:1rem}
@@ -136,7 +127,7 @@ nav a:hover,.recht-link:hover,.gruppen button:hover{border-color:currentColor}
 .cta:active{background-color:#4f3628}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 #wand img,.selbstportraits img{transition:transform 180ms var(--ease-out)}
-#wand button[data-index]:hover img,.selbstportraits [data-selbstportrait]:hover img{transform:scale(1.02)}
+#wand button[data-index]:hover img,.selbstportraits [data-werk]:hover img{transform:scale(1.02)}
 }
 @media(max-width:760px){
 header{position:relative;height:auto;min-height:74px;flex-wrap:wrap;gap:4px 12px}
@@ -153,9 +144,8 @@ header:has(#menu[hidden]){height:auto;min-height:74px;flex-wrap:wrap;padding-blo
 .werkfilter{margin-top:12px;padding-top:8px}
 .gruppen{gap:4px 8px;justify-content:space-between}
 .untergruppen{justify-content:flex-start;gap:4px 16px}
-.galerie-hinweis{margin:10px 0 26px}
 .gruppen button{letter-spacing:.08em;padding-inline:8px}
-.info h2{margin:20px 0}
+.info .seitentitel{margin:0 0 20px}
 footer{flex-wrap:wrap}
 footer .marke{width:100%}
 .leiste{gap:6px}
@@ -205,9 +195,9 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 }
 
 @media(prefers-reduced-motion:reduce){
-.leiste button:active,.gruppen button:active,.vorschau-neu:active,#bild-neu:active,.galerie-menue:active{background:#ffffff1a}
+.leiste button:active,.gruppen button:active,.vorschau-neu:active,#bild-neu:active{background:#ffffff1a}
 #menu:active{background:#79523a1a}
-#wand button[data-index]:active,.selbstportraits [data-selbstportrait]:active{outline:2px solid #bc7137;outline-offset:3px}
+#wand button[data-index]:active,.selbstportraits [data-werk]:active{outline:2px solid #bc7137;outline-offset:3px}
 .hero .intro>*,#wand.einblenden figure,dialog[open]:not(.ohne-motion),dialog[open]:not(.ohne-motion)::backdrop{
   animation:einblenden 140ms var(--ease-out) both;
 }
@@ -239,4 +229,34 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 }
 @media(max-width:600px){
   .fallback-werke{grid-template-columns:1fr}
+}
+
+.seitentitel{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,1.35rem + 2.95vw,4rem);margin:0}
+.unterseite{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.unterseite>header,.unterseite>footer{width:100%;margin-block:0}
+.unterseite>main{flex:1;display:flex;flex-direction:column}
+.unterseite>main>.dunkel{flex:1}
+.unterseite>main>.wrap{width:100%;margin-block:0}
+.unterseite .wrap{width:100%}
+.biografie p{line-height:1.65;max-width:60ch}
+.biografie p+p{margin-top:16px}
+.lupe-symbol{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(23,20,17,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none;transition:background-color 180ms var(--ease-out)}
+.selbstportraits [data-werk]{position:relative}
+@media(max-width:760px){.selbstportraits .lupe-symbol{width:24px;height:24px;right:4px;bottom:4px;background-size:14px}}
+.bildfehler .lupe-symbol,.bildlaedt .lupe-symbol{display:none}
+@media(hover:hover) and (pointer:fine){
+[data-index]:hover .lupe-symbol,[data-werk]:hover .lupe-symbol{background-color:#171411}
+}
+
+/* Startseite: genau eine Bildschirmhöhe, ohne Scrollen */
+:root:has(.start){scrollbar-gutter:auto}
+.start{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.start>header,.start>footer{width:100%;margin-block:0;flex-shrink:0}
+.start>main{flex:1;min-height:0;display:flex}
+.start .hero{flex:1;min-height:0}
+.start .intro{height:100%;justify-content:center;padding-block:20px}
+.start>footer{padding-block:4px;justify-content:flex-end}
+/* Bei sehr wenig Höhe (Querformat, starker Zoom) bleibt der Inhalt durch Scrollen erreichbar. */
+@media(max-height:440px){
+.start{height:auto;min-height:100dvh;overflow:visible}
 }

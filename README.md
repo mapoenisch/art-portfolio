@@ -6,7 +6,7 @@ Portfolio-Website „Malerei und Grafik“. Statisches HTML, CSS und JavaScript 
 
 | Pfad | Inhalt |
 | --- | --- |
-| `site/` | die Website (`index.html`, `stil.css`, `seite.js`, `werke.js`, `galerie-ohne-js.html`, `bilder/`) |
+| `site/` | die Website (Seiten `index.html`, `arbeiten.html`, `ueber-mich.html`, `kontakt.html`; Skripte `seite.js` für das Menü, `lupe.js` für die Großansicht, `arbeiten.js`, `ueber-mich.js`; Werkdaten in `werke.js`; `stil.css`, `galerie-ohne-js.html`, `bilder/`) |
 | `portfolio.config.json` | alle Antworten, Werkgruppen, offene Punkte und die Zuordnung Bildnummer → Originalfoto |
 | `scripts/` | Bildoptimierung und Erzeugen der statischen Ersatzgalerie |
 | `rohfotos/` | Originalfotos, nur lokal (nicht in Git, **separat sichern**) |
@@ -32,8 +32,8 @@ Dann <http://localhost:8000> öffnen.
    .venv/bin/python scripts/optimize_artworks.py rohfotos/neu /tmp/portfolio-neu
    .venv/bin/python scripts/optimize_artworks.py rohfotos/neu /tmp/portfolio-vorschau --max-edge 800 --max-kb 100
    ```
-4. Die Detailbilder nach `site/bilder/` und die Vorschauen nach `site/bilder/vorschau/` kopieren. Pro Werk denselben Basisnamen verwenden. Mit Werktitel gilt `christiane-poenisch-werktitel-nummer`, andernfalls genügt die Werknummer.
-5. In `site/werke.js` die ID, gegebenenfalls den Basisnamen als `dateiname` und die tatsächlichen Abmessungen von Detailbild und Vorschau eintragen. `detail_webp` bzw. `vorschau_webp` setzen, wenn WebP für die jeweilige Größe ausgeliefert werden soll. Die Zuordnung zum Rohfoto in `portfolio.config.json` unter `bilder.nummern` ergänzen.
+4. Die Detailbilder nach `site/bilder/` und die Vorschauen nach `site/bilder/vorschau/` kopieren. Pro Werk denselben Basisnamen verwenden. Es gilt `Nummer-Titel-Jahr`, z. B. `1-Paar-1999`, ohne Angaben `5-ohne-Titel-u-Jahr` (Umlaute als ae, oe, ue). Das Rohfoto trägt denselben Namen. Neue Werke brauchen die nächste freie Nummer ihrer Position; dahinter liegende Werke werden neu nummeriert.
+5. In `site/werke.js` die Nummer als `id`, die Spalte der dreispaltigen Ansicht als `spalte` (1–3), den Basisnamen als `dateiname` und die tatsächlichen Abmessungen von Detailbild und Vorschau eintragen. `detail_webp` bzw. `vorschau_webp` setzen, wenn WebP für die jeweilige Größe ausgeliefert werden soll. Die Zuordnung zum Rohfoto in `portfolio.config.json` unter `bilder.nummern` ergänzen.
 
 6. Die JavaScript-unabhängige Ersatzgalerie nach Änderungen an `werke.js` aktualisieren:
    ```bash
@@ -46,6 +46,9 @@ Titel, Jahr, Maße, Technik und motivbezogene Alternativtexte stehen in `site/we
 ## Gestaltung
 
 - Schrift: lokal eingebundene Source Serif 4 für Überschriften, serifenlose Systemschrift für die übrigen Texte.
+- Die Startseite füllt genau eine Bildschirmhöhe und scrollt nicht (Ausnahme: weniger als 440 px Höhe).
+- Nummern laufen je Gruppe spaltenweise von oben nach unten, bezogen auf die dreispaltige Ansicht.
+- Beschriftung: „Nummer · Titel, Jahr“, darunter „Breite x Höhe · Technik“.
 - Werklisten: drei Spalten ab 900 px nutzbarer Breite, zwei ab 540 px, darunter eine. Mobiles Menü bis 760 px.
 - Großansicht immer unbeschnitten, bedienbar mit Pfeiltasten und Escape.
 - Bei reduzierter Bewegung bleiben kurze Überblendungen und Farbrückmeldungen erhalten.

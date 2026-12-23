@@ -27,11 +27,11 @@ Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisc
 - Nichts erfinden: Titel, Jahre, Technik, Biografie, E-Mail, Social-Profile und Domain kommen von Marc bzw. der Künstlerin. Fehlt etwas, bleibt `[[PLATZHALTER: …]]` stehen und wird unter `offene_punkte` in `portfolio.config.json` geführt.
 - `<meta name="robots" content="noindex">` bleibt, solange Platzhalter auf der Seite stehen.
 - Sichtbarer Text und `<title>`: **Pönisch**. URLs, Dateinamen, E-Mail-Adressen: **poenisch**.
-- Die E-Mail-Adresse bleibt verschleiert (Nutzername und Domain getrennt, siehe `site/seite.js`).
+- Die E-Mail-Adresse bleibt verschleiert (Nutzername und Domain getrennt, siehe `site/kontakt.js`).
 
 ## Projektstruktur
 
-- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: `index.html`, `stil.css`, `seite.js`, `werke.js`, `galerie-ohne-js.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
+- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: die Seiten `index.html` (nicht scrollbar), `arbeiten.html`, `ueber-mich.html`, `kontakt.html`, die Skripte `seite.js`, `lupe.js`, `arbeiten.js`, `ueber-mich.js`, `kontakt.js`, dazu `werke.js`, `stil.css`, `galerie-ohne-js.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
 - `portfolio.config.json`, `scripts/` und `rohfotos/` bleiben außerhalb von `site/`.
 - `rohfotos/` steht in `.gitignore`.
 
@@ -48,13 +48,15 @@ Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisc
 
 ## JavaScript
 
-- `werke.js` und `seite.js` mit `defer` laden.
+- Alle Skripte mit `defer` laden, `werke.js` und `seite.js` vor `lupe.js` und dem Seitenskript.
 - Galerie mit semantischem HTML rendern (`<figure>`, `<img>`, `<figcaption>`, bei Bedarf `<article>`), keine verschachtelten `<div>`-Konstrukte.
 - Werktitel, Jahre und Kurzbeschreibungen stehen als lesbarer Text im DOM, nicht nur in Grafiken oder hinter mehreren Klicks.
 
 ## Bilder und `scripts/`
 
-- Sprechende Dateinamen: `christiane-poenisch-werktitel-01.webp`, keine Namen wie `IMG_4829.jpg` oder `01.webp`.
+- Dateinamen (Vorgabe von Marc, 23.12.2026): `Nummer-Titel-Jahr`, z. B. `1-Paar-1999.webp`, ohne Angaben `5-ohne-Titel-u-Jahr.webp`. Gleicher Name in `site/bilder/`, `site/bilder/vorschau/` und `rohfotos/`.
+- Nummern lückenlos und spaltenweise nach Position (dreispaltige Ansicht): Hochdruck, Tiefdruck, Stillleben, Portrait, Selbstportraits.
+- Beschriftung überall: „Nummer · Titel, Jahr“ und „Breite x Höhe · Technik“, ohne „Hochdruck“/„Tiefdruck“ und „Handabzug“.
 - Format WebP (oder AVIF), Detailansicht maximal ca. 1600–2000 px, dazu kleinere Vorschaubilder für die Übersicht.
 - Jedes `<img>` hat:
   - `alt` mit kurzer Beschreibung, möglichst mit Werktitel und Name,
@@ -92,11 +94,13 @@ Sitemap: https://DOMAIN/sitemap.xml
 - Keine Platzhalter mehr, dann `noindex` entfernen.
 - Anbieterkennzeichnung nach § 18 MStV und ggf. § 5 DDG sowie Datenschutzhinweise zur tatsächlichen Datenverarbeitung vor Veröffentlichung klären und im Footer leicht erreichbar machen.
 
-## Stand der Umsetzung (20.12.2026)
+## Stand der Umsetzung (23.12.2026)
 
+- Die Website besteht aus einer nicht scrollbaren Startseite und den Unterseiten „Arbeiten“, „Über Mich“ und „Kontakt“.
 - Die Domain `christiane-poenisch.de` ist in den Metadaten, `robots.txt` und `sitemap.xml` eingetragen. Social-Profile fehlen noch für `sameAs`.
-- Alle 30 Druckgrafiken in `site/werke.js` haben Titel, Entstehungsjahr, Maße, Technikangaben und motivbezogene Alternativtexte; alle Detail- und Vorschaubilder unter `site/bilder/` tragen sprechende Namen (`christiane-poenisch-<werktitel>-<id>`).
-- Malerei ist mit 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) samt Vorschau- und Detailbildern eingebunden. Die bestätigte Technik ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße folgen und werden bis dahin als Platzhalter angezeigt.
+- 58 Werke sind durchnummeriert: Hochdruck 1–15, Tiefdruck 16–32, Stillleben 33–46, Portrait 47–55, Selbstportraits 56–58.
+- Nr. 5 und 15 (Hochdruck, ohne Titel u. Jahr) sind neu; ihre Maße sind geschätzt (ca. 60 x 90 cm).
+- Die bestätigte Technik der Malerei ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße sind geschätzt und mit „ca.“ eingetragen (Quelle: `docs/Geschätzte Maße - Malerei B x H.md`); die Bestätigung durch die Künstlerin steht aus.
 - Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
-- Unter „Über Mich“ sind das Atelierfoto und drei farbige Selbstportraits eingebunden.
-- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 4, 14 und 16 sowie einzelne Rückfragen zu den Werkdaten (Nr. 10, 22, 23, 31), außerdem Werkangaben zur Malerei, Biografie, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.
+- „Über Mich“ enthält den Text nach der handschriftlichen Vorlage der Künstlerin, das Atelierfoto und drei Selbstportraits (Hochdruck, 2021, geschätzt ca. 35 x 50 cm; Rohfotos in `rohfotos/Druck/Hochdruck/Selbstportrait/`).
+- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23, einzelne Rückfragen zu den Werkdaten (Nr. 2, 10, 12, 25), die Bestätigung der geschätzten Maße, die Bestätigung des Über-Mich-Textes, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.

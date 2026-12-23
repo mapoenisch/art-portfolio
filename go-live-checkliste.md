@@ -3,7 +3,7 @@
 Stand: 20.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
-Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 30 Druckgrafiken mit Titel, Jahr, Maßen, Technik und sprechenden Dateinamen vollständig befüllt. Die 23 Malerei-Werke sind mit bestätigter Technik (Öl auf Papier), dem Hinweis „ohne Titel u. Jahr“ und dem Maße-Platzhalter eingebunden. `noindex` bleibt jedoch gesetzt, weil in der Malerei-Galerie und unter „Über Mich“ noch Angaben fehlen sowie Social-Profile offen sind und der Hosting-Abgleich sowie die Klärung einzelner Werkdetails ausstehen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
+Kurzfassung (Stand 23.12.2026): Die Seite ist technisch lauffähig. `site/werke.js` enthält 58 Werke mit den Nummern 1–58: 32 Druckgrafiken, 23 Malereien und drei Selbstportraits. Die Maße der Malerei (Nr. 33–55) und der Drucke Nr. 5, 15 und 56–58 (Selbstportraits, Hochdruck) sind geschätzt und mit „ca.“ gekennzeichnet. `noindex` bleibt gesetzt, bis diese Angaben, der Über-Mich-Text und einzelne Werkdetails bestätigt sind und der Hosting-Abgleich erledigt ist; Social-Profile sind ebenfalls offen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
 
 ---
 
@@ -13,16 +13,16 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
 
 - [x] **Werkdaten aus dem Formular übernommen.** Alle 30 Arbeiten in `site/werke.js` haben jetzt Titel, Entstehungsjahr, Maße (`cm`) und Technikangaben; bei den Druckgrafiken stehen keine `[[PLATZHALTER: …]]` mehr.
 - [ ] **Offene Werk-Details und Widersprüche klären:**
-  - **Konkrete Tiefdruck-Technik fehlt bei 3 Werken** (bisher nur „Tiefdruck“): Nr. 4 (*Beobachterin*, 2012), Nr. 14 & Nr. 16 (*Dorf bleibt Dorf von Ina Müller*, 2022).
-  - **Nr. 10 (`o.T.`):** Entscheiden, ob `o.T.` bleiben oder ein eigener Titel vergeben werden soll.
-  - **Nr. 22 (*Karl-Heine-Kanal*):** Auf dem Druck steht `Am Kanal` / `7/2000`, auf dem Notizzettel `Karl-Heine-Kanal` / `2004`. Aktuell: `Karl-Heine-Kanal`, Jahr `2000` – Jahreszahl bestätigen.
-  - **Nr. 23 (*Vejer por la tarde*):** Auf dem Druck steht `Vejer` / `2024`, auf dem Notizzettel `Vejer por la tarde` / `2025`. Aktuell: `Vejer por la tarde`, Jahr `2024` – Jahreszahl bestätigen.
-  - **Nr. 31 (*Freunde - 2 Schafe*):** Druck/Motiv zeigen `2 Schafe`, Notizzettel sagt `drei Schafe`. Aktuell: `Freunde - 2 Schafe` – kurz abnicken.
-  - **Doppelte Titel bei Varianten:** Nr. 3 & 7 (`Nice, 7:51`), Nr. 5 & 6 (`Siebeneichen`), Nr. 14 & 16 (`Dorf bleibt Dorf von Ina Müller`) – prüfen, ob unterscheidende Zusätze (z. B. `I`/`II` oder Farbvariante) gewünscht sind.
-  - **Auflagen/Abzüge (optional):** Bei Nr. 12 (`3/6`), 15 (`3/11`), 17 (`EA`), 21 (`5/10, Handabzug`), 22 (`9/12, Handabzug`), 27 (`9/10, Handabzug`), 28 (`1/12, Handabzug`), 29 (`11/12`) und 30 (`5/10, Handabzug`) erfasst; bei den übrigen Werken bei Bedarf ergänzen.
-- [x] **Malerei ergänzt.** 14 Stillleben (Nr. 33–44, 52–53) und 9 Portraits (Nr. 45–51, 54–55) sind eingebunden.
-- [ ] **Werkangaben zur Malerei ergänzen.** Die Maße für alle 23 Werke folgen; „ohne Titel u. Jahr“ und Öl auf Papier sind bestätigt.
-- [x] **Doppelte Werkansicht bereinigt.** Bei „Gasse in Vejer II“ bleibt Nr. 13 in der Galerie. Nr. 32 liegt als Original weiterhin in `rohfotos/`. Nr. 18 bleibt unbelegt und Foto `14.10.38` außerhalb der Auswahl.
+  - **Konkrete Tiefdruck-Technik fehlt bei 3 Werken** (bisher nur „Tiefdruck“): Nr. 23 (*Beobachterin*, 2012), Nr. 20 & Nr. 21 (*Dorf bleibt Dorf von Ina Müller*, 2022).
+  - **Nr. 25 (`o.T.`):** Entscheiden, ob `o.T.` bleiben oder ein eigener Titel vergeben werden soll.
+  - **Nr. 12 (*Karl-Heine-Kanal*):** Auf dem Druck steht `Am Kanal` / `7/2000`, auf dem Notizzettel `Karl-Heine-Kanal` / `2004`. Aktuell: `Karl-Heine-Kanal`, Jahr `2000` – Jahreszahl bestätigen.
+  - **Nr. 2 (*Vejer por la tarde*):** Auf dem Druck steht `Vejer` / `2024`, auf dem Notizzettel `Vejer por la tarde` / `2025`. Aktuell: `Vejer por la tarde`, Jahr `2024` – Jahreszahl bestätigen.
+  - **Nr. 10 (*Freunde - 2 Schafe*):** Druck/Motiv zeigen `2 Schafe`, Notizzettel sagt `drei Schafe`. Aktuell: `Freunde - 2 Schafe` – kurz abnicken.
+  - **Doppelte Titel bei Varianten:** Nr. 28 & 29 (`Nice, 7:51`), Nr. 17 & 24 (`Siebeneichen`), Nr. 20 & 21 (`Dorf bleibt Dorf von Ina Müller`) – prüfen, ob unterscheidende Zusätze (z. B. `I`/`II` oder Farbvariante) gewünscht sind.
+  - **Auflagen/Abzüge (optional):** Bei Nr. 19 (`3/6`), 32 (`3/11`), 1 (`EA`), 11 (`5/10, Handabzug`), 12 (`9/12, Handabzug`), 3 (`9/10, Handabzug`), 14 (`1/12, Handabzug`), 9 (`11/12`) und 4 (`5/10, Handabzug`) erfasst; bei den übrigen Werken bei Bedarf ergänzen.
+- [x] **Malerei ergänzt.** 14 Stillleben (Nr. 33–46) und 9 Portraits (Nr. 47–55) sind eingebunden.
+- [ ] **Geschätzte Maße der Malerei bestätigen.** Alle 23 Werke (Nr. 33–55) tragen „ca.“-Maße aus den Rohfotos; „ohne Titel u. Jahr“ und Öl auf Papier sind bestätigt.
+- [x] **Doppelte Werkansicht bereinigt.** „Gasse in Vejer I“ ist Nr. 27, „Gasse in Vejer II“ Nr. 26. Die nicht verwendeten Doppelaufnahmen wurden am 23.12.2026 aus `rohfotos/` entfernt.
 - [x] **Bildzuordnung abgeglichen.** `bilder.nummern` entspricht den 53 Bildern der Galerie. Die zusätzliche Freigabeliste ist entfernt.
 
 ### Startseite und Über Mich
@@ -48,7 +48,7 @@ Kurzfassung: Die Seite ist technisch lauffähig, `site/werke.js` ist für alle 3
 - [x] **Canonical gesetzt:** `https://christiane-poenisch.de/` ist die bevorzugte absolute HTTPS-Adresse der Startseite.
 - [x] **Open Graph gesetzt.** „Weststrand“ ist das Vorschaubild für geteilte Links.
 - [x] **JSON-LD `Person`** mit `name`, `alternateName` und Website-Adresse hinterlegt. `sameAs` ergänzen, sobald Social-Profile vorliegen.
-- [ ] **`noindex` erst ganz am Ende entfernen** (`<meta name="robots" content="noindex">` in `index.html`), wenn keine Platzhalter mehr existieren.
+- [ ] **`noindex` erst ganz am Ende entfernen** (`<meta name="robots" content="noindex">` in allen HTML-Seiten und in `scripts/galerie_fallback.py`), wenn keine Platzhalter mehr existieren.
 - [x] **`site/robots.txt` und `site/sitemap.xml`** angelegt. Die Startseite behält bis zur Freigabe `noindex`.
 - [x] **Favicon und Touch-Icon** mit den Initialen CP eingebunden.
 - [ ] **Umlaut-Regel prüfen:** sichtbar „Pönisch“, in URLs/Dateinamen/E-Mail „poenisch“.
@@ -152,7 +152,7 @@ Erste Suchanfragen für den Start (als Hypothesen, ohne Suchvolumendaten):
 ## 6. Was schon gut ist
 
 - Struktur, Registrierung und Navigation funktionieren; `lang="de"`, Titel mit „ö“, `noindex` ist korrekt gesetzt.
-- Alle 30 Druckgrafiken in `site/werke.js` haben vollständige Titel, Jahre, Maße und Technikangaben sowie sprechende Dateinamen (`christiane-poenisch-…`); für die 23 Malerei-Werke folgen die Maße. Die Beschriftung „ohne Titel u. Jahr“ und die Technik Öl auf Papier sind bestätigt.
+- Alle 32 Druckgrafiken in `site/werke.js` haben Maße, Technikangaben und Dateinamen nach dem Muster `Nummer-Titel-Jahr`; Nr. 5 und 15 sind ohne Titel u. Jahr. Die 23 Malereien tragen geschätzte „ca.“-Maße, deren Bestätigung aussteht.
 - Semantisches HTML (`figure`/`figcaption`), Lightbox, Tastaturbedienung und `prefers-reduced-motion` sind umgesetzt.
 - Git ist sauber: keine `rohfotos`, keine `.venv`, kein `.DS_Store` getrackt; die letzten Commits dokumentieren die Design- und Doku-Schritte.
 
@@ -160,7 +160,7 @@ Erste Suchanfragen für den Start (als Hypothesen, ohne Suchvolumendaten):
 
 ## 7. Empfohlene Reihenfolge
 
-1. Offene Werk-Details klären (konkrete Tiefdruck-Technik für Nr. 4, 14, 16 sowie Rückfragen zu Nr. 10, 22, 23, 31) und die Werkangaben der Malerei ergänzen.
+1. Offene Werk-Details klären (konkrete Tiefdruck-Technik für Nr. 23, 20, 21 sowie Rückfragen zu Nr. 25, 12, 2, 10) und die Werkangaben der Malerei ergänzen.
 2. Biografie und Social-Profile einpflegen. Die erstellten Rechtstexte mit der tatsächlichen Hosting- und E-Mail-Konfiguration abgleichen.
 3. Finale Umlaut- und Link-Prüfung, `noindex` entfernen und Lighthouse prüfen.
 4. Cloudflare Pages deployen, Search Console einrichten.

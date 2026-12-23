@@ -10,7 +10,7 @@
     "name": "Christiane Pönisch"
   },
   "kuratierung": {
-    "umfang": "53 Werkfotos: 30 Druckgrafiken, 14 Stillleben und 9 Portraits. „Gasse in Vejer II“ ist einmal als Nr. 13 in der Galerie vertreten.",
+    "umfang": "55 Werke: 32 Druckgrafiken (15 Hochdruck, 17 Tiefdruck), 14 Stillleben und 9 Portraits, dazu drei Selbstportraits (Hochdruck) unter „Über Mich“. Nummern 1–58, spaltenweise nach der dreispaltigen Ansicht.",
     "gleichgewicht": "Schwerpunkt Druckgrafik",
     "detailansichten": "Vorerst nur Gesamtansichten der Werke. Detail- und Raumansichten können später ergänzt werden.",
     "prozess": "Später als eigener Bereich „Atelier / Prozess“"
@@ -41,7 +41,13 @@
       "Technik"
     ],
     "malerei_technik": "Öl auf Papier",
-    "malerei_beschriftung": "Nr. · ohne Titel u. Jahr; [[Platzhalter Breite x Höhe]] · Öl auf Papier"
+    "seiten": [
+      "index.html (nicht scrollbar)",
+      "arbeiten.html",
+      "ueber-mich.html",
+      "kontakt.html"
+    ],
+    "werkbeschriftung": "Nummer · Titel, Jahr / Breite x Höhe · Technik (ohne „Hochdruck“/„Tiefdruck“ und „Handabzug“)"
   },
   "startseite": {
     "einstieg": "Foto von Christiane Pönisch über die gesamte Breite, beginnt schwarzweiß und wird farbig (Endzustand: Farbe)",
@@ -56,9 +62,9 @@
     ]
   },
   "ueber": {
-    "tonfall": "offen",
-    "eckdaten": "offen",
-    "eckdaten_inhalt": "offen",
+    "tonfall": "Sachlich, dritte Person",
+    "eckdaten": "Handschriftlicher Text der Künstlerin",
+    "eckdaten_inhalt": "rohfotos/ueber-mich-text.jpeg, ausformuliert in site/ueber-mich.html",
     "portraet": "Atelierfoto links, drei Selbstportraits übereinander rechts",
     "portraet_datei": "rohfotos/ueber-mich.jpeg",
     "portraet_bilder": [
@@ -70,23 +76,23 @@
         "hoehe": 1800
       },
       {
-        "quelle": "rohfotos/Malerei/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25 (1).jpeg",
-        "webp": "site/bilder/christiane-poenisch-selbstportrait-blau.webp",
-        "jpg": "site/bilder/christiane-poenisch-selbstportrait-blau.jpg",
+        "quelle": "rohfotos/Druck/Hochdruck/Selbstportrait/56-Selbstportrait-in-Blau-2021.jpg",
+        "webp": "site/bilder/56-Selbstportrait-in-Blau-2021.webp",
+        "jpg": "site/bilder/56-Selbstportrait-in-Blau-2021.jpg",
         "breite": 638,
         "hoehe": 908
       },
       {
-        "quelle": "rohfotos/Malerei/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.25.jpeg",
-        "webp": "site/bilder/christiane-poenisch-selbstportrait-rosa.webp",
-        "jpg": "site/bilder/christiane-poenisch-selbstportrait-rosa.jpg",
+        "quelle": "rohfotos/Druck/Hochdruck/Selbstportrait/57-Selbstportrait-in-Rosa-2021.jpg",
+        "webp": "site/bilder/57-Selbstportrait-in-Rosa-2021.webp",
+        "jpg": "site/bilder/57-Selbstportrait-in-Rosa-2021.jpg",
         "breite": 638,
         "hoehe": 908
       },
       {
-        "quelle": "rohfotos/Malerei/Selbstportrait/WhatsApp Image 2026-12-19 at 10.54.26 (3).jpeg",
-        "webp": "site/bilder/christiane-poenisch-selbstportrait-orange.webp",
-        "jpg": "site/bilder/christiane-poenisch-selbstportrait-orange.jpg",
+        "quelle": "rohfotos/Druck/Hochdruck/Selbstportrait/58-Selbstportrait-in-Orange-2021.jpg",
+        "webp": "site/bilder/58-Selbstportrait-in-Orange-2021.webp",
+        "jpg": "site/bilder/58-Selbstportrait-in-Orange-2021.jpg",
         "breite": 638,
         "hoehe": 908
       }
@@ -108,206 +114,140 @@
   "bilder": {
     "quelle": "rohfotos",
     "padding": {
-      "WhatsApp Image 2026-12-12 at 14.10.27.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (2).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (3).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (4).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (5).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28 (6).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.10.28 Kopie.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.28.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.29 (1).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.29.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.36.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.10.37 (2).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.37 (3).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.37 (4).jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.37.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.10.38.jpeg": 0.02,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (1).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (2).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (3).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (4).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (5).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (6).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (7).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56 (8).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.56.jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.26.57.jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.27.02.jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.27.03 (1).jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.27.03.jpeg": 0,
-      "WhatsApp Image 2026-12-12 at 14.28.58.jpeg": 0
+      "16-Surrealer-Kopf-2023.jpg": 0.02,
+      "22-Reif-2025.jpg": 0.02,
+      "28-Nice-7-51-2018.jpg": 0,
+      "23-Beobachterin-2012.jpg": 0.02,
+      "24-Siebeneichen-2012.jpg": 0.02,
+      "17-Siebeneichen-2012.jpg": 0.02,
+      "29-Nice-7-51-2018.jpg": 0,
+      "30-Netzstrumpfhosenfisch-2016.jpg": 0.02,
+      "18-Akt-2015.jpg": 0.02,
+      "25-ohne-Titel-2007.jpg": 0.02,
+      "31-Mit-Hut-2007.jpg": 0.02,
+      "19-Stuermisch-2007.jpg": 0.02,
+      "26-Gasse-in-Vejer-II-2026.jpg": 0,
+      "20-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg": 0.02,
+      "32-Balance-2007.jpg": 0.02,
+      "21-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg": 0.02,
+      "1-Paar-1999.jpg": 0.02,
+      "27-Gasse-in-Vejer-I-2026.jpg": 0,
+      "6-Nach-Vermeer-van-Delft-2010.jpg": 0,
+      "11-Birnen-2002.jpg": 0,
+      "12-Karl-Heine-Kanal-2000.jpg": 0,
+      "2-Vejer-por-la-tarde-2024.jpg": 0,
+      "7-Weststrand-2025.jpg": 0,
+      "8-Tulpen-2024.jpg": 0,
+      "13-Sommer-2026.jpg": 0,
+      "3-Am-Kanal-2002.jpg": 0,
+      "14-Venedig-2004.jpg": 0,
+      "9-Kirche-in-Medow-1999.jpg": 0,
+      "4-Weg-2008.jpg": 0,
+      "10-Freunde-2-Schafe-2024.jpg": 0
     },
     "warp_uebersprungen": [
-      "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg"
+      "26-Gasse-in-Vejer-II-2026.jpg"
     ],
     "randstrategie": "Gemischt, je nach Foto entscheiden",
     "zuschnitt_320px_lorb": {
-      "WhatsApp Image 2026-12-12 at 14.10.27.jpeg": [
+      "16-Surrealer-Kopf-2023.jpg": [
         11,
         15,
         7,
         10
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg": [
+      "22-Reif-2025.jpg": [
         13,
         17,
         26,
         12
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 (2).jpeg": [
+      "28-Nice-7-51-2018.jpg": [
         6,
         10,
         6,
         6
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 (3).jpeg": [
+      "23-Beobachterin-2012.jpg": [
         12,
         10,
         10,
         10
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 (4).jpeg": [
+      "24-Siebeneichen-2012.jpg": [
         15,
         13,
         12,
         11
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 (5).jpeg": [
+      "17-Siebeneichen-2012.jpg": [
         11,
         13,
         13,
         8
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28 Kopie.jpeg": [
+      "30-Netzstrumpfhosenfisch-2016.jpg": [
         17,
         11,
         15,
         10
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.28.jpeg": [
+      "18-Akt-2015.jpg": [
         17,
         40,
         15,
         14
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.29 (1).jpeg": [
+      "25-ohne-Titel-2007.jpg": [
         15,
         13,
         10,
         14
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.29.jpeg": [
+      "31-Mit-Hut-2007.jpg": [
         7,
         15,
         13,
         14
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.36.jpeg": [
+      "19-Stuermisch-2007.jpg": [
         16,
         19,
         12,
         15
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg": [
+      "26-Gasse-in-Vejer-II-2026.jpg": [
         5,
         11,
         5,
         6
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.37 (2).jpeg": [
+      "20-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg": [
         12,
         14,
         12,
         12
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.37 (3).jpeg": [
+      "32-Balance-2007.jpg": [
         11,
         14,
         14,
         13
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.37 (4).jpeg": [
+      "21-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg": [
         20,
         11,
         10,
         13
       ],
-      "WhatsApp Image 2026-12-12 at 14.10.37.jpeg": [
+      "1-Paar-1999.jpg": [
         9,
         14,
         20,
         12
-      ],
-      "WhatsApp Image 2026-12-12 at 14.10.38.jpeg": [
-        12,
-        15,
-        6,
-        6
       ]
     },
-    "nummern": {
-      "1": "WhatsApp Image 2026-12-12 at 14.10.27.jpeg",
-      "2": "WhatsApp Image 2026-12-12 at 14.10.28 (1).jpeg",
-      "3": "WhatsApp Image 2026-12-12 at 14.10.28 (2).jpeg",
-      "4": "WhatsApp Image 2026-12-12 at 14.10.28 (3).jpeg",
-      "5": "WhatsApp Image 2026-12-12 at 14.10.28 (4).jpeg",
-      "6": "WhatsApp Image 2026-12-12 at 14.10.28 (5).jpeg",
-      "7": "WhatsApp Image 2026-12-12 at 14.10.28 (6).jpeg",
-      "8": "WhatsApp Image 2026-12-12 at 14.10.28 Kopie.jpeg",
-      "9": "WhatsApp Image 2026-12-12 at 14.10.28.jpeg",
-      "10": "WhatsApp Image 2026-12-12 at 14.10.29 (1).jpeg",
-      "11": "WhatsApp Image 2026-12-12 at 14.10.29.jpeg",
-      "12": "WhatsApp Image 2026-12-12 at 14.10.36.jpeg",
-      "13": "WhatsApp Image 2026-12-12 at 14.10.37 (1).jpeg",
-      "14": "WhatsApp Image 2026-12-12 at 14.10.37 (2).jpeg",
-      "15": "WhatsApp Image 2026-12-12 at 14.10.37 (3).jpeg",
-      "16": "WhatsApp Image 2026-12-12 at 14.10.37 (4).jpeg",
-      "17": "WhatsApp Image 2026-12-12 at 14.10.37.jpeg",
-      "19": "WhatsApp Image 2026-12-12 at 14.26.56 (1).jpeg",
-      "20": "WhatsApp Image 2026-12-12 at 14.26.56 (2).jpeg",
-      "21": "WhatsApp Image 2026-12-12 at 14.26.56 (3).jpeg",
-      "22": "WhatsApp Image 2026-12-12 at 14.26.56 (4).jpeg",
-      "23": "WhatsApp Image 2026-12-12 at 14.26.56 (5).jpeg",
-      "24": "WhatsApp Image 2026-12-12 at 14.26.56 (6).jpeg",
-      "25": "WhatsApp Image 2026-12-12 at 14.26.56 (7).jpeg",
-      "26": "WhatsApp Image 2026-12-12 at 14.26.56 (8).jpeg",
-      "27": "WhatsApp Image 2026-12-12 at 14.26.56.jpeg",
-      "28": "WhatsApp Image 2026-12-12 at 14.26.57.jpeg",
-      "29": "WhatsApp Image 2026-12-12 at 14.27.02.jpeg",
-      "30": "WhatsApp Image 2026-12-12 at 14.27.03 (1).jpeg",
-      "31": "WhatsApp Image 2026-12-12 at 14.27.03.jpeg",
-      "33": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
-      "34": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
-      "35": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
-      "36": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
-      "37": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
-      "38": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
-      "39": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
-      "40": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
-      "41": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
-      "42": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
-      "43": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
-      "44": "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg",
-      "45": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
-      "46": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
-      "47": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
-      "48": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
-      "49": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
-      "50": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
-      "51": "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg",
-      "52": "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 09.41.02.jpeg",
-      "53": "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 14.22.03.jpeg",
-      "54": "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57.jpeg",
-      "55": "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57 (1).jpeg"
-    },
-    "nicht_verwendet": [
-      "WhatsApp Image 2026-12-12 at 14.10.38.jpeg",
-      "WhatsApp Image 2026-12-12 at 14.28.58.jpeg"
-    ],
+    "nicht_verwendet": [],
     "malerei_eckpunkte_pixel": {
       "33": [
         [
@@ -329,60 +269,6 @@
       ],
       "34": [
         [
-          276.19,
-          142.86
-        ],
-        [
-          2809.52,
-          190.48
-        ],
-        [
-          2885.71,
-          3914.29
-        ],
-        [
-          104.76,
-          3904.76
-        ]
-      ],
-      "35": [
-        [
-          214.63,
-          68.18
-        ],
-        [
-          3756.1,
-          146.1
-        ],
-        [
-          3697.56,
-          2795.45
-        ],
-        [
-          214.63,
-          2853.9
-        ]
-      ],
-      "36": [
-        [
-          97.56,
-          233.77
-        ],
-        [
-          3912.2,
-          146.1
-        ],
-        [
-          3795.12,
-          2892.86
-        ],
-        [
-          146.34,
-          2746.75
-        ]
-      ],
-      "37": [
-        [
           238.1,
           190.48
         ],
@@ -397,6 +283,60 @@
         [
           238.1,
           3838.1
+        ]
+      ],
+      "35": [
+        [
+          200.0,
+          0.0
+        ],
+        [
+          2800.0,
+          0.0
+        ],
+        [
+          2952.38,
+          3752.38
+        ],
+        [
+          95.24,
+          3780.95
+        ]
+      ],
+      "36": [
+        [
+          209.52,
+          800.0
+        ],
+        [
+          2733.33,
+          790.48
+        ],
+        [
+          2828.57,
+          3800.0
+        ],
+        [
+          114.29,
+          3771.43
+        ]
+      ],
+      "37": [
+        [
+          276.19,
+          142.86
+        ],
+        [
+          2809.52,
+          190.48
+        ],
+        [
+          2885.71,
+          3914.29
+        ],
+        [
+          104.76,
+          3904.76
         ]
       ],
       "38": [
@@ -419,24 +359,6 @@
       ],
       "39": [
         [
-          228.57,
-          114.29
-        ],
-        [
-          2800.0,
-          171.43
-        ],
-        [
-          2847.62,
-          3857.14
-        ],
-        [
-          161.9,
-          3847.62
-        ]
-      ],
-      "40": [
-        [
           123.81,
           333.33
         ],
@@ -453,43 +375,7 @@
           3780.95
         ]
       ],
-      "41": [
-        [
-          200.0,
-          0.0
-        ],
-        [
-          2800.0,
-          0.0
-        ],
-        [
-          2952.38,
-          3752.38
-        ],
-        [
-          95.24,
-          3780.95
-        ]
-      ],
-      "42": [
-        [
-          448.78,
-          409.09
-        ],
-        [
-          3619.51,
-          379.87
-        ],
-        [
-          3619.51,
-          2737.01
-        ],
-        [
-          468.29,
-          2775.97
-        ]
-      ],
-      "43": [
+      "40": [
         [
           136.59,
           175.32
@@ -507,25 +393,115 @@
           2756.49
         ]
       ],
+      "41": [
+        [
+          0,
+          0
+        ],
+        [
+          3023,
+          0
+        ],
+        [
+          3023,
+          4031
+        ],
+        [
+          0,
+          4031
+        ]
+      ],
+      "42": [
+        [
+          214.63,
+          68.18
+        ],
+        [
+          3756.1,
+          146.1
+        ],
+        [
+          3697.56,
+          2795.45
+        ],
+        [
+          214.63,
+          2853.9
+        ]
+      ],
+      "43": [
+        [
+          97.56,
+          233.77
+        ],
+        [
+          3912.2,
+          146.1
+        ],
+        [
+          3795.12,
+          2892.86
+        ],
+        [
+          146.34,
+          2746.75
+        ]
+      ],
       "44": [
         [
-          209.52,
-          800.0
+          228.57,
+          114.29
         ],
         [
-          2733.33,
-          790.48
+          2800.0,
+          171.43
         ],
         [
-          2828.57,
-          3800.0
+          2847.62,
+          3857.14
         ],
         [
-          114.29,
-          3771.43
+          161.9,
+          3847.62
         ]
       ],
       "45": [
+        [
+          448.78,
+          409.09
+        ],
+        [
+          3619.51,
+          379.87
+        ],
+        [
+          3619.51,
+          2737.01
+        ],
+        [
+          468.29,
+          2775.97
+        ]
+      ],
+      "46": [
+        [
+          140.0,
+          350.0
+        ],
+        [
+          2880.0,
+          430.0
+        ],
+        [
+          2855.0,
+          3800.0
+        ],
+        [
+          100.0,
+          3810.0
+        ]
+      ],
+      "47": [
         [
           771.43,
           1076.19
@@ -541,42 +517,6 @@
         [
           752.38,
           3228.57
-        ]
-      ],
-      "46": [
-        [
-          533.33,
-          790.48
-        ],
-        [
-          2590.48,
-          809.52
-        ],
-        [
-          2552.38,
-          3495.24
-        ],
-        [
-          485.71,
-          3466.67
-        ]
-      ],
-      "47": [
-        [
-          304.76,
-          438.1
-        ],
-        [
-          2742.86,
-          466.67
-        ],
-        [
-          2790.48,
-          3638.1
-        ],
-        [
-          257.14,
-          3647.62
         ]
       ],
       "48": [
@@ -599,6 +539,42 @@
       ],
       "49": [
         [
+          790.48,
+          1123.81
+        ],
+        [
+          2257.14,
+          1142.86
+        ],
+        [
+          2238.1,
+          3114.29
+        ],
+        [
+          752.38,
+          3104.76
+        ]
+      ],
+      "50": [
+        [
+          533.33,
+          790.48
+        ],
+        [
+          2590.48,
+          809.52
+        ],
+        [
+          2552.38,
+          3495.24
+        ],
+        [
+          485.71,
+          3466.67
+        ]
+      ],
+      "51": [
+        [
           733.33,
           1000.0
         ],
@@ -615,7 +591,43 @@
           3314.29
         ]
       ],
-      "50": [
+      "52": [
+        [
+          430.0,
+          895.0
+        ],
+        [
+          2665.0,
+          880.0
+        ],
+        [
+          2650.0,
+          3120.0
+        ],
+        [
+          415.0,
+          3125.0
+        ]
+      ],
+      "53": [
+        [
+          304.76,
+          438.1
+        ],
+        [
+          2742.86,
+          466.67
+        ],
+        [
+          2790.48,
+          3638.1
+        ],
+        [
+          257.14,
+          3647.62
+        ]
+      ],
+      "54": [
         [
           723.81,
           904.76
@@ -633,61 +645,7 @@
           3057.14
         ]
       ],
-      "51": [
-        [
-          790.48,
-          1123.81
-        ],
-        [
-          2257.14,
-          1142.86
-        ],
-        [
-          2238.1,
-          3114.29
-        ],
-        [
-          752.38,
-          3104.76
-        ]
-      ],
-      "52": [
-        [
-          140.0,
-          350.0
-        ],
-        [
-          2880.0,
-          430.0
-        ],
-        [
-          2855.0,
-          3800.0
-        ],
-        [
-          100.0,
-          3810.0
-        ]
-      ],
-      "53": [
-        [
-          0,
-          0
-        ],
-        [
-          3023,
-          0
-        ],
-        [
-          3023,
-          4031
-        ],
-        [
-          0,
-          4031
-        ]
-      ],
-      "54": [
+      "55": [
         [
           385.0,
           500.0
@@ -704,44 +662,89 @@
           345.0,
           3390.0
         ]
-      ],
-      "55": [
-        [
-          430.0,
-          895.0
-        ],
-        [
-          2665.0,
-          880.0
-        ],
-        [
-          2650.0,
-          3120.0
-        ],
-        [
-          415.0,
-          3125.0
-        ]
       ]
-    }
+    },
+    "nummern": {
+      "1": "Druck/Hochdruck/1-Paar-1999.jpg",
+      "2": "Druck/Hochdruck/2-Vejer-por-la-tarde-2024.jpg",
+      "3": "Druck/Hochdruck/3-Am-Kanal-2002.jpg",
+      "4": "Druck/Hochdruck/4-Weg-2008.jpg",
+      "5": "Druck/Hochdruck/5-ohne-Titel-u-Jahr.jpg",
+      "6": "Druck/Hochdruck/6-Nach-Vermeer-van-Delft-2010.jpg",
+      "7": "Druck/Hochdruck/7-Weststrand-2025.jpg",
+      "8": "Druck/Hochdruck/8-Tulpen-2024.jpg",
+      "9": "Druck/Hochdruck/9-Kirche-in-Medow-1999.jpg",
+      "10": "Druck/Hochdruck/10-Freunde-2-Schafe-2024.jpg",
+      "11": "Druck/Hochdruck/11-Birnen-2002.jpg",
+      "12": "Druck/Hochdruck/12-Karl-Heine-Kanal-2000.jpg",
+      "13": "Druck/Hochdruck/13-Sommer-2026.jpg",
+      "14": "Druck/Hochdruck/14-Venedig-2004.jpg",
+      "15": "Druck/Hochdruck/15-ohne-Titel-u-Jahr.jpg",
+      "16": "Druck/Tiefdruck/16-Surrealer-Kopf-2023.jpg",
+      "17": "Druck/Tiefdruck/17-Siebeneichen-2012.jpg",
+      "18": "Druck/Tiefdruck/18-Akt-2015.jpg",
+      "19": "Druck/Tiefdruck/19-Stuermisch-2007.jpg",
+      "20": "Druck/Tiefdruck/20-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg",
+      "21": "Druck/Tiefdruck/21-Dorf-bleibt-Dorf-von-Ina-Mueller-2022.jpg",
+      "22": "Druck/Tiefdruck/22-Reif-2025.jpg",
+      "23": "Druck/Tiefdruck/23-Beobachterin-2012.jpg",
+      "24": "Druck/Tiefdruck/24-Siebeneichen-2012.jpg",
+      "25": "Druck/Tiefdruck/25-ohne-Titel-2007.jpg",
+      "26": "Druck/Tiefdruck/26-Gasse-in-Vejer-II-2026.jpg",
+      "27": "Druck/Tiefdruck/27-Gasse-in-Vejer-I-2026.jpg",
+      "28": "Druck/Tiefdruck/28-Nice-7-51-2018.jpg",
+      "29": "Druck/Tiefdruck/29-Nice-7-51-2018.jpg",
+      "30": "Druck/Tiefdruck/30-Netzstrumpfhosenfisch-2016.jpg",
+      "31": "Druck/Tiefdruck/31-Mit-Hut-2007.jpg",
+      "32": "Druck/Tiefdruck/32-Balance-2007.jpg",
+      "33": "Malerei/Stillleben/33-ohne-Titel-u-Jahr.jpg",
+      "34": "Malerei/Stillleben/34-ohne-Titel-u-Jahr.jpg",
+      "35": "Malerei/Stillleben/35-ohne-Titel-u-Jahr.jpg",
+      "36": "Malerei/Stillleben/36-ohne-Titel-u-Jahr.jpg",
+      "37": "Malerei/Stillleben/37-ohne-Titel-u-Jahr.jpg",
+      "38": "Malerei/Stillleben/38-ohne-Titel-u-Jahr.jpg",
+      "39": "Malerei/Stillleben/39-ohne-Titel-u-Jahr.jpg",
+      "40": "Malerei/Stillleben/40-ohne-Titel-u-Jahr.jpg",
+      "41": "Malerei/Stillleben/41-ohne-Titel-u-Jahr.jpg",
+      "42": "Malerei/Stillleben/42-ohne-Titel-u-Jahr.jpg",
+      "43": "Malerei/Stillleben/43-ohne-Titel-u-Jahr.jpg",
+      "44": "Malerei/Stillleben/44-ohne-Titel-u-Jahr.jpg",
+      "45": "Malerei/Stillleben/45-ohne-Titel-u-Jahr.jpg",
+      "46": "Malerei/Stillleben/46-ohne-Titel-u-Jahr.jpg",
+      "47": "Malerei/Portraits/47-ohne-Titel-u-Jahr.jpg",
+      "48": "Malerei/Portraits/48-ohne-Titel-u-Jahr.jpg",
+      "49": "Malerei/Portraits/49-ohne-Titel-u-Jahr.jpg",
+      "50": "Malerei/Portraits/50-ohne-Titel-u-Jahr.jpg",
+      "51": "Malerei/Portraits/51-ohne-Titel-u-Jahr.jpg",
+      "52": "Malerei/Portraits/52-ohne-Titel-u-Jahr.jpg",
+      "53": "Malerei/Portraits/53-ohne-Titel-u-Jahr.jpg",
+      "54": "Malerei/Portraits/54-ohne-Titel-u-Jahr.jpg",
+      "55": "Malerei/Portraits/55-ohne-Titel-u-Jahr.jpg",
+      "56": "Druck/Hochdruck/Selbstportrait/56-Selbstportrait-in-Blau-2021.jpg",
+      "57": "Druck/Hochdruck/Selbstportrait/57-Selbstportrait-in-Rosa-2021.jpg",
+      "58": "Druck/Hochdruck/Selbstportrait/58-Selbstportrait-in-Orange-2021.jpg"
+    },
+    "dateinamen": "Nummer-Titel-Jahr, z. B. 1-Paar-1999; ohne Angaben: Nummer-ohne-Titel-u-Jahr"
   },
   "werkgruppen": [
     {
       "name": "Hochdruck",
       "zugeordnet": [
-        "WhatsApp Image 2026-12-12 at 14.10.37",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (2)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (3)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (4)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (5)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (6)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (7)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (8)",
-        "WhatsApp Image 2026-12-12 at 14.26.56",
-        "WhatsApp Image 2026-12-12 at 14.26.57",
-        "WhatsApp Image 2026-12-12 at 14.27.02",
-        "WhatsApp Image 2026-12-12 at 14.27.03 (1)",
-        "WhatsApp Image 2026-12-12 at 14.27.03"
+        "1-Paar-1999",
+        "2-Vejer-por-la-tarde-2024",
+        "3-Am-Kanal-2002",
+        "4-Weg-2008",
+        "5-ohne-Titel-u-Jahr",
+        "6-Nach-Vermeer-van-Delft-2010",
+        "7-Weststrand-2025",
+        "8-Tulpen-2024",
+        "9-Kirche-in-Medow-1999",
+        "10-Freunde-2-Schafe-2024",
+        "11-Birnen-2002",
+        "12-Karl-Heine-Kanal-2000",
+        "13-Sommer-2026",
+        "14-Venedig-2004",
+        "15-ohne-Titel-u-Jahr"
       ],
       "bildwirkung": "Streuliste",
       "raster": {
@@ -750,25 +753,26 @@
         "zuschnitt": "unbeschnitten",
         "seitenverhaeltnis": "Originalformat",
         "bildunterschrift": [
-          "Titel",
-          "Jahr",
-          "Technik"
+          "Nummer · Titel, Jahr",
+          "Breite x Höhe · Technik"
         ],
         "ausrichtung": "linksbündig",
         "bilder": [
-          "WhatsApp Image 2026-12-12 at 14.10.37",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (2)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (3)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (4)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (5)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (6)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (7)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (8)",
-          "WhatsApp Image 2026-12-12 at 14.26.56",
-          "WhatsApp Image 2026-12-12 at 14.26.57",
-          "WhatsApp Image 2026-12-12 at 14.27.02",
-          "WhatsApp Image 2026-12-12 at 14.27.03 (1)",
-          "WhatsApp Image 2026-12-12 at 14.27.03"
+          "1-Paar-1999",
+          "2-Vejer-por-la-tarde-2024",
+          "3-Am-Kanal-2002",
+          "4-Weg-2008",
+          "5-ohne-Titel-u-Jahr",
+          "6-Nach-Vermeer-van-Delft-2010",
+          "7-Weststrand-2025",
+          "8-Tulpen-2024",
+          "9-Kirche-in-Medow-1999",
+          "10-Freunde-2-Schafe-2024",
+          "11-Birnen-2002",
+          "12-Karl-Heine-Kanal-2000",
+          "13-Sommer-2026",
+          "14-Venedig-2004",
+          "15-ohne-Titel-u-Jahr"
         ]
       },
       "auswahl": "alle"
@@ -776,49 +780,25 @@
     {
       "name": "Tiefdruck",
       "zugeordnet": [
-        "WhatsApp Image 2026-12-12 at 14.10.27",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
-        "WhatsApp Image 2026-12-12 at 14.10.28",
-        "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.29",
-        "WhatsApp Image 2026-12-12 at 14.10.36",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
-        "WhatsApp Image 2026-12-12 at 14.10.38",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (1)",
-        "WhatsApp Image 2026-12-12 at 14.28.58"
+        "16-Surrealer-Kopf-2023",
+        "17-Siebeneichen-2012",
+        "18-Akt-2015",
+        "19-Stuermisch-2007",
+        "20-Dorf-bleibt-Dorf-von-Ina-Mueller-2022",
+        "21-Dorf-bleibt-Dorf-von-Ina-Mueller-2022",
+        "22-Reif-2025",
+        "23-Beobachterin-2012",
+        "24-Siebeneichen-2012",
+        "25-ohne-Titel-2007",
+        "26-Gasse-in-Vejer-II-2026",
+        "27-Gasse-in-Vejer-I-2026",
+        "28-Nice-7-51-2018",
+        "29-Nice-7-51-2018",
+        "30-Netzstrumpfhosenfisch-2016",
+        "31-Mit-Hut-2007",
+        "32-Balance-2007"
       ],
-      "ausgelassen": [
-        "WhatsApp Image 2026-12-12 at 14.10.38",
-        "WhatsApp Image 2026-12-12 at 14.28.58"
-      ],
-      "auswahl": [
-        "WhatsApp Image 2026-12-12 at 14.10.27",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
-        "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
-        "WhatsApp Image 2026-12-12 at 14.10.28",
-        "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.29",
-        "WhatsApp Image 2026-12-12 at 14.10.36",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
-        "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
-        "WhatsApp Image 2026-12-12 at 14.26.56 (1)"
-      ],
+      "auswahl": "alle",
       "bildwirkung": "Streuliste",
       "raster": {
         "typ": "streu",
@@ -826,29 +806,28 @@
         "zuschnitt": "unbeschnitten",
         "seitenverhaeltnis": "Originalformat",
         "bildunterschrift": [
-          "Titel",
-          "Jahr",
-          "Technik"
+          "Nummer · Titel, Jahr",
+          "Breite x Höhe · Technik"
         ],
         "ausrichtung": "linksbündig",
         "bilder": [
-          "WhatsApp Image 2026-12-12 at 14.10.27",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (1)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (2)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (3)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (4)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (5)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 (6)",
-          "WhatsApp Image 2026-12-12 at 14.10.28 Kopie",
-          "WhatsApp Image 2026-12-12 at 14.10.28",
-          "WhatsApp Image 2026-12-12 at 14.10.29 (1)",
-          "WhatsApp Image 2026-12-12 at 14.10.29",
-          "WhatsApp Image 2026-12-12 at 14.10.36",
-          "WhatsApp Image 2026-12-12 at 14.10.37 (1)",
-          "WhatsApp Image 2026-12-12 at 14.10.37 (2)",
-          "WhatsApp Image 2026-12-12 at 14.10.37 (3)",
-          "WhatsApp Image 2026-12-12 at 14.10.37 (4)",
-          "WhatsApp Image 2026-12-12 at 14.26.56 (1)"
+          "16-Surrealer-Kopf-2023",
+          "17-Siebeneichen-2012",
+          "18-Akt-2015",
+          "19-Stuermisch-2007",
+          "20-Dorf-bleibt-Dorf-von-Ina-Mueller-2022",
+          "21-Dorf-bleibt-Dorf-von-Ina-Mueller-2022",
+          "22-Reif-2025",
+          "23-Beobachterin-2012",
+          "24-Siebeneichen-2012",
+          "25-ohne-Titel-2007",
+          "26-Gasse-in-Vejer-II-2026",
+          "27-Gasse-in-Vejer-I-2026",
+          "28-Nice-7-51-2018",
+          "29-Nice-7-51-2018",
+          "30-Netzstrumpfhosenfisch-2016",
+          "31-Mit-Hut-2007",
+          "32-Balance-2007"
         ]
       }
     },
@@ -856,20 +835,20 @@
       "name": "Stillleben",
       "medium": "Malerei",
       "zugeordnet": [
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 09.41.02.jpeg",
-        "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 14.22.03.jpeg"
+        "Malerei/Stillleben/33-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/34-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/35-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/36-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/37-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/38-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/39-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/40-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/41-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/42-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/43-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/44-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/45-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Stillleben/46-ohne-Titel-u-Jahr.jpg"
       ],
       "bildwirkung": "Streuliste",
       "raster": {
@@ -878,26 +857,25 @@
         "zuschnitt": "unbeschnitten",
         "seitenverhaeltnis": "Originalformat",
         "bildunterschrift": [
-          "Titel",
-          "Jahr",
-          "Technik"
+          "Nummer · Titel, Jahr",
+          "Breite x Höhe · Technik"
         ],
         "ausrichtung": "linksbündig",
         "bilder": [
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.49.jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50.jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (1).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (2).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (3).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (4).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (5).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (6).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.50 (7).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51.jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.51 (1).jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-19 at 10.53.55.jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 09.41.02.jpeg",
-          "Malerei/Stillleben/WhatsApp Image 2026-12-20 at 14.22.03.jpeg"
+          "Malerei/Stillleben/33-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/34-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/35-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/36-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/37-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/38-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/39-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/40-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/41-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/42-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/43-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/44-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/45-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Stillleben/46-ohne-Titel-u-Jahr.jpg"
         ]
       },
       "auswahl": "alle"
@@ -906,15 +884,15 @@
       "name": "Portrait",
       "medium": "Malerei",
       "zugeordnet": [
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57.jpeg",
-        "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57 (1).jpeg"
+        "Malerei/Portraits/47-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/48-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/49-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/50-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/51-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/52-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/53-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/54-ohne-Titel-u-Jahr.jpg",
+        "Malerei/Portraits/55-ohne-Titel-u-Jahr.jpg"
       ],
       "bildwirkung": "Streuliste",
       "raster": {
@@ -923,21 +901,20 @@
         "zuschnitt": "unbeschnitten",
         "seitenverhaeltnis": "Originalformat",
         "bildunterschrift": [
-          "Titel",
-          "Jahr",
-          "Technik"
+          "Nummer · Titel, Jahr",
+          "Breite x Höhe · Technik"
         ],
         "ausrichtung": "linksbündig",
         "bilder": [
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26.jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (1).jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (2).jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.26 (4).jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27.jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.27 (1).jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-19 at 10.54.28.jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57.jpeg",
-          "Malerei/Portraits/WhatsApp Image 2026-12-20 at 14.37.57 (1).jpeg"
+          "Malerei/Portraits/47-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/48-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/49-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/50-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/51-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/52-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/53-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/54-ohne-Titel-u-Jahr.jpg",
+          "Malerei/Portraits/55-ohne-Titel-u-Jahr.jpg"
         ]
       },
       "auswahl": "alle"
@@ -947,15 +924,15 @@
     "url": "https://we.inc/site-previews/ms-interior-design-linea.html"
   },
   "offene_punkte": [
-    "ueber.tonfall",
-    "ueber.eckdaten",
     "kontakt.social",
     "Vor Veröffentlichung die Cloudflare-Konfiguration (Datenverarbeitung, Protokollaufbewahrung, Cookies und Analysefunktionen) mit der Datenschutzerklärung abgleichen und die Kontaktadresse auf Erreichbarkeit prüfen",
-    "ueber.eckdaten_inhalt",
-    "Genaue Tiefdruck-Technik für Nr. 4, 14 und 16 ergänzen",
-    "Rückfragen zu Werkdaten klären (Nr. 10 o.T., Nr. 22 Jahr 2000 vs. 2004, Nr. 23 Jahr 2024 vs. 2025, Nr. 31 2 vs. 3 Schafe)",
-    "Malerei / Stillleben – Maße für Nr. 33–44, 52–53 ergänzen",
-    "Malerei / Portrait – Maße für Nr. 45–51, 54–55 ergänzen"
+    "Über-Mich-Text von der Künstlerin bestätigen lassen, besonders die Schreibweisen „G. A. Schulz“ und „Hochdruck und Partner“",
+    "Genaue Tiefdruck-Technik für Nr. 20, 21 und 23 ergänzen",
+    "Rückfragen zu Werkdaten klären (Nr. 25 o.T., Nr. 12 Jahr 2000 vs. 2004, Nr. 2 Jahr 2024 vs. 2025, Nr. 10 2 vs. 3 Schafe)",
+    "Geschätzte Maße von Nr. 5 und 15 bestätigen",
+    "Malerei / Stillleben – geschätzte Maße von Nr. 33–46 bestätigen",
+    "Malerei / Portrait – geschätzte Maße von Nr. 47–55 bestätigen",
+    "Selbstportraits (Hochdruck) – geschätzte Maße von Nr. 56–58 bestätigen, genaue Technik ergänzen"
   ],
   "domain": "christiane-poenisch.de"
 }
