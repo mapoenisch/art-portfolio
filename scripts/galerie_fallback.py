@@ -23,26 +23,24 @@ def werke_laden():
     return json.loads(quelle.split('=', 1)[1].strip().removesuffix(';'))
 
 
-def technik_erklaeren(technik):
-    technik = re.sub(r'\bEA\b', 'EA (Künstlerabzug)', technik)
-    return re.sub(r'\b(\d+)/(\d+)\b', r'\1/\2 (Abzug \1 von \2)', technik)
+def technik_kurz(technik):
+    """Wie technikKurz() in site/lupe.js."""
+    return re.sub(r', Handabzug$', '', re.sub(r'^(Hochdruck|Tiefdruck), ', '', technik))
 
 
 def werkfigur(werk):
     nummer = werk['id']
-    malerei = werk['gruppe'] == 'Malerei'
     titel = werk.get('titel')
     jahr = werk.get('jahr')
     technik = werk.get('technik') or werk['gruppe']
     motiv = werk.get('motiv')
     alt = ', '.join(filter(None, [titel or f'Werk Nr. {nummer}', motiv,
                                    'Christiane Pönisch', technik, jahr]))
-    zeile = (f'{nummer} · ohne Titel u. Jahr' if malerei and not titel and not jahr
-             else f'{titel or "ohne Titel"}, {jahr or "ohne Jahr"}')
-    masse = werk.get('masse') or ('[[Platzhalter Breite x Höhe]]' if malerei else '')
-    meta = escape(' · '.join(filter(None, [masse, technik_erklaeren(technik)])))
-    if not malerei or titel or jahr:
-        meta = f'<span class="werknummer">Nr. {nummer} · </span>{meta}'
+    angaben = (f'{titel or "ohne Titel"}, {jahr or "ohne Jahr"}' if titel or jahr
+               else 'ohne Titel u. Jahr')
+    zeile = f'{nummer} · {angaben}'
+    masse = werk.get('masse') or '[[Platzhalter Breite x Höhe]]'
+    meta = escape(f'{masse} · {technik_kurz(technik)}')
     datei = escape(werk.get('dateiname') or str(nummer), quote=True)
     quelle = (f'<source srcset="bilder/vorschau/{datei}.webp" type="image/webp">'
               if werk.get('vorschau_webp') else '')

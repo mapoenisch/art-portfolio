@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christiane Pönisch – Malerei und Grafik">
 <meta property="og:description" content="Malerei und Grafik von Christiane Pönisch. Das Portfolio zeigt Stillleben, Portraits sowie Druckgrafiken in Hochdruck und Tiefdruck mit Detailansichten.">
-<meta property="og:image" content="https://christiane-poenisch.de/bilder/christiane-poenisch-weststrand-24.jpg">
+<meta property="og:image" content="https://christiane-poenisch.de/bilder/7-Weststrand-2025.jpg">
 <meta property="og:image:alt" content="Weststrand (2025), Hochdruck von Christiane Pönisch">
 <meta property="og:url" content="https://christiane-poenisch.de/">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
@@ -25,16 +25,14 @@
 }
 </script>
 <link rel="stylesheet" href="stil.css">
-<script defer src="werke.js"></script>
 <script defer src="seite.js"></script>
-<script defer src="kontakt.js"></script>
 </head>
-<body id="anfang">
+<body class="start">
 <header class="wrap">
-<a class="marke" href="#anfang">Christiane Pönisch</a>
+<a class="marke" href="index.html">Christiane Pönisch</a>
 <button id="menu" aria-controls="nav" aria-expanded="false" hidden>Menü</button>
 <nav id="nav" aria-label="Hauptmenü">
-<a href="#arbeiten">Arbeiten</a><a href="#ueber">Über Mich</a><a href="#kontakt">Kontakt</a>
+<a href="arbeiten.html">Arbeiten</a><a href="ueber-mich.html">Über Mich</a><a href="kontakt.html">Kontakt</a>
 </nav>
 </header>
 <main>
@@ -43,48 +41,9 @@
 <div class="intro wrap">
 <h1>Malerei und Grafik</h1>
 <p class="zitat">„Kreativität ist der Spaß, den man als Arbeit verkaufen kann.“ – Andy Warhol</p>
-<a class="cta" href="#arbeiten">Arbeiten ansehen <span aria-hidden="true">↓</span></a>
+<a class="cta" href="arbeiten.html">Arbeiten ansehen <span aria-hidden="true">→</span></a>
 </div>
-</section>
-<section class="dunkel" id="arbeiten">
-<div class="wrap block">
-<div class="zeile"><h2>Arbeiten</h2></div>
-<div class="werkfilter" id="werkfilter" hidden>
-<div class="gruppen" id="werkgruppen" aria-label="Werkgruppen" role="group">
-<button aria-pressed="true">Hochdruck</button><button aria-pressed="false">Tiefdruck</button><button aria-pressed="false">Malerei</button>
-</div>
-<div class="gruppen untergruppen" id="malerei-gruppen" aria-label="Malerei-Werkgruppen" role="group" hidden>
-<button aria-pressed="true">Stillleben</button><button aria-pressed="false">Portrait</button>
-</div>
-</div>
-<div class="galerie-kopfleiste" id="galerie-kopfleiste" hidden>
-<p id="zahl" class="label werkzahl"></p>
-<a class="galerie-menue" id="galerie-menue" href="#anfang">Zur Hauptnavigation <span aria-hidden="true">↑</span></a>
-</div>
-<p id="galerie-status" class="nur-lesbar" role="status" aria-atomic="true"></p>
-<p class="galerie-hinweis" id="galerie-hinweis" hidden><span id="verfahren-hinweis"></span>Bilder auswählen, um sie zu vergrößern.</p>
-<div id="galerie-ausfall" class="galerie-ausfall"><p>Die interaktive Galerie ist momentan nicht verfügbar.</p><noscript><p>JavaScript ist deaktiviert.</p></noscript><p><a href="galerie-ohne-js.html">Alle Werke in der einfachen Galerie ansehen</a></p></div>
-<div id="wand" hidden></div>
-</div>
-</section>
-<section class="wrap block info" id="ueber">
-<div><h2>Über Mich</h2>
-<!-- [[PLATZHALTER: Biografie und künstlerischer Werdegang]] -->
-<p class="offen">Folgt in Kürze!</p></div>
-<div class="portraet-bereich"><div class="portraet">
-<picture><source srcset="bilder/christiane-poenisch-ueber-mich.webp" type="image/webp"><img src="bilder/christiane-poenisch-ueber-mich.jpg" width="1490" height="1800" loading="lazy" decoding="async" alt="Christiane Pönisch am Arbeitstisch mit der Druckplatte ihres Selbstportraits."></picture>
-<div class="selbstportraits" role="group" aria-label="Selbstportraits von Christiane Pönisch">
-<a href="bilder/christiane-poenisch-selbstportrait-blau.webp" data-selbstportrait="0" aria-label="Selbstportrait in Blau vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-blau.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-blau.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Blau."></picture></a>
-<a href="bilder/christiane-poenisch-selbstportrait-rosa.webp" data-selbstportrait="1" aria-label="Selbstportrait in Rosa vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-rosa.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-rosa.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Rosa."></picture></a>
-<a href="bilder/christiane-poenisch-selbstportrait-orange.webp" data-selbstportrait="2" aria-label="Selbstportrait in Orange vergrößern"><picture><source srcset="bilder/christiane-poenisch-selbstportrait-orange.webp" type="image/webp"><img src="bilder/christiane-poenisch-selbstportrait-orange.jpg" width="638" height="908" loading="lazy" decoding="async" alt="Selbstportrait von Christiane Pönisch in Orange."></picture></a>
-</div>
-</div><p class="selbstportrait-hinweis">Selbstportraits zum Vergrößern auswählen.</p></div>
-</section>
-<section class="dunkel" id="kontakt">
-<div class="wrap block info"><h2>Kontakt</h2><div class="kontakt-inhalt"><p>Fragen zu den gezeigten Arbeiten? Gerne per E-Mail.</p><p class="mailadresse" data-name="kontakt" data-domain="christiane-poenisch.de"><span>kontakt</span>&#64;<span>christiane-poenisch.de</span></p></div></div>
 </section>
 </main>
-<footer class="wrap"><a class="marke" href="#anfang">Christiane Pönisch ↑</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
-<dialog id="lupe" aria-label="Werkansicht"><div class="leiste"><span id="stand"></span><button aria-label="Schließen" autofocus>×</button></div>
-<div class="grossbereich"><div id="gross"></div><div id="bildstatus" hidden><p id="bildmeldung"></p><button id="bild-neu" type="button" hidden>Erneut versuchen</button></div></div><p id="lupe-status" class="nur-lesbar" role="status" aria-atomic="true"></p><div class="leiste"><button aria-label="Vorheriges Werk">←</button><div id="daten"></div><button aria-label="Nächstes Werk">→</button></div></dialog>
+<footer class="wrap"><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
 </body></html>
