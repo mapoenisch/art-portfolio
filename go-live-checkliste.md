@@ -92,7 +92,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
 
 - [x] **Hauptdomain festgelegt:** `christiane-poenisch.de`.
   - *Optional:* Falls die Domain mit echtem `ö` noch frei und günstig ist, zusätzlich registrieren und unter **Rules → Redirect Rules** eine dauerhafte `301`-Weiterleitung auf die `oe`-Domain einrichten.
-- [x] **Livegang am 23.12.2026.** Der Cloudflare Worker `christiane-poenisch` liefert nur `site/` aus und ist mit dem GitHub-Repository (Branch `main`) verbunden. HTTPS, `www`-Weiterleitung, Fehlerseite und Header sind live geprüft. Offen: Der automatische Build nach einem Merge ist noch nicht bestätigt, der erste Build wurde von Hand gestartet.
+- [x] **Livegang am 23.12.2026.** Der Cloudflare Worker `christiane-poenisch` liefert nur `site/` aus und ist mit dem GitHub-Repository (Branch `main`) verbunden. HTTPS, `www`-Weiterleitung, Fehlerseite und Header sind live geprüft. Für die automatische Veröffentlichung nach einem Merge braucht die GitHub-App „Cloudflare Workers and Pages“ Zugriff auf `art-portfolio` (GitHub → Settings → Applications). Fehlt er, startet kein Build.
 - [x] **Bot-Zugriff in Cloudflare geprüft (23.12.2026):** Bot Fight Mode und alle Sperren für KI-Bots sind ausgeschaltet.
 
 ### Phase 2: Google Search Console (sofort nach Go-Live)
