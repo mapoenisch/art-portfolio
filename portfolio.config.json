@@ -105,10 +105,10 @@
     "weg": "Anklickbarer, verschleierter E-Mail-Link",
     "einladung": "Fragen zu den gezeigten Arbeiten? Gerne per E-Mail.",
     "email": "kontakt@christiane-poenisch.de",
-    "mail_routing": "Cloudflare Email Routing an Gmail",
+    "mail_routing": "Strato, Weiterleitung an Gmail (von Marc am 23.12.2026 bestätigt)",
     "social": "offen",
     "impressum_quelle": "Von Marc bestätigte Angaben vom 20.12.2026",
-    "datenschutz_hosting": "Cloudflare Pages (von Marc bestätigt)",
+    "datenschutz_hosting": "Cloudflare (Workers, statische Dateien)",
     "nutzung": "Nicht geschäftlich"
   },
   "bilder": {

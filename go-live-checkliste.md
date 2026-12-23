@@ -34,9 +34,9 @@ Kurzfassung (Stand 23.12.2026): Die Seite ist technisch lauffähig. `site/werke.
 
 ### Kontakt und Recht
 
-- [x] **Kontaktadressen eingebunden.** Beide bestätigten E-Mail-Adressen werden als Links aus getrennten HTML-Angaben erzeugt. Die Domain-Adresse wird nach Einrichtung von Cloudflare Email Routing an Gmail weitergeleitet.
+- [x] **Kontaktadressen eingebunden.** Beide bestätigten E-Mail-Adressen werden als Links aus getrennten HTML-Angaben erzeugt. Die Domain-Adresse läuft über Strato und wird an Gmail weitergeleitet.
 - [ ] **Social-Media-Profile fehlen** (`kontakt.social: offen`).
-- [x] **Impressum und Datenschutzerklärung erstellt.** Separate Unterseiten sind im Footer verlinkt. Die bestätigten Angaben zum nicht geschäftlichen Portfolio, Cloudflare Pages, Cloudflare Email Routing und Gmail sind berücksichtigt.
+- [x] **Impressum und Datenschutzerklärung erstellt.** Separate Unterseiten sind im Footer verlinkt. Die bestätigten Angaben zum nicht geschäftlichen Portfolio, Cloudflare, Strato und Gmail sind berücksichtigt.
 - [ ] **Datenschutz vor Veröffentlichung abgleichen.** Cloudflare-Auftragsverarbeitung, Aufbewahrung von Protokolldaten, tatsächlich eingesetzte Sicherheits- und Analysefunktionen sowie die Erreichbarkeit beider E-Mail-Adressen prüfen. Der Website-Code enthält keine Tracking- oder Analysedienste und keine extern eingebetteten Dienste.
 
 ---
