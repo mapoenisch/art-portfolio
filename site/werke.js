@@ -968,7 +968,10 @@ const werke = [
     "jahr": "2021",
     "technik": "Hochdruck",
     "detail_webp": true,
-    "masse": "ca. 35 x 50 cm"
+    "masse": "ca. 35 x 50 cm",
+    "vorschau_breite": 400,
+    "vorschau_hoehe": 570,
+    "vorschau_webp": true
   },
   {
     "id": 57,
@@ -981,7 +984,10 @@ const werke = [
     "jahr": "2021",
     "technik": "Hochdruck",
     "detail_webp": true,
-    "masse": "ca. 35 x 50 cm"
+    "masse": "ca. 35 x 50 cm",
+    "vorschau_breite": 400,
+    "vorschau_hoehe": 570,
+    "vorschau_webp": true
   },
   {
     "id": 58,
@@ -994,6 +1000,9 @@ const werke = [
     "jahr": "2021",
     "technik": "Hochdruck",
     "detail_webp": true,
-    "masse": "ca. 35 x 50 cm"
+    "masse": "ca. 35 x 50 cm",
+    "vorschau_breite": 400,
+    "vorschau_hoehe": 570,
+    "vorschau_webp": true
   }
 ];

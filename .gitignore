@@ -4,3 +4,4 @@ rohfotos/
 .agents/
 .agent/
 .impeccable/hook.cache.json
+.wrangler/

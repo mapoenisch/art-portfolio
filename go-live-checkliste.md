@@ -1,6 +1,6 @@
 # Go-Live-Checkliste – Art-Portfolio Christiane Pönisch
 
-Stand: 20.12.2026
+Stand: 23.12.2026
 Grundlage: `AGENTS.md`, `portfolio.config.json`, alle Dateien unter `site/` und `scripts/`, das ausgefüllte Formular (`formular-mit-technik-ausgefuellt.pdf`), Git-Status und Bildmetadaten. Enthält die frühere Off-Page-Checkliste für Google-Sichtbarkeit und Bekanntheit.
 
 Kurzfassung (Stand 23.12.2026): Die Seite ist technisch lauffähig. `site/werke.js` enthält 58 Werke mit den Nummern 1–58: 32 Druckgrafiken, 23 Malereien und drei Selbstportraits. Die Maße der Malerei (Nr. 33–55) und der Drucke Nr. 5, 15 und 56–58 (Selbstportraits, Hochdruck) sind geschätzt und mit „ca.“ gekennzeichnet. `noindex` bleibt gesetzt, bis diese Angaben, der Über-Mich-Text und einzelne Werkdetails bestätigt sind und der Hosting-Abgleich erledigt ist; Social-Profile sind ebenfalls offen. Impressum und Datenschutzerklärung sind erstellt und verlinkt.
@@ -29,7 +29,7 @@ Kurzfassung (Stand 23.12.2026): Die Seite ist technisch lauffähig. `site/werke.
 
 - [x] **Startseiten-Zitat ergänzt.** Das von Marc gelieferte Andy-Warhol-Zitat steht unter dem H1.
 - [x] **Atelierfoto und Selbstportraits eingebunden.** Vier aufbereitete Fotos ersetzen den Porträt-Platzhalter unter „Über Mich“.
-- [ ] **Biografie und künstlerischer Werdegang fehlen** (`[[PLATZHALTER: Biografie …]]`, `ueber.tonfall`/`eckdaten` offen).
+- [x] **Biografie ergänzt.** Der Text unter „Über Mich“ folgt der handschriftlichen Vorlage; die Bestätigung durch die Künstlerin steht aus.
 - [x] **Hauptüberschrift festgelegt.** „Malerei und Grafik“ bleibt die H1. „Christiane Pönisch“ steht sichtbar im Kopf und zusammen mit dem Thema im Seitentitel.
 
 ### Kontakt und Recht
@@ -48,10 +48,10 @@ Kurzfassung (Stand 23.12.2026): Die Seite ist technisch lauffähig. `site/werke.
 - [x] **Canonical gesetzt:** `https://christiane-poenisch.de/` ist die bevorzugte absolute HTTPS-Adresse der Startseite.
 - [x] **Open Graph gesetzt.** „Weststrand“ ist das Vorschaubild für geteilte Links.
 - [x] **JSON-LD `Person`** mit `name`, `alternateName` und Website-Adresse hinterlegt. `sameAs` ergänzen, sobald Social-Profile vorliegen.
-- [ ] **`noindex` erst ganz am Ende entfernen** (`<meta name="robots" content="noindex">` in allen HTML-Seiten und in `scripts/galerie_fallback.py`), wenn keine Platzhalter mehr existieren.
+- [x] **`noindex` entfernt** (Freigabe durch Marc am 23.12.2026). Impressum, Datenschutz und `404.html` behalten es.
 - [x] **`site/robots.txt` und `site/sitemap.xml`** angelegt. Die Startseite behält bis zur Freigabe `noindex`.
 - [x] **Favicon und Touch-Icon** mit den Initialen CP eingebunden.
-- [ ] **Umlaut-Regel prüfen:** sichtbar „Pönisch“, in URLs/Dateinamen/E-Mail „poenisch“.
+- [x] **Umlaut-Regel geprüft:** sichtbar „Pönisch“, in URLs/Dateinamen/E-Mail „poenisch“.
 
 ### SEO-Optimizer-Prüfung (21.12.2026)
 
@@ -65,7 +65,7 @@ Der SEO Optimizer 2.4.1 ist für das Projekt einsatzbereit. Die einmalige HTML-P
 - [x] Startseitentitel (39 Zeichen), Meta-Beschreibung (152 Zeichen), Person-JSON-LD, Canonical und Open Graph geprüft. Das angegebene Vorschaubild existiert.
 - [x] Statische Galerie mit 53 Werken geprüft. Alle 53 Bilder besitzen Alt-Text und Abmessungen. Die generierte Galerie ist aktuell (`python3 scripts/galerie_fallback.py --check`). Die lokale HTML-Link- und Dateiprüfung aller vier HTML-Seiten ergab keine fehlenden Ziele oder doppelten IDs.
 - [ ] **Höchste Priorität:** Biografie und Werkdaten entsprechend den offenen Punkten in `portfolio.config.json` bestätigen. Erst nach inhaltlicher Freigabe `noindex` für Startseite und indexierbare Galerie entfernen. Der Generator setzt das Galerie-`noindex` derzeit fest.
-- [ ] **Statische Galerie als Such-Landingpage:** Im Generator einen eindeutigen Titel (z. B. „Druckgrafik und Malerei von Christiane Pönisch“), eine individuelle Meta-Beschreibung, Canonical auf `https://christiane-poenisch.de/galerie-ohne-js.html` und passende Open-Graph-Daten ergänzen. Nach Freigabe die Galerie in die Sitemap aufnehmen. Der Link zur Galerie soll auch bei funktionierendem JavaScript zugänglich sein.
+- [x] **Übersicht aller Werke als Such-Landingpage:** `alle-werke.html` (früher `galerie-ohne-js.html`) hat eigenen Titel, Beschreibung, Canonical, Open Graph, eine Werkliste als JSON-LD, steht in der Sitemap und ist von „Arbeiten“ aus verlinkt.
 - [ ] **Künstlerinnenprofil:** Verifizierte Kurzbiografie mit künstlerischem Werdegang, Arbeitsweise, Techniken und belegten Stationen unter „Über Mich“ ergänzen. Name, Tätigkeit und Werkgruppen in natürlicher Sprache im initialen HTML darstellen. Offizielle Profile bei Verfügbarkeit über `Person.sameAs` verknüpfen, gegebenenfalls Porträt und Beschreibung in das Person-Markup aufnehmen.
 - [ ] **Bildersuche:** Motivbezogene Alt-Texte, Werktitel, Technik und Werkdaten auch in der indexierbaren Galerie bereitstellen. Optional eine Bilder-Sitemap für die Werkbilder ergänzen. [Google-Bilder-Leitfaden](https://developers.google.com/search/docs/appearance/google-images/)
 - [ ] **Freigabeprüfung wiederholen:** `seo:seo-audit` für Startseite und Galerie, `seo:technical-seo` für Canonicals, Robots, Sitemap und Links, `seo:ai-search-seo` für Quellenzugriff und Künstlerinnenprofil. Prüfergebnis anhand des Portfolio-Ziels bewerten (der generische Checker erwartet u. a. Verkaufs-CTAs, Bewertungen und Kontaktformulare).
@@ -96,7 +96,7 @@ Diese Aufgaben erledigst du **außerhalb des Website-Codes** (Cloudflare, Google
   - Git-Repository mit Cloudflare Pages verbinden.
   - **Build output directory** exakt auf `site` setzen (damit `rohfotos/`, `scripts/` und `portfolio.config.json` nicht öffentlich erreichbar sind).
   - SSL/TLS aktivieren und prüfen, dass die Seite sauber über `https://` erreichbar ist.
-- [ ] **Bot-Zugriff in Cloudflare erlauben:** Unter **Security → Bots** prüfen, dass verifizierte Suchmaschinen-Bots (z. B. Googlebot) nicht durch einen zu strengen *Bot Fight Mode* blockiert werden.
+- [x] **Bot-Zugriff in Cloudflare geprüft (23.12.2026):** Bot Fight Mode und alle Sperren für KI-Bots sind ausgeschaltet.
 
 ### Phase 2: Google Search Console (sofort nach Go-Live)
 
@@ -140,7 +140,7 @@ Erste Suchanfragen für den Start (als Hypothesen, ohne Suchvolumendaten):
 
 ## 5. Qualitätssicherung und Aufräumen
 
-- [ ] **Lighthouse-Lauf** (Performance, Accessibility, Best Practices, SEO) nach Fertigstellung; Ziel 90–100.
+- [x] **Lighthouse-Lauf** (23.12.2026, lokal, mobil): Leistung 97–100, Barrierefreiheit, Best Practices und SEO 100 auf Startseite, Arbeiten, Über Mich und Alle Werke.
 - [ ] **Mobile/Desktop testen:** Menü, Werkgruppen-Umschaltung, Lightbox mit Pfeiltasten/Escape, reduzierte Bewegung. Die Streuliste wird per JS absolut positioniert; ein ResizeObserver setzt dabei die Höhe – auf echten Geräten gegenprüfen.
 - [ ] **`.DS_Store` und Arbeitsdateien prüfen/aufräumen:** `.DS_Store` (bereits in `.gitignore`) im Projektwurzelverzeichnis löschen und entscheiden, ob `formular-mit-technik-ausgefuellt.pdf` archiviert, committet oder entfernt wird (liegt außerhalb von `site/` und wird nicht mitdeployt).
 - [ ] **`AGENTS.md` „Stand der Umsetzung“ vor Go-Live finalisieren** und **`CLAUDE.md` inhaltsgleich halten** (beide Dateien sind am 19.12.2026 aktualisiert und identisch).

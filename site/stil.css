@@ -275,3 +275,5 @@ h1{font-family:"Manrope","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.25r
 .galerie-ausfall:not(.sofort){position:absolute;animation:hinweis 0s 4s both}
 }
 @keyframes hinweis{from{visibility:hidden}to{visibility:visible}}
+.uebersicht-link{margin-top:48px}
+.uebersicht-link a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}

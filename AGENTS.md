@@ -31,7 +31,7 @@ Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisc
 
 ## Projektstruktur
 
-- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: die Seiten `index.html` (nicht scrollbar), `arbeiten.html`, `ueber-mich.html`, `kontakt.html`, die Skripte `seite.js`, `lupe.js`, `arbeiten.js`, `ueber-mich.js`, `kontakt.js`, dazu `werke.js`, `stil.css`, `galerie-ohne-js.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
+- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: die Seiten `index.html` (nicht scrollbar), `arbeiten.html`, `ueber-mich.html`, `kontakt.html`, die Skripte `seite.js`, `lupe.js`, `arbeiten.js`, `ueber-mich.js`, `kontakt.js`, dazu `werke.js`, `stil.css`, `alle-werke.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
 - `portfolio.config.json`, `scripts/` und `rohfotos/` bleiben außerhalb von `site/`.
 - `rohfotos/` steht in `.gitignore`.
 
@@ -103,4 +103,7 @@ Sitemap: https://DOMAIN/sitemap.xml
 - Die bestätigte Technik der Malerei ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße sind geschätzt und mit „ca.“ eingetragen (Quelle: `docs/Geschätzte Maße - Malerei B x H.md`); die Bestätigung durch die Künstlerin steht aus.
 - Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
 - „Über Mich“ enthält den Text nach der handschriftlichen Vorlage der Künstlerin, das Atelierfoto und drei Selbstportraits (Hochdruck, 2021, geschätzt ca. 35 x 50 cm; Rohfotos in `rohfotos/Druck/Hochdruck/Selbstportrait/`).
-- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23, einzelne Rückfragen zu den Werkdaten (Nr. 2, 10, 12, 25), die Bestätigung der geschätzten Maße, die Bestätigung des Über-Mich-Textes, die Rechtstexte und die abschließende Prüfung vor der Veröffentlichung. `noindex` bleibt bis dahin gesetzt.
+- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23, einzelne Rückfragen zu den Werkdaten (Nr. 2, 10, 12, 25), die Bestätigung der geschätzten Maße, die Bestätigung des Über-Mich-Textes.
+- `noindex` ist seit der Freigabe durch Marc (23.12.2026) auf den Inhaltsseiten entfernt; Impressum, Datenschutz und `404.html` behalten es.
+- Veröffentlichung: Cloudflare Workers mit `wrangler.jsonc` (nur `site/`, `html_handling: "none"`, deshalb Canonicals und Links immer mit `.html`). Regeln für Weiterleitungen und Header stehen in `site/_redirects` und `site/_headers`.
+- `alle-werke.html` ist die indexierbare Übersicht aller 58 Werke und wird von `scripts/galerie_fallback.py` erzeugt.

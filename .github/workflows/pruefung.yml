@@ -1,0 +1,20 @@
+name: Prüfung
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pruefung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Übersicht aller Werke ist aktuell
+        run: python3 scripts/galerie_fallback.py --check
+      - name: Skripte sind syntaktisch gültig
+        run: for f in site/*.js; do node --check "$f"; done
+      - name: Keine Platzhalter in den HTML-Seiten
+        run: "! grep -rn '\\[\\[' site --include='*.html'"
+      - name: AGENTS.md und CLAUDE.md sind gleich
+        run: diff -u AGENTS.md CLAUDE.md

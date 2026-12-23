@@ -6,7 +6,7 @@ Portfolio-Website „Malerei und Grafik“. Statisches HTML, CSS und JavaScript 
 
 | Pfad | Inhalt |
 | --- | --- |
-| `site/` | die Website (Seiten `index.html`, `arbeiten.html`, `ueber-mich.html`, `kontakt.html`; Skripte `seite.js` für das Menü, `lupe.js` für die Großansicht, `arbeiten.js`, `ueber-mich.js`; Werkdaten in `werke.js`; `stil.css`, `galerie-ohne-js.html`, `bilder/`) |
+| `site/` | die Website (Seiten `index.html`, `arbeiten.html`, `ueber-mich.html`, `kontakt.html`; Skripte `seite.js` für das Menü, `lupe.js` für die Großansicht, `arbeiten.js`, `ueber-mich.js`; Werkdaten in `werke.js`; `stil.css`, `alle-werke.html` (alle Werke auf einer Seite, funktioniert ohne JavaScript), `bilder/`) |
 | `portfolio.config.json` | alle Antworten, Werkgruppen, offene Punkte und die Zuordnung Bildnummer → Originalfoto |
 | `scripts/` | Bildoptimierung und Erzeugen der statischen Ersatzgalerie |
 | `rohfotos/` | Originalfotos, nur lokal (nicht in Git, **separat sichern**) |
@@ -52,7 +52,8 @@ Titel, Jahr, Maße, Technik und motivbezogene Alternativtexte stehen in `site/we
 - Werklisten: drei Spalten ab 900 px nutzbarer Breite, zwei ab 540 px, darunter eine. Mobiles Menü bis 760 px.
 - Großansicht immer unbeschnitten, bedienbar mit Pfeiltasten und Escape.
 - Bei reduzierter Bewegung bleiben kurze Überblendungen und Farbrückmeldungen erhalten.
-- Suchmaschinen sind ausgeschlossen (`noindex`), solange Platzhalter enthalten sind.
+- Suchmaschinen sind zugelassen. Nur Impressum, Datenschutz und die Fehlerseite tragen `noindex`.
+- Veröffentlicht wird über Cloudflare Workers (`wrangler.jsonc`), ausschließlich der Ordner `site/`. Adressen behalten die Endung `.html`.
 
 Offene Inhalte stehen in `portfolio.config.json` unter `offene_punkte`.
 
