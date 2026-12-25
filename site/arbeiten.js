@@ -53,11 +53,12 @@ $('#suche-leeren').onclick = () => {
 };
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const suchtext = w => norm([w.id, w.titel && w.titel !== 'o.T.' ? w.titel : 'ohne Titel', w.jahr || 'ohne Jahr', w.masse, w.technik, w.gruppe, gruppeVon(w), w.motiv].join(' '));
 const passt = (w, g) => g === 'Alle' || gruppeVon(w) === g || w.gruppe === g;
 function suche(g) {
-  const frage = norm(suchfeld.value.trim());
+  const woerter = norm(suchfeld.value.trim()).split(/\s+/).filter(Boolean);
   return alleWerke.filter(w => passt(w, g)
-    && (!frage || norm([w.id, w.titel && w.titel !== 'o.T.' ? w.titel : 'ohne Titel', w.jahr, w.technik, w.gruppe, gruppeVon(w), w.motiv].join(' ')).includes(frage)));
+    && (!woerter.length || woerter.every(wort => suchtext(w).includes(wort))));
 }
 function baueKarten(listeWerke) {
   if(filter !== 'Alle') return listeWerke.map(w => karte(w));
