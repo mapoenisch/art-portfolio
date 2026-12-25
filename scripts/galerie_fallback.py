@@ -19,7 +19,6 @@ GRUPPEN = (
     ('Tiefdruck', None, 'tiefdruck', 'Tiefdruck'),
     ('Malerei', 'Stillleben', 'stillleben', 'Malerei · Stillleben'),
     ('Malerei', 'Portrait', 'portrait', 'Malerei · Portrait'),
-    ('Selbstportraits', None, 'selbstportraits', 'Selbstportraits'),
 )
 
 
@@ -29,7 +28,7 @@ def werke_laden():
 
 
 def technik_kurz(technik):
-    """Wie technikKurz() in site/lupe.js."""
+    """Wie technikKurz() in site/werkseite.js."""
     return re.sub(r', Handabzug$', '', re.sub(r'^(Hochdruck|Tiefdruck), ', '', technik))
 
 
@@ -107,7 +106,8 @@ def galerie_erzeugen(werke):
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF9EC">
 <title>{TITEL}</title>
 <meta name="description" content="{BESCHREIBUNG}">
 <link rel="canonical" href="{BASIS}{ZIEL.name}">
@@ -121,17 +121,25 @@ def galerie_erzeugen(werke):
 <meta property="og:url" content="{BASIS}{ZIEL.name}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="preload" href="schriften/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script type="application/ld+json">
 {strukturierte_daten(gezeigt)}
 </script>
+<script defer src="seite.js"></script>
 </head>
 <body class="einfache-galerie">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="wrap">
 <a class="marke" href="./">Christiane Pönisch</a>
-<nav aria-label="Hauptmenü"><a href="arbeiten.html">Arbeiten</a><a href="ueber-mich.html">Über Mich</a><a href="kontakt.html">Kontakt</a></nav>
+<button id="menu" aria-controls="nav" aria-expanded="false" hidden>Menü</button>
+<nav id="nav" aria-label="Hauptmenü">
+<a href="rundgang.html">Rundgang</a><a href="arbeiten.html">Arbeiten</a><a href="ueber-mich.html">Über Mich</a><a href="kontakt.html">Kontakt</a>
+<form class="suche" role="search" action="arbeiten.html"><input id="suche" name="suche" type="search" placeholder="Werk suchen …" aria-label="Werk suchen" autocomplete="off"><button aria-label="Suchen"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form>
+</nav>
 </header>
-<main class="wrap block">
+<main id="inhalt" tabindex="-1" class="wrap block">
 <h1 class="seitentitel">Alle Werke</h1>
 <p class="fallback-einleitung">Druckgrafik und Malerei von Christiane Pönisch auf einer Seite. Ein Klick auf das Bild öffnet es in voller Größe.</p>
 <div class="fallback-gruppen" role="navigation" aria-label="Werkgruppen">
