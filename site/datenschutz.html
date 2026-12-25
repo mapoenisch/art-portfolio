@@ -2,19 +2,28 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF9EC">
 <title>Datenschutzerklärung – Christiane Pönisch</title>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="preload" href="schriften/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script defer src="kontakt.js"></script>
+<script defer src="seite.js"></script>
 </head>
 <body class="rechtseite">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="wrap">
-  <a class="marke" href="./">Christiane Pönisch</a>
-  <a class="recht-link" href="./">Startseite</a>
+<a class="marke" href="./">Christiane Pönisch</a>
+<button id="menu" aria-controls="nav" aria-expanded="false" hidden>Menü</button>
+<nav id="nav" aria-label="Hauptmenü">
+<a href="rundgang.html">Rundgang</a><a href="arbeiten.html">Arbeiten</a><a href="ueber-mich.html">Über Mich</a><a href="kontakt.html">Kontakt</a>
+<form class="suche" role="search" action="arbeiten.html"><input id="suche" name="suche" type="search" placeholder="Werk suchen …" aria-label="Werk suchen" autocomplete="off"><button aria-label="Suchen"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form>
+</nav>
 </header>
-<main class="wrap block">
+<main id="inhalt" tabindex="-1" class="wrap block">
   <article class="rechtstext">
     <h1>Datenschutz&shy;erklärung</h1>
     <h2>Verantwortliche</h2>
@@ -33,6 +42,7 @@
 
     <h2>Cookies, externe Inhalte und Analyse</h2>
     <p>Die Website verwendet keine eigenen Tracking-Cookies, Analyse- oder Werbedienste. Schriftarten, Bilder und Skripte werden über die Website selbst bereitgestellt. Es gibt keine eingebetteten sozialen Netzwerke oder Kontaktformulare.</p>
+    <p>Die Seiten „Arbeiten“ und „Rundgang“ nutzen den Sitzungsspeicher Ihres Browsers (sessionStorage). Gespeichert werden die Position in der Werkliste zusammen mit dem gewählten Filter oder Suchbegriff sowie ein kurzer Vermerk, falls der Browser den Rundgang nicht darstellen kann. So gelangen Sie beim Zurückgehen wieder an dieselbe Stelle. Die gespeicherten Angaben bleiben auf Ihrem Gerät und werden beim Schließen des Tabs gelöscht. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG. Suchbegriffe und Filter stehen außerdem in der aufgerufenen Adresse und können dadurch in den oben genannten Verbindungsdaten enthalten sein.</p>
     <p>Bei Sicherheitsprüfungen durch Cloudflare können technisch notwendige Cookies gesetzt werden, beispielsweise zum Nachweis einer abgeschlossenen Sicherheitsprüfung. Soweit diese für die angeforderte Bereitstellung der Website unbedingt erforderlich sind, erfolgt der Zugriff auf das Endgerät nach § 25 Abs. 2 Nr. 2 TDDDG und die Verarbeitung personenbezogener Daten nach Art. 6 Abs. 1 Buchst. f DSGVO. Informationen zu Zweck und Gültigkeit stellt Cloudflare in seiner <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Übersicht der Cookies</a> bereit.</p>
 
     <h2>Kontakt per E-Mail</h2>

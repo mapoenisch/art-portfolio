@@ -99,7 +99,7 @@
     ]
   },
   "gestaltung": {
-    "schrift": "Source Serif 4 für Überschriften, serifenlose Systemschrift für die übrigen Texte"
+    "schrift": "Oswald für Überschriften, Newsreader für Texte, DM Mono für Werkangaben, Bodoni Moda für das Startseitenzitat"
   },
   "kontakt": {
     "weg": "Anklickbarer, verschleierter E-Mail-Link",
@@ -926,7 +926,6 @@
   "offene_punkte": [
     "kontakt.social",
     "Vor Veröffentlichung die Cloudflare-Konfiguration (Datenverarbeitung, Protokollaufbewahrung, Cookies und Analysefunktionen) mit der Datenschutzerklärung abgleichen und die Kontaktadresse auf Erreichbarkeit prüfen",
-    "Über-Mich-Text von der Künstlerin bestätigen lassen, besonders die Schreibweisen „G. A. Schulz“ und „Hochdruck und Partner“",
     "Genaue Tiefdruck-Technik für Nr. 20, 21 und 23 ergänzen",
     "Rückfragen zu Werkdaten klären (Nr. 25 o.T., Nr. 12 Jahr 2000 vs. 2004, Nr. 2 Jahr 2024 vs. 2025, Nr. 10 2 vs. 3 Schafe)",
     "Geschätzte Maße von Nr. 5 und 15 bestätigen",

@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Übersicht aller Werke ist aktuell
         run: python3 scripts/galerie_fallback.py --check
+      - name: Werkliste in Arbeiten ist aktuell
+        run: python3 scripts/arbeiten_karten.py --check
+      - name: noindex, Canonicals, Sitemap und interne Links stimmen
+        run: python3 scripts/seiten_pruefen.py
       - name: Skripte sind syntaktisch gültig
         run: for f in site/*.js; do node --check "$f"; done
       - name: Keine Platzhalter in den HTML-Seiten

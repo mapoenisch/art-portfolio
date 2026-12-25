@@ -18,7 +18,7 @@ Ziel: Google und andere Suchmaschinen können die Inhalte gut auslesen.
 Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisch“, die Werkgruppen und Suchanfragen zu Malerei und Druckgrafik in Google, Google Bilder und KI-Suchmaschinen (ChatGPT Search, Bing/Copilot und Perplexity). Ausgangsmarkt ist der deutschsprachige Suchraum.
 
 - Den Einstieg über `seo:seo` (SEO Optimizer) nutzen, falls der Plugin-Skill verfügbar ist. `seo:seo-audit` prüft das HTML der Startseite und der statischen Galerie; `seo:technical-seo` prüft die Veröffentlichungseinstellungen; `seo:ai-search-seo` die Auffindbarkeit und zitierfähigen Künstlerinnen- und Werkdaten. Bei Bedarf `seo:meta-tags` und `seo:schema-markup` für konkrete Änderungen einsetzen.
-- Die statische Galerie nach Änderungen an `werke.js` mit `python3 scripts/galerie_fallback.py --check` prüfen. Änderungen an ihrer Ausgabe gehören in den Generator `scripts/galerie_fallback.py`.
+- Die festen Werklisten nach Änderungen an `werke.js` mit `python3 scripts/galerie_fallback.py --check` und `python3 scripts/arbeiten_karten.py --check` prüfen. Änderungen an ihrer Ausgabe gehören in diese Generatoren. Vor jedem Pull Request `python3 scripts/seiten_pruefen.py` ausführen (`noindex`, Canonicals, Sitemap, interne Links).
 - Die Sichtbarkeit der Startseite und der statischen Galerie nach der inhaltlichen Freigabe gemeinsam prüfen: Indexierbarkeit, selbstreferenzierende Canonicals, Sitemap, dauerhaft auffindbarer HTML-Link zur Galerie, aussagekräftige Werkbeschriftungen und Alternativtexte. Die Künstlerin bestätigt Biografie, Werkdaten und offizielle Profile.
 - Nach Veröffentlichung Google Search Console und Bing Webmaster Tools verifizieren, Sitemap und URL-Prüfung nutzen und die monatliche Suche nach Name, Werkgruppen und KI-Antworten dokumentieren. Zugriff für Suchcrawler in `robots.txt` und Cloudflare prüfen.
 
@@ -31,7 +31,7 @@ Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisc
 
 ## Projektstruktur
 
-- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: die Seiten `index.html` (nicht scrollbar), `arbeiten.html`, `ueber-mich.html`, `kontakt.html`, die Skripte `seite.js`, `lupe.js`, `arbeiten.js`, `ueber-mich.js`, `kontakt.js`, dazu `werke.js`, `stil.css`, `alle-werke.html`, `bilder/`, `robots.txt`, `sitemap.xml`. Die statische Ersatzgalerie nach Werkdatenänderungen mit `python3 scripts/galerie_fallback.py` aktualisieren.
+- `site/` ist das einzige Web-Root. Alles Öffentliche liegt dort: die Seiten `index.html` (nicht scrollbar), `rundgang.html`, `arbeiten.html`, `ueber-mich.html`, `kontakt.html`, `alle-werke.html`, die Skripte `seite.js`, `werkseite.js`, `arbeiten.js`, `rundgang.js`, `ueber-mich.js`, `kontakt.js`, dazu `werke.js`, `stil.css`, `werke.css`, `three/`, `schriften/`, `bilder/`, `robots.txt`, `sitemap.xml`, `llms.txt`. Nach Werkdatenänderungen `python3 scripts/galerie_fallback.py` und `python3 scripts/arbeiten_karten.py` ausführen.
 - `portfolio.config.json`, `scripts/` und `rohfotos/` bleiben außerhalb von `site/`.
 - `rohfotos/` steht in `.gitignore`.
 
@@ -48,7 +48,7 @@ Ziel ist die Auffindbarkeit für „Christiane Pönisch“/„Christiane Poenisc
 
 ## JavaScript
 
-- Alle Skripte mit `defer` laden, `werke.js` und `seite.js` vor `lupe.js` und dem Seitenskript.
+- Alle Skripte mit `defer` laden, `werke.js` und `seite.js` vor dem Seitenskript (bzw. dem `type="module"`-Skript). `rundgang.html` lädt three.js als Modul und braucht einen Server.
 - Galerie mit semantischem HTML rendern (`<figure>`, `<img>`, `<figcaption>`, bei Bedarf `<article>`), keine verschachtelten `<div>`-Konstrukte.
 - Werktitel, Jahre und Kurzbeschreibungen stehen als lesbarer Text im DOM, nicht nur in Grafiken oder hinter mehreren Klicks.
 
@@ -94,16 +94,17 @@ Sitemap: https://DOMAIN/sitemap.xml
 - Keine Platzhalter mehr, dann `noindex` entfernen.
 - Anbieterkennzeichnung nach § 18 MStV und ggf. § 5 DDG sowie Datenschutzhinweise zur tatsächlichen Datenverarbeitung vor Veröffentlichung klären und im Footer leicht erreichbar machen.
 
-## Stand der Umsetzung (23.12.2026)
+## Stand der Umsetzung (25.12.2026)
 
-- Die Website besteht aus einer nicht scrollbaren Startseite und den Unterseiten „Arbeiten“, „Über Mich“ und „Kontakt“.
+- Die Website besteht aus einer nicht scrollbaren Startseite und den Unterseiten „Rundgang“, „Arbeiten“, „Alle Werke“, „Über Mich“ und „Kontakt“. Sie wurde am 25.12.2026 aus `art-portfolio-playground` übernommen; der Stand davor ist als Tag `live-vor-relaunch-2026-12-25` gesichert.
 - Die Domain `christiane-poenisch.de` ist in den Metadaten, `robots.txt` und `sitemap.xml` eingetragen. Social-Profile fehlen noch für `sameAs`.
 - 58 Werke sind durchnummeriert: Hochdruck 1–15, Tiefdruck 16–32, Stillleben 33–46, Portrait 47–55, Selbstportraits 56–58.
 - Nr. 5 und 15 (Hochdruck, ohne Titel u. Jahr) sind neu; ihre Maße sind geschätzt (ca. 60 x 90 cm).
 - Die bestätigte Technik der Malerei ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße sind geschätzt und mit „ca.“ eingetragen (Quelle: `docs/Geschätzte Maße - Malerei B x H.md`); die Bestätigung durch die Künstlerin steht aus.
 - Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
-- „Über Mich“ enthält den Text nach der handschriftlichen Vorlage der Künstlerin, das Atelierfoto und drei Selbstportraits (Hochdruck, 2021, geschätzt ca. 35 x 50 cm; Rohfotos in `rohfotos/Druck/Hochdruck/Selbstportrait/`).
-- Noch offen sind die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23, einzelne Rückfragen zu den Werkdaten (Nr. 2, 10, 12, 25), die Bestätigung der geschätzten Maße, die Bestätigung des Über-Mich-Textes.
+- „Über Mich“ enthält den Text in der Ich-Form (von Marc am 25.12.2026 freigegeben), das Atelierfoto und drei Selbstportraits (Hochdruck, 2021, geschätzt ca. 35 x 50 cm; Rohfotos in `rohfotos/Druck/Hochdruck/Selbstportrait/`). Die Selbstportraits stehen in den Werklisten unter Hochdruck.
+- Das Impressum nennt Marc Pönisch als Urheber der Website (Gestaltung und Umsetzung).
+- Die geschätzten Maße („ca.“) und die übrigen Werkangaben bleiben nach Entscheidung von Marc (25.12.2026) so stehen. Offen ist die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23.
 - `noindex` ist seit der Freigabe durch Marc (23.12.2026) auf den Inhaltsseiten entfernt; Impressum, Datenschutz und `404.html` behalten es.
 - Veröffentlichung: Cloudflare Workers mit `wrangler.jsonc` (nur `site/`, `html_handling: "none"`, deshalb Canonicals und Links immer mit `.html`). Regeln für Weiterleitungen und Header stehen in `site/_redirects` und `site/_headers`.
-- `alle-werke.html` ist die indexierbare Übersicht aller 58 Werke und wird von `scripts/galerie_fallback.py` erzeugt.
+- `alle-werke.html` ist die einfache Übersicht aller 58 Werke, unter der Werkliste in „Arbeiten“ verlinkt und von `scripts/galerie_fallback.py` erzeugt.
