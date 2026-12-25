@@ -121,6 +121,7 @@ def galerie_erzeugen(werke):
 <meta property="og:url" content="{BASIS}{ZIEL.name}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" href="schriften/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schriften/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">

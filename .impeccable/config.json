@@ -30,6 +30,15 @@
         ],
         "createdAt": "2026-12-20T12:24:57.694Z",
         "reason": "Agent: Beide Rechtstexte uebernehmen bewusst die bereits etablierte Portfolio-Palette aus site/stil.css (--papier: #eee7dd), damit die Unterseiten zum bestehenden Auftritt passen."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/*.html"
+        ],
+        "createdAt": "2026-12-25T19:23:42.842Z",
+        "reason": "Intentional warm gallery paper background (#FFF9EC) specified in project brief"
       }
     ]
   }

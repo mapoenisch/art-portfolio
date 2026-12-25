@@ -321,8 +321,12 @@ export function verbinde(gehe) {
     const i = alleWerke.indexOf(aktuelles);
     gehe(`#werk-${alleWerke[(i + d + alleWerke.length) % alleWerke.length].id}`);
   };
-  $('#werk-bild').onclick = $('#werk-lupe').onclick = e => grossOeffnen([aktuelles], 0, e.currentTarget, {
-    ohneMotion: !e.detail
+  $('#werk-bild').onclick = $('#werk-lupe').onclick = e => grossOeffnen(alleWerke, Math.max(0, alleWerke.indexOf(aktuelles)), e.currentTarget, {
+    ohneMotion: !e.detail,
+    mitDaten: true,
+    onWechsel: (w, _, neu) => {
+      if(!neu && w !== aktuelles) gehe(`#werk-${w.id}`);
+    }
   });
   $('#werk-vor').onclick = () => blaettere(-1);
   $('#werk-nach').onclick = () => blaettere(1);

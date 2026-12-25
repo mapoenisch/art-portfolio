@@ -32,7 +32,7 @@ h1,h2{font-family:var(--schmal);font-weight:600;line-height:1.1;letter-spacing:.
 h2{font-size:clamp(2rem,1.35rem + 2.95vw,4rem)}
 .cta-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:32px 0 0}
 .cta{display:inline-flex;align-items:center;gap:16px;color:var(--tinte);background:var(--papier);padding:12px 24px;min-height:52px;max-width:100%;overflow-wrap:anywhere;margin:0;transition:background-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
-.cta-sek{display:inline-flex;align-items:center;gap:12px;color:var(--papier);border:1px solid rgba(255,249,236,.68);padding:12px 20px;min-height:52px;max-width:100%;overflow-wrap:anywhere;font:500 1rem/1.2 var(--schmal);letter-spacing:.06em;text-transform:uppercase;transition:background-color 200ms var(--ease-out),border-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
+.cta-sek{display:inline-flex;align-items:center;gap:12px;color:var(--papier);background-color:rgba(23,20,17,.45);border:1px solid rgba(255,249,236,.82);padding:12px 20px;min-height:52px;max-width:100%;overflow-wrap:anywhere;font:500 1rem/1.2 var(--schmal);letter-spacing:.06em;text-transform:uppercase;transition:background-color 200ms var(--ease-out),border-color 200ms var(--ease-out),transform 160ms var(--ease-out)}
 picture,img{display:block;width:100%;height:auto}
 .block{padding-block:clamp(68px,8vw,120px)}
 .werkzahl{color:var(--gedaempft-dunkel);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
@@ -84,17 +84,15 @@ dialog[open]:not(.ohne-motion){animation:dialog-in 200ms var(--ease-out)}
 dialog[open]:not(.ohne-motion)::backdrop{animation:einblenden 180ms ease}
 @keyframes dialog-in{from{opacity:0;transform:scale(.98)}}
 @keyframes einblenden{from{opacity:0}}
-dialog h2{font-size:clamp(2rem,5vw,4.25rem);margin-bottom:28px}
-dialog .cta{margin-bottom:0}
 body:has(dialog[open]){overflow:hidden}
 .anfrage{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
 @media (hover:hover) and (pointer:fine){
 nav a:hover,.recht-link:hover{border-color:currentColor}
 .cta:hover{background-color:#fff}
-.cta-sek:hover{background-color:rgba(255,249,236,.14);border-color:var(--papier)}
+.cta-sek:hover{background-color:rgba(23,20,17,.68);border-color:var(--papier)}
 }
 .cta:active{background-color:var(--papier-tief)}
-.cta-sek:active{background-color:rgba(255,249,236,.22)}
+.cta-sek:active{background-color:rgba(23,20,17,.78)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 .selbstportraits img{transition:transform 180ms var(--ease-out)}
 .selbstportraits [data-werk]:hover img{transform:scale(1.02)}
@@ -140,7 +138,7 @@ h1{font-family:var(--schmal);font-size:clamp(2.25rem,1.35rem + 3.8vw,4.75rem);ma
 @media(max-width:760px){
 .hero{min-height:max(100svh - 74px,560px)}
 .hero img{object-position:61% center}
-.hero::before{background:linear-gradient(170deg,rgba(0,0,0,.80),rgba(0,0,0,.67) 40%,rgba(0,0,0,.35) 70%,transparent 90%)}
+.hero::before{background:linear-gradient(170deg,rgba(0,0,0,.80),rgba(0,0,0,.68) 46%,rgba(0,0,0,.46) 76%,transparent 95%)}
 .intro{padding-top:clamp(46px,9vh,84px)}
 }
 
@@ -170,11 +168,11 @@ h1{font-family:var(--schmal);font-size:clamp(2.25rem,1.35rem + 3.8vw,4.75rem);ma
 :root.tastatur-bedienung dialog[open],:root.tastatur-bedienung dialog[open]::backdrop{animation:none}
 :root.tastatur-bedienung button,:root.tastatur-bedienung nav,:root.tastatur-bedienung nav a,:root.tastatur-bedienung .cta,:root.tastatur-bedienung .cta-sek{transition:none}
 
-.rechtstext h1{hyphens:auto;overflow-wrap:break-word}
+.rechtstext h1{hyphens:manual;overflow-wrap:break-word}
 @media(max-width:600px){
   .rechtstext h1{font-size:clamp(1.75rem,1.35rem + 2vw,4.75rem)}
 }
-.einfache-galerie{min-height:100vh;background:var(--tinte);color:var(--papier)}
+.einfache-galerie{min-height:100vh;background:var(--papier);color:var(--tinte)}
 .einfache-galerie>header,.einfache-galerie>footer{background:var(--papier);color:var(--tinte);max-width:none;padding-inline:max(var(--rand),calc((100vw - 1240px) / 2))}
 .einfache-galerie h1{font-size:clamp(2rem,1.35rem + 2.8vw,4rem);overflow-wrap:anywhere}
 .einfache-galerie .fallback-einleitung{max-width:60ch;margin-bottom:32px}
@@ -245,7 +243,6 @@ header nav{gap:clamp(16px,2.4vw,34px)}
 }
 figcaption small{font-family:var(--mono);font-size:.78rem}
 /* Einfache Galerie ohne JavaScript: derselbe Cremeton wie die übrigen Seiten */
-.einfache-galerie{background:var(--papier);color:var(--tinte)}
 .einfache-galerie .werkzahl,.einfache-galerie figcaption small{color:var(--gedaempft-hell)}
 :root:has(.einfache-galerie),:root:has(.arbeiten),:root:has(.rundgang){background:var(--papier);scrollbar-color:var(--ton) var(--papier)}
 

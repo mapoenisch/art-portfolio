@@ -21,6 +21,11 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keydown', e => {
   if(!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
   e.preventDefault();
+  const mobilSuche = $('#suche-mobil');
+  if(mobilSuche && getComputedStyle(mobilSuche.closest('.suche')).display !== 'none') {
+    mobilSuche.focus();
+    return;
+  }
   if(getComputedStyle(menu).display !== 'none') menu.setAttribute('aria-expanded', 'true');
   requestAnimationFrame(() => $('#suche').focus());
 });
