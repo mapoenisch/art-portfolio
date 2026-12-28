@@ -248,7 +248,19 @@ dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
   .bereit #schleier, .rundgang .seite.geht, .gui, .nah-aktionen { transition-duration: .14s; }
   .bereit :is(.pfeile, .raeume), .vor-bild .raeume, .rundgang .seite { animation: einblenden .14s var(--ease-out); }
 }
-@media (scripting: none) { .rundgang .gui { display: none; } }
+@media (scripting: none) {
+  /* Ohne JavaScript gibt es keinen Raum: Überschrift und Einführung stehen als normale, scrollbare Seite. */
+  body.rundgang { height: auto; overflow: auto; }
+  .rundgang :is(#raum, .laden, .hinweis, .pfeile, .nah-aktionen, .raeume, .gui .umschalter, .einfuehrung summary), .rundgang .gui::before { display: none; }
+  .rundgang .gui, .rundgang .titelblock, .rundgang .einfuehrung-text, .rundgang .gui .recht { position: static; }
+  .rundgang .gui { padding: 32px var(--kante) 0; }
+  .rundgang .titelblock { display: flex; flex-direction: column-reverse; gap: 24px; }
+  .rundgang .titelzeile h1 { font-size: clamp(2rem, 1.35rem + 2.8vw, 4rem); white-space: normal; transform: none; margin: 0; }
+  .rundgang .einfuehrung-text { max-height: none; }
+  .einfuehrung::details-content { content-visibility: visible; display: block; block-size: auto; }
+  /* Ältere Browser zeigen zugeklappten Text nicht an; dort bleibt der Link zum Aufklappen. */
+  @supports not selector(::details-content) { .rundgang .einfuehrung summary { display: inline-flex; } }
+}
 
 /* Link zur einfachen Übersicht unter der Werkliste */
 .uebersicht-link { margin-top: 56px; text-align: center; }
