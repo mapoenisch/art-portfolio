@@ -51,8 +51,8 @@
   },
   "startseite": {
     "einstieg": "Foto von Christiane Pönisch über die gesamte Breite, beginnt schwarzweiß und wird farbig (Endzustand: Farbe)",
-    "text": "Zitat",
-    "text_inhalt": "„Kreativität ist der Spaß, den man als Arbeit verkaufen kann.“ – Andy Warhol",
+    "text": "Leitsatz",
+    "text_inhalt": "Öl auf Papier, Hoch- und Tiefdruck aus Leipzig.",
     "foto": "rohfotos/christiane-poenisch-startseite.jpeg",
     "ueberschrift": "Malerei und Grafik",
     "button": "Arbeiten ansehen",
@@ -99,7 +99,7 @@
     ]
   },
   "gestaltung": {
-    "schrift": "Oswald für Überschriften, Newsreader für Texte, DM Mono für Werkangaben, Bodoni Moda für das Startseitenzitat"
+    "schrift": "Oswald für Überschriften, Newsreader für Texte, DM Mono für Werkangaben, Bodoni Moda für den Startseiten-Leitsatz"
   },
   "kontakt": {
     "weg": "Anklickbarer, verschleierter E-Mail-Link",

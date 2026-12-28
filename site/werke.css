@@ -49,8 +49,17 @@ body.rundgang { height: 100vh; overflow: hidden; overscroll-behavior: none; }
 .raeume button { min-height: 44px; opacity: .8; white-space: nowrap; transition: opacity .2s var(--ease-out), transform .16s var(--ease-out); }
 .raeume button:hover { opacity: 1; }
 .raeume button[aria-current] { opacity: 1; font-style: italic; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+/* Einführung: klappt über den Werkgruppen auf, damit der Raum sonst frei bleibt. */
+.raumzeile { position: relative; display: flex; align-items: flex-start; gap: calc(32 * var(--u)); }
+.einfuehrung summary { display: inline-flex; align-items: center; min-height: 44px; font: 12.5px/1 var(--mono); white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; pointer-events: auto; }
+.einfuehrung summary::-webkit-details-marker { display: none; }
+.einfuehrung-text { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(560px, calc(100vw - 2 * var(--kante))); max-height: calc(100vh - 330px); overflow-y: auto; padding: 20px 24px; border: 1px solid var(--ink-35); background: var(--papier); font-size: 17px; line-height: 1.5; pointer-events: auto; }
+.einfuehrung-text p + p { margin-top: 12px; }
+.einfuehrung-text a { text-decoration: underline; text-underline-offset: 4px; }
+.vor-bild .einfuehrung { display: none; }
+.ohne-3d .laden { top: 110px; }
 .titelzeile { display: flex; align-items: flex-end; }
-.titelzeile h1 { font-size: calc(124 * var(--u)); line-height: 1; white-space: nowrap; transform: scaleX(.855); transform-origin: 0 100%; margin: 0 -9.5% 0 0; }
+.titelzeile h1 { font-size: calc(86 * var(--u)); line-height: 1; white-space: nowrap; transform: scaleX(.855); transform-origin: 0 100%; margin: 0 -9.5% 0 0; }
 .titelzeile h1 i { font-style: normal; }
 .titelzeile h1 .maske { margin: -.02em 0 -.11em; }
 .titelzeile h1 .maske > span { line-height: 1.12; }
@@ -58,6 +67,8 @@ body.rundgang { height: 100vh; overflow: hidden; overscroll-behavior: none; }
 .vor-bild .titelzeile { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .laden { position: absolute; left: var(--kante); right: var(--kante); top: 38%; font-size: 1.125rem; text-align: center; animation: einblenden .3s var(--ease-out) .4s backwards; }
 .laden a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 4px; text-decoration: underline; text-underline-offset: 4px; }
+/* Ohne 3D bleiben nur Hinweis, Überschrift und Links; die Knöpfe für den Raum hätten keine Wirkung. */
+.ohne-3d :is(.pfeile, .raeume, .nah-aktionen, .hinweis) { display: none; }
 .gui .recht { position: absolute; right: var(--kante); bottom: 0; display: flex; gap: 18px; font-size: 15px; }
 .gui .recht a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
 .nah-aktionen { position: fixed; left: 0; top: 0; z-index: 25; display: flex; align-items: center; gap: 8px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s var(--ease-out), visibility 0s .15s; }
@@ -83,9 +94,6 @@ body.rundgang { height: 100vh; overflow: hidden; overscroll-behavior: none; }
 .chips button { position: relative; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-35); font: 12.5px/1 var(--mono); transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), transform .16s var(--ease-out); }
 .chips button::after { content: ""; position: absolute; inset: -2px 0; }
 .chips button[aria-pressed="true"] { background: var(--chip-an); border-color: var(--tinte); }
-/* Hinweis nach der Umleitung aus dem Rundgang */
-.meldung:empty { display: none; }
-.meldung { margin-top: 20px; padding: 14px 18px; background: var(--passepartout); }
 .treffer { margin: 12px 0 36px; font-size: 18px; font-style: italic; }
 .suche-leeren { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -18px 0 36px; padding: 0 18px; border: 1.5px solid; border-radius: 99px; font: 12.5px/1 var(--mono); }
 .suche-leeren[hidden] { display: none; }
@@ -106,7 +114,7 @@ body.rundgang { height: 100vh; overflow: hidden; overscroll-behavior: none; }
 .bildfuss { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 28px; font: 12.5px/1 var(--mono); }
 .bildfuss > * { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: inherit; }
 .bildfuss svg { width: 18px; height: 18px; }
-/* Werktitel: in „Arbeiten“ und im Rundgang h1; beide sehen gleich aus. */
+/* Werktitel: in „Arbeiten“ und im Rundgang gleich. */
 #werk-titel { margin: 0; font-size: clamp(2.1rem, 1.35rem + 2.3vw, 3.4rem); }
 .kuenstlerin { margin-top: 8px; font-size: 20px; font-style: italic; }
 dl { margin: 34px 0 0; border-bottom: 1px solid var(--ink-35); }
@@ -174,6 +182,7 @@ dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
   .hinweis { top: 78px; bottom: auto; left: var(--kante); right: var(--kante); text-align: left; }
   .titelblock { right: var(--kante); bottom: 108px; }
   .titelzeile { display: block; }
+  .raumzeile { flex-direction: column-reverse; gap: 0; }
   .titelzeile h1 { font-size: clamp(2.1rem, 11.5vw, 5.5rem); max-width: 100%; white-space: normal; transform: none; margin: 0; }
   .titelzeile h1 .maske > span { line-height: .98; padding-top: .06em; }
   .titelzeile h1 .maske { margin-bottom: -.02em; }
@@ -243,4 +252,4 @@ dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
 
 /* Link zur einfachen Übersicht unter der Werkliste */
 .uebersicht-link { margin-top: 56px; text-align: center; }
-.uebersicht-link a { display: inline-block; padding-block: 11px; text-decoration: underline; text-underline-offset: 4px; }
+.uebersicht-link a { display: inline-block; margin-inline: 14px; padding-block: 11px; text-decoration: underline; text-underline-offset: 4px; }

@@ -26,6 +26,29 @@
 <script defer src="werke.js"></script>
 <script defer src="seite.js"></script>
 <script type="module" src="arbeiten.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://christiane-poenisch.de/#person",
+      "name": "Christiane Pönisch",
+      "url": "https://christiane-poenisch.de/"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://christiane-poenisch.de/arbeiten.html",
+      "url": "https://christiane-poenisch.de/arbeiten.html",
+      "name": "Arbeiten: Hochdruck, Tiefdruck und Malerei",
+      "inLanguage": "de",
+      "about": {
+        "@id": "https://christiane-poenisch.de/#person"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="arbeiten">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -38,7 +61,6 @@
 </nav>
 </header>
 <main id="inhalt" tabindex="-1">
-<div class="wrap"><p id="meldung" class="meldung" role="status"></p></div>
 <section id="liste" aria-labelledby="liste-titel">
 <div class="wrap">
 <div class="listenkopf">
@@ -115,7 +137,7 @@
 <a class="karte" href="bilder/54-ohne-Titel-u-Jahr.webp" data-id="54" style="--ar:0.7425"><span class="rahmen"><img src="bilder/vorschau/54-ohne-Titel-u-Jahr.webp" srcset="bilder/klein/54-ohne-Titel-u-Jahr.webp 400w, bilder/vorschau/54-ohne-Titel-u-Jahr.webp 594w" sizes="(max-width: 819px) 45vw, (orientation: portrait) and (max-width: 1100px) 45vw, (orientation: landscape) and (max-height: 500px) 45vw, 12.9vw" width="594" height="800" alt="Werk Nr. 54, Rothaarige Frau im Seitenprofil, den Kopf auf eine Hand gestützt, Christiane Pönisch, Öl auf Papier" decoding="async" loading="lazy"></span><span class="zeile1">54 · ohne Titel u. Jahr</span><span class="zeile2">ca. 35 x 50 cm · Öl auf Papier</span></a>
 <a class="karte" href="bilder/55-ohne-Titel-u-Jahr.webp" data-id="55" style="--ar:0.7520"><span class="rahmen"><img src="bilder/vorschau/55-ohne-Titel-u-Jahr.webp" srcset="bilder/klein/55-ohne-Titel-u-Jahr.webp 400w, bilder/vorschau/55-ohne-Titel-u-Jahr.webp 602w" sizes="(max-width: 819px) 45vw, (orientation: portrait) and (max-width: 1100px) 45vw, (orientation: landscape) and (max-height: 500px) 45vw, 13.1vw" width="602" height="800" alt="Werk Nr. 55, Dunkelhaarige Frau mit hellem Stirnband und rosa Oberteil beim Lesen am Fenster, Christiane Pönisch, Öl auf Papier" decoding="async" loading="lazy"></span><span class="zeile1">55 · ohne Titel u. Jahr</span><span class="zeile2">ca. 35 x 50 cm · Öl auf Papier</span></a>
 </div>
-<p class="uebersicht-link"><a href="alle-werke.html">Alle Werke auf einer Seite</a></p>
+<p class="uebersicht-link"><a href="alle-werke.html">Alle Werke auf einer Seite</a> <a href="kontakt.html">Fragen zu einer Arbeit stellen</a></p>
 </div>
 <footer class="wrap"><a class="marke" href="./">Christiane Pönisch</a><a class="recht-link" href="impressum.html">Impressum</a><a class="recht-link" href="datenschutz.html">Datenschutz</a></footer>
 </section>
@@ -130,7 +152,7 @@
 </div>
 </div>
 <div class="textspalte spaeter">
-<h1 id="werk-titel" tabindex="-1"></h1>
+<h2 id="werk-titel" tabindex="-1"></h2>
 <p id="werk-ansage" class="nur-lesbar" role="status"></p>
 <p class="kuenstlerin">Christiane Pönisch</p>
 <dl id="werk-daten"></dl>

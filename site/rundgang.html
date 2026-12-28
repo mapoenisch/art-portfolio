@@ -27,6 +27,29 @@
 <script defer src="werke.js"></script>
 <script defer src="seite.js"></script>
 <script type="module" src="rundgang.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://christiane-poenisch.de/#person",
+      "name": "Christiane Pönisch",
+      "url": "https://christiane-poenisch.de/"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://christiane-poenisch.de/rundgang.html",
+      "url": "https://christiane-poenisch.de/rundgang.html",
+      "name": "Rundgang durch die Werke",
+      "inLanguage": "de",
+      "about": {
+        "@id": "https://christiane-poenisch.de/#person"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="rundgang">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -50,10 +73,18 @@
 <div id="nah-aktionen" class="nah-aktionen"><button id="oeffnen" class="pille" type="button">Werk öffnen</button><button id="nah-zurueck" class="nah-zurueck" type="button">Zurück</button></div>
 <div class="umschalter" role="group" aria-label="Ansicht"><a href="rundgang.html" aria-current="page">Rundgang</a><a href="arbeiten.html">Arbeiten</a></div>
 <div class="titelblock">
+<div class="raumzeile">
 <div class="raeume" id="raeume" role="group" aria-label="Zu einer Werkgruppe gehen"></div>
+<details id="einfuehrung" class="einfuehrung"><summary>Über den Rundgang</summary>
+<div class="einfuehrung-text">
+<p>Im Rundgang hängen alle 58 Werke von Christiane Pönisch in einer runden Galerie. Er beginnt beim Hochdruck und führt über den Tiefdruck zu den Stillleben und Portraits in Öl auf Papier.</p>
+<p>Mit den Pfeilen oder durch Ziehen gehen Sie weiter. Ein Klick auf ein Bild bringt Sie näher heran, mit „Werk öffnen“ sehen Sie es groß, mit Titel, Maßen und Technik. Über die Namen der Werkgruppen springen Sie direkt zu einem Bereich.</p>
+<p>Lieber alles auf einen Blick? Unter <a href="arbeiten.html">„Arbeiten“</a> finden Sie dieselben Werke als Liste.</p>
+</div></details>
+</div>
 <p id="standort" class="nur-lesbar" role="status"></p>
 <div class="titelzeile">
-<h1><span class="maske"><span>Malerei <i>und Grafik</i></span></span></h1>
+<h1><span class="maske"><span>Rundgang <i>durch die Werke</i></span></span></h1>
 </div>
 </div>
 <p class="recht"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></p>
@@ -69,7 +100,7 @@
 </div>
 </div>
 <div class="textspalte spaeter">
-<h1 id="werk-titel" tabindex="-1"></h1>
+<h2 id="werk-titel" tabindex="-1"></h2>
 <p id="werk-ansage" class="nur-lesbar" role="status"></p>
 <p class="kuenstlerin">Christiane Pönisch</p>
 <dl id="werk-daten"></dl>

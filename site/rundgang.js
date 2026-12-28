@@ -431,6 +431,10 @@ function oeffnePlatz(p) {
 pille.onclick = () => fokusPlatz && oeffnePlatz(fokusPlatz);
 zurueckBtn.onclick = () => trittZurueck();
 
+// Ein Klick in den Raum schließt die Einführung.
+const einfuehrung = $('#einfuehrung');
+raumEl.addEventListener('pointerdown', () => { if(bereitZumZeigen) einfuehrung.open = false; });
+
 let zug = null;
 raumEl.addEventListener('pointerdown', e => {
   if(e.button) return;
@@ -498,10 +502,13 @@ $('#zurueck').onclick = () => schritt(-1);
 addEventListener('keydown', e => {
   if(!werkSeite.hidden || !bereitZumZeigen || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return;
   if($('#menu').getAttribute('aria-expanded') === 'true') return;
-  if(e.key === 'Escape') trittZurueck();
+  if(e.key === 'Escape') {
+    if(einfuehrung.open) { einfuehrung.open = false; $('#einfuehrung summary').focus(); }
+    else trittZurueck();
+  }
   if(e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); schritt(1); }
   if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); schritt(-1); }
-  if(e.key === 'Enter' && !e.repeat && !e.target.closest('a, button')) {
+  if(e.key === 'Enter' && !e.repeat && !e.target.closest('a, button, summary')) {
     if(fokusPlatz) oeffnePlatz(fokusPlatz);
     else {
       const blick = ziel - D();
@@ -511,7 +518,7 @@ addEventListener('keydown', e => {
   }
 });
 
-addEventListener('focusin', () => { if(fokusPlatz && werkSeite.hidden) hinweise(true); });
+addEventListener('focusin', () => { if(bereitZumZeigen && fokusPlatz && werkSeite.hidden) hinweise(true); });
 
 /* ---------- Detailseite über dem Raum ---------- */
 
@@ -586,10 +593,12 @@ async function start() {
     [THREE] = await Promise.all([import('./three/three.min.js'), Promise.race([schriften, warte(2500)])]);
     baueRaum();
   } catch(fehler) {
-    // Ohne 3D-Unterstützung (WebGL) führt der Weg zur vollständigen Liste.
-    console.warn('3D-Rundgang nicht verfügbar, weiter zu „Arbeiten“.', fehler);
-    try { sessionStorage.setItem('rundgang-ohne-3d', '1'); } catch { /* dann ohne Hinweis */ }
-    location.replace(`arbeiten.html${werkAusAdresse() ? location.hash : ''}`);
+    // Ohne 3D-Unterstützung (WebGL) bleibt die Seite stehen und verweist auf die vollständige Liste.
+    console.warn('3D-Rundgang nicht verfügbar.', fehler);
+    document.body.classList.add('ohne-3d');
+    einfuehrung.open = !klein.matches; // am Handy würde der Text den Link verdecken
+    $('#laden').firstChild.textContent = 'Der Rundgang braucht 3D-Darstellung, die dieser Browser gerade nicht bietet. ';
+    $('#laden a').textContent = 'Alle Arbeiten ansehen';
     return;
   }
   // „Im Raum ansehen“ kommt mit #bild-7 und beginnt direkt vor diesem Werk.
