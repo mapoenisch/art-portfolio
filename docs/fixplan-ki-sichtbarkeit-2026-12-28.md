@@ -50,19 +50,17 @@ Stand: 28.12.2026. Grundlage: Bericht von whywontai vom 26.12.2026 (73/100), der
 - jede Seite genau eine H1 hat,
 - `python3 scripts/seiten_pruefen.py` ohne Fehler läuft.
 
-## Schritt 2: Inhalte (brauchen Antworten von Christiane)
+## Schritt 2: Inhalte
 
-- [ ] **Kontakt:** Text ausbauen, sobald Verkauf, Aufträge und Ablauf einer Anfrage geklärt sind.
-- [ ] **Über Mich:** Ausstellungen mit Jahr und Ort auflisten.
-- [ ] **Neue Seite „Ölportraits und Stillleben aus Leipzig“:** nur, wenn sie Werke verkauft oder Aufträge annimmt. Sonst weckt die Seite falsche Erwartungen.
+Grundsatz (Marc, 28.12.2026): Die Website ist ein Portfolio, keine Verkaufsseite. Verkauf, Preise und Aufträge werden nirgends erwähnt.
 
-**Fragen an Christiane**
-
-1. Sind Werke verkäuflich? Wenn ja: Preise nennen oder „auf Anfrage“?
-2. Nimmt sie Portraitaufträge an?
-3. Wann und wo hat sie ausgestellt?
-4. Gibt es offizielle Profile, zum Beispiel Instagram?
-5. Welche Tiefdruck-Technik haben Nr. 20, 21 und 23?
+- [x] **Kontakt:** bleibt, wie er ist. „Fragen zu den gezeigten Arbeiten? Gerne per E-Mail.“ genügt.
+- [x] **Neue Seite „Ölportraits und Stillleben aus Leipzig“:** entfällt, weil sie nach einem Angebot klingen würde.
+- [ ] **Über Mich:** Ausstellungen mit Jahr und Ort auflisten (Angaben folgen später).
+- [ ] **Offizielle Profile:** in den strukturierten Daten ergänzen (Angaben folgen später).
+- [x] **Tiefdruck-Technik Nr. 20, 21 und 23:** nach Bildvergleich bestimmt, von Christiane am 28.12.2026 bestätigt und eingetragen:
+  - Nr. 20 und 21: Radierung und Aquatinta (geätzte Linien plus körnige Tonflächen, wie Nr. 26). Nr. 20 wirkt wie dieselbe Platte mit einer zweiten Platte in Ocker.
+  - Nr. 23: Aquatinta (nur körnige Tonflächen, keine gezeichneten Linien, wie Nr. 17).
 
 ## Schritt 3: Veröffentlichen und bekannt machen (Marc)
 
