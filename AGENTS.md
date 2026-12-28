@@ -101,10 +101,11 @@ Sitemap: https://DOMAIN/sitemap.xml
 - 58 Werke sind durchnummeriert: Hochdruck 1–15, Tiefdruck 16–32, Stillleben 33–46, Portrait 47–55, Selbstportraits 56–58.
 - Nr. 5 und 15 (Hochdruck, ohne Titel u. Jahr) sind neu; ihre Maße sind geschätzt (ca. 60 x 90 cm).
 - Die bestätigte Technik der Malerei ist Öl auf Papier. Die Werkbeschriftung verwendet „ohne Titel u. Jahr“. Die Maße sind geschätzt und mit „ca.“ eingetragen (Quelle: `docs/Geschätzte Maße - Malerei B x H.md`); die Bestätigung durch die Künstlerin steht aus.
-- Das Startseiten-Zitat von Andy Warhol ist unter der Hauptüberschrift eingebunden.
+- Unter der Hauptüberschrift der Startseite steht „Öl auf Papier, Hoch- und Tiefdruck aus Leipzig.“ (von Marc am 28.12.2026 gewählt, ersetzt das Warhol-Zitat).
 - „Über Mich“ enthält den Text in der Ich-Form (von Marc am 25.12.2026 freigegeben), das Atelierfoto und drei Selbstportraits (Hochdruck, 2021, geschätzt ca. 35 x 50 cm; Rohfotos in `rohfotos/Druck/Hochdruck/Selbstportrait/`). Die Selbstportraits stehen in den Werklisten unter Hochdruck.
 - Das Impressum nennt Marc Pönisch als Urheber der Website (Gestaltung und Umsetzung).
-- Die geschätzten Maße („ca.“) und die übrigen Werkangaben bleiben nach Entscheidung von Marc (25.12.2026) so stehen. Offen ist die konkrete Tiefdruck-Technik für Nr. 20, 21 und 23.
+- Die geschätzten Maße („ca.“) und die übrigen Werkangaben bleiben nach Entscheidung von Marc (25.12.2026) so stehen. Die Tiefdruck-Technik von Nr. 20 und 21 (Radierung und Aquatinta) und Nr. 23 (Aquatinta) hat die Künstlerin am 28.12.2026 bestätigt.
+- Die Website ist ein Portfolio, keine Verkaufsseite: Verkauf, Preise und Aufträge werden nirgends erwähnt (Marc, 28.12.2026).
 - `noindex` ist seit der Freigabe durch Marc (23.12.2026) auf den Inhaltsseiten entfernt; Impressum, Datenschutz und `404.html` behalten es.
 - Veröffentlichung: Cloudflare Workers mit `wrangler.jsonc` (nur `site/`, `html_handling: "none"`, deshalb Canonicals und Links immer mit `.html`). Regeln für Weiterleitungen und Header stehen in `site/_redirects` und `site/_headers`.
 - `alle-werke.html` ist die einfache Übersicht aller 58 Werke, unter der Werkliste in „Arbeiten“ verlinkt und von `scripts/galerie_fallback.py` erzeugt.
